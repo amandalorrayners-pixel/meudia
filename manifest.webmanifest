@@ -1,0 +1,36 @@
+{
+  "name": "Meu Dia - organizacao pessoal",
+  "short_name": "Meu Dia",
+  "description": "Tarefas, agenda, lista de compras, notas, crochê e devocional. Funciona sem internet.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F6F6FB",
+  "theme_color": "#4F46E5",
+  "lang": "pt-BR",
+  "icons": [
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "share_target": {
+    "action": "./?share=1",
+    "method": "GET",
+    "enctype": "application/x-www-form-urlencoded",
+    "params": {
+      "title": "t",
+      "text": "txt",
+      "url": "u"
+    }
+  }
+}
