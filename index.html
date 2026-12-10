@@ -334,7 +334,8 @@ body.nav-top nav{top:0;bottom:auto;border-top:0;border-bottom:1px solid var(--li
       <button data-go="midia"><span class="i">🎬</span><div>Filmes, séries e livros<small id="maisMidia">0 itens</small></div></button>
       <button data-go="notas"><span class="i">📝</span><div>Minhas notas<small id="maisNotes">0 notas</small></div></button>
       <button data-go="croche"><span class="i">🧶</span><div>Contador de crochê<small id="maisCroche">0 peças</small></div></button>
-      <button data-go="biblia"><span class="i">📖</span><div>Bíblia (devocional)<small id="maisBiblia">60 histórias</small></div></button>
+      <button data-go="biblia"><span class="i">📖</span><div>Bíblia (devocional)<small id="maisBiblia">72 histórias</small></div></button>
+      <button data-go="comics"><span class="i">🖼️</span><div>Bíblia em quadrinhos<small id="maisComics">44 histórias</small></div></button>
     </div>
     <div class="card" style="margin-top:14px">
       <h2>Recompensa</h2>
@@ -443,6 +444,19 @@ body.nav-top nav{top:0;bottom:auto;border-top:0;border-bottom:1px solid var(--li
     <div class="card" id="bibFavCard" style="display:none">
       <h2>⭐ Minhas favoritas</h2>
       <div id="bibFavs"></div>
+    </div>
+  </section>
+
+  <section class="view" id="v-comics">
+    <div class="card">
+      <div style="display:flex;align-items:flex-start;gap:10px;margin-bottom:8px">
+        <button class="btn sec small" id="cmBack" style="display:none;width:auto" onclick="cmVoltar()">← Voltar</button>
+        <div style="flex:1">
+          <div id="cmTitle" style="font-size:19px;font-weight:800;line-height:1.3">📖 Bíblia em quadrinhos</div>
+          <div class="meta" id="cmPage"></div>
+        </div>
+      </div>
+      <div id="cmBody"></div>
     </div>
   </section>
 
@@ -647,6 +661,7 @@ function go(name){
   if(v) v.classList.add('on');
   const key = NAVMAP[name] || name;
   document.querySelectorAll('nav button').forEach(x => x.classList.toggle('on', x.dataset.v === key));
+  if(name === 'comics'){ cmCur = null; renderComics(); }
   window.scrollTo(0,0);
 }
 document.querySelectorAll('nav button').forEach(b => { b.onclick = () => go(b.dataset.v); });
@@ -2688,6 +2703,372 @@ const COMICS = [
     ]
    }
   ]
+ },
+ {
+  "id": "sl23",
+  "titulo": "O pastor que não falha",
+  "ref": "Salmos 23",
+  "emoji": "🐑",
+  "panels": [
+   {
+    "art": "🐑🌿",
+    "bg": "#dcfce7",
+    "cap": "Davi foi pastor antes de ser rei. Ele conhecia ovelha de perto."
+   },
+   {
+    "art": "🧑‍🦱🐑🐑",
+    "bg": "#fef9c3",
+    "cap": "A ovelha não sabe se defender. Depende do pastor pra achar comida, água e caminho."
+   },
+   {
+    "art": "💧🌿🐑",
+    "bg": "#e0f2fe",
+    "cap": "O pastor leva às águas tranquilas e ao pasto verde.",
+    "says": [
+     [
+      "Davi",
+      "O Senhor é meu pastor, nada me faltará."
+     ]
+    ]
+   },
+   {
+    "art": "🌑⛰️🐑",
+    "bg": "#1e293b",
+    "cap": "E quando o caminho passa por um vale escuro, o pastor vai junto.",
+    "says": [
+     [
+      "Davi",
+      "Não vou ter medo: tu estás comigo."
+     ]
+    ]
+   },
+   {
+    "art": "🪄🦯🐑",
+    "bg": "#334155",
+    "cap": "O cajado defendia dos perigos. A vara corrigia o caminho. Nada deixava a ovelha sozinha."
+   },
+   {
+    "art": "🍞🍷🏠",
+    "bg": "#fef3c7",
+    "cap": "No fim, Davi fala de mesa posta, do cálice transbordando e de morar na casa de Deus pra sempre."
+   }
+  ]
+ },
+ {
+  "id": "lc10",
+  "titulo": "O bom samaritano",
+  "ref": "Lucas 10:25-37",
+  "emoji": "🧕",
+  "panels": [
+   {
+    "art": "🛣️🧑",
+    "bg": "#f5f5f4",
+    "cap": "Um homem descia de Jerusalém pra Jericó, sozinho na estrada."
+   },
+   {
+    "art": "🥷💰🤕",
+    "bg": "#334155",
+    "cap": "Assaltantes o pegaram, levaram tudo, machucaram e foram embora."
+   },
+   {
+    "art": "🧑‍🦳🚶",
+    "bg": "#e7e5e4",
+    "cap": "Um sacerdote passou. Viu o homem caído... e seguiu pelo outro lado."
+   },
+   {
+    "art": "🧑‍🦱🚶",
+    "bg": "#e7e5e4",
+    "cap": "Um levita também passou. Viu, e foi embora."
+   },
+   {
+    "art": "🧕🫗🤕",
+    "bg": "#fef3c7",
+    "cap": "Aí veio um samaritano — gente que os judeus nem cumprimentavam.",
+    "says": [
+     [
+      "Samaritano",
+      "Vamos, eu cuido de você."
+     ]
+    ]
+   },
+   {
+    "art": "🛏️🏠💰",
+    "bg": "#dcfce7",
+    "cap": "Limpou as feridas, levou numa hospedaria e pagou tudo. Jesus disse: \"Vai e faze tu o mesmo.\""
+   }
+  ]
+ },
+ {
+  "id": "lc15b",
+  "titulo": "A ovelha perdida",
+  "ref": "Lucas 15:3-7",
+  "emoji": "🐑",
+  "panels": [
+   {
+    "art": "🐑🐑🐑",
+    "bg": "#dcfce7",
+    "cap": "Um pastor tinha cem ovelhas."
+   },
+   {
+    "art": "🌑🐑",
+    "bg": "#334155",
+    "cap": "Uma delas se perdeu no escuro. E ficou sozinha."
+   },
+   {
+    "art": "🔦🐑",
+    "bg": "#1e293b",
+    "cap": "O pastor deixou as noventa e nove e foi atrás da que faltava.",
+    "says": [
+     [
+      "Pastor",
+      "Eu vou te achar."
+     ]
+    ]
+   },
+   {
+    "art": "🧑‍🦱🐑",
+    "bg": "#fef3c7",
+    "cap": "Achou. Não brigou: colocou nos ombros e voltou feliz."
+   },
+   {
+    "art": "🎉🐑",
+    "bg": "#dcfce7",
+    "cap": "Chamou os amigos: \"Alegrem-se comigo, achei a minha ovelha perdida!\""
+   }
+  ]
+ },
+ {
+  "id": "mt25",
+  "titulo": "Os talentos",
+  "ref": "Mateus 25:14-30",
+  "emoji": "💰",
+  "panels": [
+   {
+    "art": "👨💰🧑",
+    "bg": "#fef3c7",
+    "cap": "Um homem ia viajar e chamou os servos pra cuidar dos bens dele."
+   },
+   {
+    "art": "🖐️💰💰",
+    "bg": "#fef9c3",
+    "cap": "Deu cinco moedas a um, duas a outro e uma ao último."
+   },
+   {
+    "art": "📈💰",
+    "bg": "#dcfce7",
+    "cap": "Os dois primeiros trabalharam e dobraram o que tinham."
+   },
+   {
+    "art": "🕳️💰",
+    "bg": "#334155",
+    "cap": "O terceiro cavou um buraco e escondeu a moeda. Ele tinha medo."
+   },
+   {
+    "art": "👨🏅",
+    "bg": "#fef3c7",
+    "cap": "Na volta, o senhor elogiou os dois fiéis.",
+    "says": [
+     [
+      "Senhor",
+      "Servo bom e fiel!"
+     ]
+    ]
+   },
+   {
+    "art": "😔🕳️",
+    "bg": "#1e293b",
+    "cap": "Ao medroso disse: \"Você não fez nada com o que eu te dei.\""
+   }
+  ]
+ },
+ {
+  "id": "mc5",
+  "titulo": "A mulher que tocou no manto",
+  "ref": "Marcos 5:24-34",
+  "emoji": "🧥",
+  "panels": [
+   {
+    "art": "👩🩸",
+    "bg": "#e7e5e4",
+    "cap": "Uma mulher sofria de hemorragia havia doze anos."
+   },
+   {
+    "art": "💊😞",
+    "bg": "#f5f5f4",
+    "cap": "Tinha gastado tudo com médicos. E tinha piorado."
+   },
+   {
+    "art": "👥🧑",
+    "bg": "#fef3c7",
+    "cap": "Ela ouviu falar de Jesus e foi atrás dele, no meio da multidão."
+   },
+   {
+    "art": "👩✋🧥",
+    "bg": "#fef9c3",
+    "cap": "Pensou: \"Se eu tocar só na roupa dele, eu fico curada.\"",
+    "says": [
+     [
+      "Mulher",
+      "Só tocar..."
+     ]
+    ]
+   },
+   {
+    "art": "✨🧑",
+    "bg": "#dcfce7",
+    "cap": "Tocou. E sentiu no corpo: estava curada."
+   },
+   {
+    "art": "🧑👩",
+    "bg": "#fef3c7",
+    "cap": "Jesus parou no meio do povo e olhou pra ela.",
+    "says": [
+     [
+      "Jesus",
+      "Filha, a tua fé te salvou. Vai em paz."
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "mc12",
+  "titulo": "A viúva pobre",
+  "ref": "Marcos 12:41-44",
+  "emoji": "🪙",
+  "panels": [
+   {
+    "art": "🏛️💰",
+    "bg": "#fef3c7",
+    "cap": "Jesus estava sentado perto do cofre das ofertas, vendo o povo colocar dinheiro."
+   },
+   {
+    "art": "🧑‍💼💰💰",
+    "bg": "#fef9c3",
+    "cap": "Muitos ricos colocavam quantias grandes."
+   },
+   {
+    "art": "👵🪙🪙",
+    "bg": "#e7e5e4",
+    "cap": "Veio uma viúva pobre e colocou duas moedinhas, das menores que existiam."
+   },
+   {
+    "art": "🧑👥",
+    "bg": "#dcfce7",
+    "cap": "Jesus chamou os discípulos.",
+    "says": [
+     [
+      "Jesus",
+      "Ela colocou mais do que todos."
+     ]
+    ]
+   },
+   {
+    "art": "❤️🪙",
+    "bg": "#fef3c7",
+    "cap": "Os outros deram do que sobrava. Ela deu do que precisava."
+   }
+  ]
+ },
+ {
+  "id": "jo3",
+  "titulo": "Nicodemos, de noite",
+  "ref": "João 3:1-21",
+  "emoji": "🌙",
+  "panels": [
+   {
+    "art": "🌙🧑‍🦳",
+    "bg": "#1e293b",
+    "cap": "Nicodemos era mestre em Israel. Ele foi falar com Jesus de noite."
+   },
+   {
+    "art": "🧑‍🦳🧑",
+    "bg": "#334155",
+    "cap": "Começou com respeito.",
+    "says": [
+     [
+      "Nicodemos",
+      "Sabemos que você veio de Deus."
+     ]
+    ]
+   },
+   {
+    "art": "🧑💬",
+    "bg": "#fef3c7",
+    "cap": "Jesus foi direto ao ponto.",
+    "says": [
+     [
+      "Jesus",
+      "Quem não nascer de novo não pode ver o reino de Deus."
+     ]
+    ]
+   },
+   {
+    "art": "🧑‍🦳❓",
+    "bg": "#f5f5f4",
+    "cap": "Nicodemos não entendeu: \"Como, sendo velho?\""
+   },
+   {
+    "art": "💨✨",
+    "bg": "#dcfce7",
+    "cap": "Jesus explicou: é nascer do Espírito. Como o vento, que sopra onde quer."
+   },
+   {
+    "art": "❤️🌍",
+    "bg": "#fef3c7",
+    "cap": "E disse a frase mais conhecida da Bíblia.",
+    "says": [
+     [
+      "Jesus",
+      "Deus amou o mundo de tal maneira que deu o seu Filho."
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "at10",
+  "titulo": "Pedro e Cornélio",
+  "ref": "Atos 10",
+  "emoji": "👼",
+  "panels": [
+   {
+    "art": "🪖🏛️",
+    "bg": "#fef3c7",
+    "cap": "Cornélio era oficial romano. Não era judeu, mas orava e ajudava os pobres."
+   },
+   {
+    "art": "👼✨",
+    "bg": "#fef9c3",
+    "cap": "Um anjo apareceu: \"Suas orações foram ouvidas. Mande chamar Pedro.\""
+   },
+   {
+    "art": "🏠🌤️",
+    "bg": "#e0f2fe",
+    "cap": "Pedro estava no terraço, com fome, quando teve uma visão."
+   },
+   {
+    "art": "🪢🐍🐦",
+    "bg": "#f5f5f4",
+    "cap": "Um lençol descia do céu cheio de animais. E uma voz falou.",
+    "says": [
+     [
+      "Voz",
+      "O que Deus purificou, não chames tu de impuro."
+     ]
+    ]
+   },
+   {
+    "art": "🚶🏠",
+    "bg": "#dcfce7",
+    "cap": "Pedro foi à casa de Cornélio — algo que um judeu nunca fazia."
+   },
+   {
+    "art": "🙌👥✨",
+    "bg": "#fef3c7",
+    "cap": "Enquanto ele falava, o Espírito desceu sobre todos. E eles foram batizados."
+   }
+  ]
  }
 ];
 
@@ -2712,6 +3093,7 @@ function renderComics(){
       g.itens.push(c);
     });
 
+    const mc = $('#maisComics'); if(mc) mc.textContent = COMICS.length + ' histórias';
     b.innerHTML = '<div class="hint" style="margin-bottom:6px">' + COMICS.length + ' histórias com narrador e balões. Toque numa para ler.</div>' +
       grupos.map(g =>
         '<div class="comic-book">' + esc(g.livro) + '<small>' + g.itens.length + '</small></div>' +
@@ -2741,6 +3123,8 @@ function renderComics(){
       says + '</div>';
   }).join('') + '</div>';
 }
+
+function cmVoltar(){ cmCur = null; renderComics(); window.scrollTo(0,0); }
 
 /* ---------- meus salvos (posts do Instagram) ---------- */
 const SV_CATS = [
@@ -3424,280 +3808,280 @@ $('#deusNextCurios').onclick = () => {
 
 /* ---------- bíblia ---------- */
 const BIBLIA = [
-  {
+{
     id:'gn1', book:'Gênesis', ref:'Gênesis 1:1-31', titulo:'O começo de tudo',
     feelings:['esperança','gratidão','fé'],
     historia:'No começo não tinha nada. Nem luz, nem céu, nem terra, nem gente. Só Deus.\nEntão Deus começou a falar — e o que ele falava, acontecia.\nEle disse: "Exista luz". E a luz apareceu.\nDepois separou o dia da noite, fez o céu, juntou as águas e deixou a terra seca aparecer. Fez as plantas crescerem, encheu o mar de peixes, o céu de pássaros e a terra de animais.\nE a cada coisa que fazia, Deus olhava e via que era bom.\nNo fim, fez o homem e a mulher, parecidos com ele, pra cuidar de tudo isso.\nE olhou pra tudo junto e disse: "Muito bom".',
     ensina:'Você não veio do acaso. Antes de existir o primeiro grão de areia, Deus já pensava em você. Se ele cuidou do sol, da chuva e do voo dos pássaros, imagina de você.',
     oracao:'Deus, obrigado por me criar. Abre meus olhos hoje pra eu ver o seu cuidado nas coisas pequenas. Amém.'
   },
-  {
+{
     id:'gn3', book:'Gênesis', ref:'Gênesis 2:4-3:24', titulo:'O jardim e a escolha',
     feelings:['culpa','perdão','medo'],
     historia:'Deus plantou um jardim lindo e colocou ali o homem e a mulher. Tinha de tudo: fruta, água, bicho manso. Eles viviam com Deus, sem medo e sem vergonha.\nDeus pediu só uma coisa: "Podem comer de todas as árvores, menos daquela ali".\nAí veio a serpente e sussurrou: "Será que Deus está escondendo algo bom de vocês?"\nEles comeram.\nNa mesma hora tudo mudou. Sentiram vergonha, medo, e se esconderam de Deus.\nDeus chamou: "Onde você está?"\nEles se esconderam. Mas Deus não os abandonou: fez roupa pra eles e prometeu que um dia tudo seria consertado.',
     ensina:'A tentação sempre fala baixinho: "ninguém vai ver", "você merece". Ela promete liberdade e entrega culpa. Mas tem uma notícia boa: Deus não desiste de você quando você erra — ele chama você pelo nome e vai atrás.',
     oracao:'Deus, quando eu errar, me dá coragem de sair do esconderijo e voltar pra Ti. Amém.'
   },
-  {
+{
     id:'gn4', book:'Gênesis', ref:'Gênesis 4:1-16', titulo:'Caim e Abel',
     feelings:['raiva','culpa','perdão'],
     historia:'Caim e Abel eram irmãos. Abel cuidava das ovelhas, Caim plantava a terra.\nUm dia os dois trouxeram ofertas a Deus. Deus olhou com carinho pra de Abel — e Caim ficou com o coração quente de raiva.\nDeus avisou: "Caim, o pecado está batendo na sua porta. Tome cuidado, domine ele".\nCaim não escutou. Chamou o irmão no campo e o matou.\nDepois Deus perguntou: "Onde está seu irmão?"\nCaim respondeu: "Não sei. Sou eu o guarda dele?"\nDeus viu tudo. Caim recebeu uma consequência dura — mas ainda assim Deus colocou um sinal nele, pra ninguém fazer mal a ele.',
     ensina:'Sentir raiva não é pecado — o que a gente faz com ela, sim. Deus avisa antes, ainda dá tempo. E quando você pensa "sou eu o guarda do meu irmão?", a resposta de Deus é sim: a gente cuida um do outro.',
     oracao:'Deus, me ajuda a não deixar a raiva mandar em mim. E a cuidar de quem está perto. Amém.'
   },
-  {
+{
     id:'gn6', book:'Gênesis', ref:'Gênesis 6:9-9:17', titulo:'Noé e a arca',
     feelings:['medo','esperança','fé'],
     historia:'O mundo tinha ficado muito violento. Deus olhou e viu que quase ninguém queria saber dele. Só Noé.\nDeus disse a Noé: "Constrói um barco grande. Vai chover como nunca".\nNoé devia ter parecido louco. Chovia? Não. Mas ele obedeceu — e levou a família e os animais.\nA chuva veio e durou quarenta dias. A água cobriu tudo.\nDentro da arca, Noé esperou. Muito tempo. Sem saber quando ia acabar.\nQuando a água baixou, Noé saiu, agradeceu a Deus — e no céu apareceu um arco-íris. Deus disse: "Este é o sinal da minha promessa. Nunca mais".',
     ensina:'Obedecer quando ninguém entende é difícil. Noé esperou dentro do barco por meses, sem saber a hora de sair. Fé é isso: fazer o que Deus pediu e esperar o tempo dele, mesmo antes de ver o arco-íris.',
     oracao:'Deus, me dá paciência pra esperar e coragem pra obedecer, mesmo quando eu não entendo. Amém.'
   },
-  {
+{
     id:'gn11', book:'Gênesis', ref:'Gênesis 11:1-9', titulo:'A torre de Babel',
     feelings:['orgulho','humildade','fé'],
     historia:'Depois do dilúvio, as pessoas foram se juntando. Todo mundo falava a mesma língua.\nAí tiveram uma ideia: "Vamos construir uma cidade e uma torre que chegue até o céu. Assim ninguém nos separa e ficamos famosos".\nDeus viu o que estavam fazendo. O problema não era a altura da torre — era o coração: queriam ser grandes sozinhos, queriam o próprio nome lá no alto.\nDeus confundiu as línguas. Ninguém mais se entendia. A obra parou e as pessoas se espalharam pelo mundo.\nA cidade ficou com o nome de Babel.',
     ensina:'A gente também constrói torres: aparência, fama, "olha o que eu consegui sozinho". Ter conquistas não é pecado — o problema é quando isso vira o centro e Deus sai do meio.',
     oracao:'Deus, que o meu nome não seja mais importante que o seu. Me ensina a construir com você, não sem você. Amém.'
   },
-  {
+{
     id:'gn12', book:'Gênesis', ref:'Gênesis 12:1-9', titulo:'O chamado de Abraão',
     feelings:['fé','medo','força'],
     historia:'Deus chegou pra Abrão e disse algo estranho: "Sai da sua terra, da casa do seu pai, e vai pra uma terra que eu vou te mostrar".\nAbrão tinha 75 anos. Não sabia pra onde ia. Não tinha mapa, nem placa.\nEle arrumou tudo e foi.\nDeus prometeu: "Eu vou fazer de você uma grande nação, e através de você vou abençoar todas as famílias da terra".\nAbrão andou, montou tenda, fez altar, e continuou andando. Nunca viu a promessa inteira se cumprir — mas acreditou.',
     ensina:'Deus raramente mostra o mapa todo. Ele mostra o primeiro passo. Abraão não sabia o caminho, mas sabia de quem era a voz. Às vezes o que Deus pede hoje é só: "levanta e vai".',
     oracao:'Deus, quando eu não souber o caminho, me ajuda a confiar em quem me chamou. Amém.'
   },
-  {
+{
     id:'gn21', book:'Gênesis', ref:'Gênesis 15:1-6; 18:1-15; 21:1-7', titulo:'A promessa de um filho',
     feelings:['ansiedade','esperança','fé','paciência'],
     historia:'Abrão e Sara esperaram muito por um filho. Passaram anos. A barriga não vinha, e a idade também não ajudava.\nUm dia Deus disse: "Olha pro céu e conta as estrelas. Assim vai ser a sua família".\nAbrão acreditou — e isso foi contado como justiça.\nMas a espera continuou. Sara riu quando ouviu que ia ter filho aos 90 anos. Riu de cansaço, de descrença.\nE foi Deus quem riu por último: no tempo dele, Isaque nasceu. O nome significa "riso".',
     ensina:'Esperar é a parte mais difícil da fé. A gente ora, ora, e parece que nada muda. Mas o tempo de Deus não é o nosso relógio. O que parece tarde demais pra gente não é tarde pra Ele.',
     oracao:'Deus, cuida do meu coração enquanto eu espero. E me ajuda a continuar crendo. Amém.'
   },
-  {
+{
     id:'gn22', book:'Gênesis', ref:'Gênesis 22:1-19', titulo:'O teste no monte',
     feelings:['fé','medo','confiança'],
     historia:'Deus chamou: "Abraão!"\n"Eu aqui."\n"Pega seu filho, o único, aquele que você ama, e sobe o monte. Me oferece ele ali."\nAbraão não entendeu. Mas subiu. Três dias de caminhada, com o menino do lado perguntando: "Pai, cadê o cordeiro?"\n"Deus mesmo vai prover, meu filho."\nNo alto, quando Abraão levantou a mão, o anjo de Deus gritou: "Pare! Agora eu sei que você teme a Deus". E ali perto estava preso um carneiro, no lugar do menino.',
     ensina:'Deus não queria a morte de Isaque — queria o coração de Abraão. Às vezes Deus pede o que a gente mais segura, não pra tirar, mas pra ver se Ele é o primeiro. E no fim, Ele mesmo providencia.',
     oracao:'Deus, me ajuda a confiar em Ti até quando eu não entender nada. Amém.'
   },
-  {
+{
     id:'gn28', book:'Gênesis', ref:'Gênesis 28:10-22', titulo:'A escada de Jacó',
     feelings:['solidão','medo','esperança'],
     historia:'Jacó estava fugindo de casa. Tinha enganado o pai e o irmão, e agora estava sozinho, no meio do nada, dormindo com uma pedra de travesseiro.\nEm sonho, ele viu uma escada que ia da terra até o céu, e anjos subindo e descendo. Deus estava no alto e falou: "Eu sou o Deus de Abraão e de Isaque. Estou com você, onde quer que você vá".\nJacó acordou assustado e disse: "Deus estava neste lugar e eu não sabia".\nEle pegou a pedra, fez um altar e mudou o nome do lugar.',
     ensina:'Jacó não estava num lugar sagrado. Estava fugindo, errado, cansado. E foi exatamente ali que Deus apareceu. Você não precisa estar bem pra Deus chegar perto — Ele chega perto justamente quando você está no chão.',
     oracao:'Deus, obrigado porque o Senhor me encontra até quando eu estou fugindo. Amém.'
   },
-  {
+{
     id:'gn37', book:'Gênesis', ref:'Gênesis 37:1-36', titulo:'José vendido pelos irmãos',
     feelings:['tristeza','injustiça','família','solidão'],
     historia:'José era o filho preferido do pai, e os irmãos tinham inveja dele. Ele contava sonhos em que todos se curvavam diante dele — e isso piorava tudo.\nUm dia o pai mandou José ver os irmãos no campo. Quando o viram de longe, combinaram: "Vamos matar ele".\nRúben não deixou. Então jogaram José numa cisterna seca. Depois passou uma caravana, e eles venderam o próprio irmão como escravo.\nJosé foi levado pro Egito. E eles pegaram a túnica dele, sujaram de sangue de bode e mostraram ao pai: "Um animal comeu José".',
     ensina:'José tinha 17 anos e o mundo dele desabou por inveja. Ninguém escolhe o que os outros fazem com a gente. Mas Deus não perdeu José de vista nem um dia — nem na cisterna, nem na estrada, nem no Egito.',
     oracao:'Deus, quando eu for tratado injustamente, me lembra que o Senhor continua comigo. Amém.'
   },
-  {
+{
     id:'gn39', book:'Gênesis', ref:'Gênesis 39:1-23; 41:1-46', titulo:'José na prisão',
     feelings:['injustiça','paciência','força'],
     historia:'No Egito, José trabalhou duro na casa de um oficial. Tudo ia bem — até a mulher do patrão mentir sobre ele. José foi preso sendo inocente.\nNa prisão, ele ajudou dois homens a entender sonhos. Um deles, quando saiu, esqueceu dele. José ficou mais dois anos ali.\nEntão o Faraó teve um sonho que ninguém explicava. O copeiro lembrou: "Tem um preso que sabe".\nTiraram José da prisão, ele explicou o sonho — sete anos de fartura, sete de fome — e o Faraó o colocou como governador do Egito.',
     ensina:'Foram uns 13 anos entre a cisterna e o palácio. José não viu a hora, não entendeu o caminho, e ainda assim continuou sendo honesto. Deus estava montando uma história que José só ia entender depois.',
     oracao:'Deus, me dá paciência nos dias em que nada faz sentido. Eu confio no seu tempo. Amém.'
   },
-  {
+{
     id:'gn45', book:'Gênesis', ref:'Gênesis 45:1-15; 50:15-21', titulo:'O perdão de José',
     feelings:['perdão','família','gratidão'],
     historia:'Anos depois, os irmãos de José foram ao Egito comprar comida. Não reconheceram o governador de barba e roupa de faraó.\nJosé reconheceu cada um. Podia se vingar. Podia mandar embora.\nEle saiu da sala, chorou sozinho, e voltou dizendo: "Eu sou José, o irmão de vocês".\nOs irmãos ficaram gelados de medo. José disse: "Não tenham medo. Vocês quiseram me fazer mal, mas Deus transformou aquilo em bem, pra salvar muita gente viva. Venham, tragam meu pai".\nE ele abraçou cada um.',
     ensina:'Perdoar não é dizer que não doeu. José chorou. Perdoar é entregar a justiça pra Deus e se recusar a viver preso ao passado. O perdão não apaga a história — mas tira o poder dela sobre você.',
     oracao:'Deus, me ajuda a perdoar quem me machucou. Não é fácil, mas eu quero ficar livre. Amém.'
   },
-  {
+{
     id:'ex1', book:'Êxodo', ref:'Êxodo 1:1-2:10', titulo:'O bebê no rio',
     feelings:['medo','confiança','família'],
     historia:'O povo de Israel tinha crescido muito no Egito. Virou um povo grande, e o faraó ficou com medo deles.\nEntão o faraó mandou maltratar o povo e deu uma ordem terrível: todo menino que nascesse deveria ser jogado no rio.\nUma mãe escondeu o filho por três meses. Quando não deu mais, fez um cesto de junco, vedou com betume, colocou o bebê dentro e deixou o cesto entre os juncos, na beira do rio. A irmã do menino ficou de longe, olhando.\nA filha do faraó desceu para tomar banho, viu o cesto e mandou buscar. Abriu, e o bebê chorou. Ela sentiu pena: "É um menino dos hebreus".\nA irmã chegou e perguntou: "Quer que eu chame uma mulher para amamentar?" E chamou a própria mãe do bebê.\nA filha do faraó pagou para ela cuidar do menino. E deu ao menino o nome de Moisés, dizendo: "Porque das águas eu o tirei".',
     ensina:'Deus não estava distraído. No meio de uma ordem cruel, ele já tinha preparado o caminho: uma mãe corajosa, uma irmã esperta, uma princesa com pena. Quando tudo parece perdido, Deus ainda está escrevendo a história.',
     oracao:'Deus, quando eu não vir saída, me lembra que Tu já estás preparando o caminho. Amém.'
   },
-  {
+{
     id:'ex3', book:'Êxodo', ref:'Êxodo 3:1-4:17', titulo:'A sarça que queimava',
     feelings:['fé','confiança','força'],
     historia:'Moisés já era adulto e vivia no deserto cuidando das ovelhas do sogro. Um dia viu algo estranho: um arbusto pegando fogo, mas sem se consumir.\nEle chegou perto. E Deus o chamou do meio do fogo: "Moisés, Moisés".\nEle respondeu: "Aqui estou".\nDeus disse: "Tire as sandálias, porque o lugar onde você está é terra santa. Eu vi o sofrimento do meu povo no Egito. Ouvi o choro deles. Conheço a dor de cada um. E desci para libertar".\nDepois disse: "Vou enviar você".\nMoisés teve medo: "Quem sou eu? Eu não sei falar bem".\nDeus respondeu: "Eu estarei com você". E disse o seu nome: "Eu Sou".',
     ensina:'Deus vê. Deus ouve. Deus conhece. E quando ele chama, não escolhe quem fala bonito — escolhe quem diz sim, e vai junto.',
     oracao:'Deus, obrigado porque Tu vês o que eu sinto. Eu estou aqui. Usa a mim também. Amém.'
   },
-  {
+{
     id:'ex12', book:'Êxodo', ref:'Êxodo 7-12', titulo:'Deixa o meu povo ir',
     feelings:['injustiça','força','fé'],
     historia:'Moisés voltou ao Egito e falou ao faraó: "Deus diz: deixa o meu povo ir".\nO faraó não deixou. E Deus mandou sinais: a água virou sangue, vieram rãs, mosquitos, moscas, doença nos animais, feridas, chuva de pedra, gafanhotos e três dias de escuridão.\nCada vez o faraó endurecia o coração e não deixava o povo sair.\nNa última noite, Deus mandou cada família marcar a porta de casa com o sangue de um cordeiro e comer pão sem fermento, prontos para viajar.\nNaquela noite a morte passou pelo Egito. Mas passou por cima das casas marcadas com sangue.\nO faraó finalmente mandou o povo embora. E eles saíram de madrugada, com pressa, levando o que tinham.',
     ensina:'O sangue do cordeiro marcava a casa, e a família era poupada. Anos depois, João Batista olhou para Jesus e disse: "Eis o Cordeiro de Deus". Tudo apontava para ele.',
     oracao:'Jesus, obrigado por ser o Cordeiro que me salva. Eu quero confiar em Ti mesmo quando tudo aperta. Amém.'
   },
-  {
+{
     id:'ex14', book:'Êxodo', ref:'Êxodo 14', titulo:'O mar se abre',
     feelings:['medo','ansiedade','fé','força'],
     historia:'O povo saiu do Egito, mas o faraó mudou de ideia e foi atrás com carros e soldados.\nO povo olhou para trás, viu o exército e teve pavor. Começou a reclamar com Moisés: "Era melhor ter ficado no Egito!"\nMoisés disse: "Não tenham medo. Fiquem firmes e vejam o que Deus vai fazer. Ele vai lutar por vocês; vocês só precisam ficar calmos".\nDeus mandou Moisés estender a mão sobre o mar. Veio um vento forte a noite toda, e a água se abriu. O povo atravessou em terra seca, com água de parede dos dois lados.\nOs soldados foram atrás, e a água voltou sobre eles.\nDo outro lado, Moisés e o povo cantaram a Deus.',
     ensina:'O povo estava entre o mar e o exército, sem saída por nenhum lado. Deus abriu caminho onde não havia caminho. Às vezes ele não tira o problema na hora: ele abre uma passagem no meio dele.',
     oracao:'Deus, quando eu me sentir encurralada, me ajuda a ficar calma e a ver o caminho que Tu abres. Amém.'
   },
-  {
+{
     id:'ex16', book:'Êxodo', ref:'Êxodo 16-17', titulo:'Pão do céu e água da rocha',
     feelings:['ansiedade','confiança','gratidão'],
     historia:'No deserto não tinha comida. O povo reclamou: "Melhor morrer no Egito, onde a gente comia carne, do que aqui de fome".\nDeus disse a Moisés: "Vou fazer chover pão do céu. Cada dia o povo recolhe o que precisa para aquele dia".\nDe manhã o chão amanheceu coberto de flocos finos, como gelo. Chamaram de maná. Tinha gosto de bolo de mel.\nQuem juntava muito não sobrava; quem juntava pouco não faltava.\nNo sexto dia juntavam o dobro, porque no sétimo era dia de descanso.\nDepois faltou água, e Deus mandou Moisés bater na rocha. Saiu água, e o povo bebeu.',
     ensina:'Deus cuida do dia de hoje. O maná estragava se guardassem para o outro dia, porque Deus quer ser buscado todos os dias. Cada manhã ele tem cuidado novo para você.',
     oracao:'Deus, me ensina a confiar no pão de hoje, sem me desesperar pelo de amanhã. Amém.'
   },
-  {
+{
     id:'ex20', book:'Êxodo', ref:'Êxodo 19-20', titulo:'Os Dez Mandamentos',
     feelings:['fé','confiança','paciência'],
     historia:'Três meses depois de saírem do Egito, o povo acampou ao pé de um monte. O monte ficou coberto de fumaça, e houve trovão e som de trombeta. O povo tremia.\nDeus chamou Moisés ao alto do monte e entregou as regras da vida:\nAmar a Deus acima de tudo, não ter outros deuses, não fazer ídolos, não usar o nome dele de qualquer jeito, guardar um dia de descanso.\nHonrar pai e mãe, não matar, não trair o casamento, não roubar, não mentir, não desejar o que é dos outros.\nE o povo pediu: "Fala tu com a gente, Moisés, que a gente escuta".',
     ensina:'Os mandamentos não são coleira: são cerca de proteção, como a beira de um penhasco. Deus não quer te prender, quer te manter inteira. O resumo de tudo é amor a Deus e amor ao próximo.',
     oracao:'Deus, escreve a tua lei no meu coração, não só no papel. Amém.'
   },
-  {
+{
     id:'ex32', book:'Êxodo', ref:'Êxodo 32', titulo:'O bezerro de ouro',
     feelings:['culpa','paciência','fé'],
     historia:'Moisés subiu o monte e ficou lá quarenta dias. O povo, lá embaixo, cansou de esperar.\nFalaram com Arão: "Faz um deus para nós, que esse Moisés desapareceu".\nArão pegou o ouro do povo, derreteu e fez um bezerro. O povo disse: "Foi esse que nos tirou do Egito!" E começou uma festa.\nDeus viu e disse a Moisés: "Desce. O povo se corrompeu".\nMoisés desceu com as duas pedras da lei nas mãos. Viu a festa, e a raiva dele queimou. Jogou as pedras no chão e elas quebraram.\nDepois Moisés voltou ao monte e disse: "Deus, perdoa esse povo. Se não perdoar, risca a mim também".\nE Deus continuou caminhando com o povo.',
     ensina:'O bezerro não era um deus estranho: era uma tentativa de ter Deus do jeito que a gente quer, controlável, no nosso ritmo. A gente faz isso também. O caminho é o contrário: confiar mesmo quando não vemos nada acontecendo.',
     oracao:'Deus, tira de mim a pressa de querer Te controlar. Eu confio em Ti, mesmo quando o silêncio demora. Amém.'
   },
-  {
+{
     id:'ex25', book:'Êxodo', ref:'Êxodo 25:1-9; 40:34-38', titulo:'A tenda de Deus no meio do povo',
     feelings:['fé','gratidão','esperança'],
     historia:'Deus pediu ao povo que fizesse uma tenda especial, o tabernáculo, para ele morar no meio deles.\nO povo trouxe de bom grado: ouro, prata, tecido, madeira, pedras. Trouxeram tanto que Moisés teve de mandar parar.\nFizeram a tenda, o altar, a arca com as tábuas da lei, tudo com muito cuidado, seguindo o que Deus mostrou.\nQuando terminaram, Moisés montou a tenda. E a nuvem de Deus desceu e encheu a tenda.\nDali em diante, quando a nuvem subia, o povo levantava acampamento. Quando a nuvem parava, o povo parava também. A nuvem ficava de dia, e o fogo de noite.',
     ensina:'Deus não quis ficar longe, num céu distante. Ele quis morar no meio do povo, na mesma vizinhança. E hoje ele continua querendo isso: morar perto de você, no seu dia comum, na sua casa.',
     oracao:'Deus, obrigado por querer morar perto de mim. Faz da minha vida um lugar onde Tu te sentes em casa. Amém.'
   },
-  {
+{
     id:'nm13', book:'Números', ref:'Números 13-14', titulo:'Doze espiões, dois corajosos',
     feelings:['medo','força','confiança'],
     historia:'O povo estava perto da terra prometida. Moisés mandou doze homens espiar a terra.\nVoltaram com uvas gigantes, romãs e figos. A terra era boa mesmo.\nMas dez deles disseram: "Não dá. O povo lá é forte, as cidades têm muros altos, tem gigantes. A gente parece gafanhoto perto deles".\nSó dois discordaram: Josué e Calebe. Eles disseram: "Vamos subir. Deus está com a gente. Não tenham medo".\nO povo preferiu acreditar nos dez. Choraram, reclamaram, quiseram voltar para o Egito e até falaram em apedrejar Josué e Calebe.\nPor causa disso, aquela geração não entrou na terra. Só Josué e Calebe, que confiaram.',
     ensina:'A mesma terra foi vista por doze pessoas. Dez viram gigantes; dois viram Deus. A diferença não estava nos olhos, estava no coração. Medo e fé olham para a mesma situação e enxergam coisas diferentes.',
     oracao:'Deus, quando o medo falar mais alto, me dá a coragem de Calebe: vamos subir, Deus está com a gente. Amém.'
   },
-  {
+{
     id:'nm21', book:'Números', ref:'Números 21:4-9', titulo:'A serpente de bronze',
     feelings:['culpa','fé','esperança'],
     historia:'O caminho no deserto era longo, e o povo ficou impaciente de novo.\nComeçaram a reclamar contra Deus e contra Moisés: "Por que nos tirou do Egito para morrer aqui? Não tem pão, não tem água, e essa comida é horrível".\nEntão apareceram serpentes no acampamento, e muita gente foi picada.\nO povo correu para Moisés: "Pecamos. Ora a Deus para tirar essas serpentes".\nMoisés orou. E Deus mandou um jeito estranho: fazer uma serpente de bronze e colocar num poste. Quem fosse picado e olhasse para ela, viveria.\nE todos que olhavam, viviam.',
     ensina:'Olhar para cima, para o que Deus oferece, é o que salva. Não era o bronze que curava: era a obediência de olhar. Jesus lembrou desse episódio: assim como Moisés levantou a serpente, o Filho do Homem seria levantado, para que quem nele crê tenha vida.',
     oracao:'Jesus, eu olho para Ti. Cura o que está ferido em mim. Amém.'
   },
-  {
+{
     id:'dt34', book:'Deuteronômio', ref:'Deuteronômio 31:1-8; 34:1-12', titulo:'O adeus de Moisés',
     feelings:['tristeza','esperança','confiança'],
     historia:'Moisés estava com 120 anos. Tinha guiado o povo por quarenta anos no deserto.\nEle reuniu o povo e disse: "Eu já não posso mais andar na frente de vocês. Mas não tenham medo. Deus vai na frente. Ele não vai te deixar, nem te abandonar".\nDepois subiu o monte e viu de longe a terra prometida. Não entrou nela.\nAli, sozinho com Deus, Moisés morreu. E Deus o sepultou.\nO povo chorou trinta dias. E ninguém depois foi como Moisés, que falava com Deus face a face.\nAntes de morrer, Moisés passou a liderança para Josué, na frente de todos. E o povo o respeitou.',
     ensina:'Ninguém é eterno neste mundo, e isso não é derrota: é passagem. Moisés terminou bem porque confiou o futuro a Deus e preparou quem vinha depois. Confiar o que vem depois também é um ato de fé.',
     oracao:'Deus, obrigado por quem caminhou antes de mim. Me ajuda a confiar o futuro nas tuas mãos. Amém.'
   },
-  {
+{
     id:'js6', book:'Josué', ref:'Josué 2; 6:1-27', titulo:'Jericó: os muros caem',
     feelings:['medo','força','fé'],
     historia:'Josué agora guiava o povo. A primeira cidade no caminho era Jericó, cercada por muros altos e portões trancados.\nAntes, Josué mandou dois homens espiar. Uma mulher chamada Raabe os escondeu no telhado da casa dela e os protegeu. Em troca, pediu que poupassem ela e a família. Eles prometeram, e ela pendurou um cordão vermelho na janela.\nDeus deu uma ordem estranha: marchar em volta da cidade uma vez por dia, durante seis dias, em silêncio. No sétimo dia, sete voltas, com os sacerdotes tocando as trombetas.\nNo fim, o povo gritou. E os muros caíram.\nRaabe e a família dela foram salvos, e ela passou a viver no meio do povo de Deus.',
     ensina:'Os muros de Jericó caíram porque o povo obedeceu a um plano que parecia bobo. E Raabe, de quem ninguém esperava nada, entrou na história de Deus para sempre: ela aparece até na linhagem de Jesus. Deus gosta de usar os improváveis.',
     oracao:'Deus, me ajuda a obedecer mesmo quando não entendo. E obrigado por me incluir, mesmo quando eu me sinto pequena. Amém.'
   },
-  {
+{
     id:'jz4', book:'Juízes', ref:'Juízes 4-5', titulo:'Débora, a juíza',
     feelings:['força','fé','confiança'],
     historia:'O povo de Israel tinha voltado a fazer o que era errado, e um rei chamado Jabim oprimia o povo com carros de ferro. O comandante do exército dele era Sísera.\nNessa época quem julgava Israel era uma mulher: Débora, profetisa. O povo ia até ela para resolver as causas.\nDébora mandou chamar Baraque e disse: "Deus ordena: vai, toma dez mil homens e sobe. Eu entregarei Sísera na tua mão".\nBaraque respondeu: "Se você for comigo, eu vou. Se não for, não vou".\nDébora disse: "Eu vou com você. Mas saiba: a vitória não será sua, porque Deus entregará Sísera na mão de uma mulher".\nDeus mandou uma chuva forte, os carros ficaram presos na lama, e o exército inimigo se desesperou. Sísera fugiu a pé e se escondeu na tenda de Jael.\nE naquele dia o povo cantou: "Desperta, Débora, desperta! Cante!"',
     ensina:'Débora não era soldado: era uma mulher que ouvia Deus e dizia o que ele mandava. Deus usa quem está disponível, não quem parece forte. E precisar da coragem de outra pessoa não é fraqueza: é parceria.',
     oracao:'Deus, me faz como Débora: alguém que escuta a Tua voz e não tem medo de dizer a verdade. Amém.'
   },
-  {
+{
     id:'jz6', book:'Juízes', ref:'Juízes 6-7', titulo:'Gideão e os 300',
     feelings:['medo','força','fé'],
     historia:'Os inimigos de Israel eram muitos, como gafanhotos, e roubavam a plantação. O povo se escondia em cavernas.\nGideão estava malhando trigo escondido, com medo. E o anjo de Deus apareceu e disse: "O Senhor está com você, homem valente".\nGideão respondeu: "Se Deus está com a gente, por que tudo isso acontece?" E pediu sinais: o velo de lã molhado e depois seco.\nDeus mandou ele destruir de noite o altar de um deus falso. Ele obedeceu, mesmo ainda com medo.\nDepois Gideão juntou 32 mil homens. E Deus disse: "É gente demais. Se vocês vencerem, vão dizer que foi a própria força".\nDeus mandou voltar quem tinha medo: ficaram 10 mil. Depois separou só os que bebiam água levando a mão à boca: ficaram 300.\nCom 300 homens, trombetas, cântaros e tochas, eles cercaram o acampamento de noite. Quebraram os cântaros, tocaram as trombetas e gritaram. O inimigo fugiu em pânico.',
     ensina:'Deus não precisava de 32 mil: precisava de gente que confiasse nele. Às vezes ele diminui os seus recursos para você entender de onde vem a força. E ele chamou Gideão quando ele ainda estava com medo e escondido.',
     oracao:'Deus, quando eu me sentir pequena e com medo, me lembra que Tu és grande o bastante. Amém.'
   },
-  {
+{
     id:'jz16', book:'Juízes', ref:'Juízes 13-16', titulo:'Sansão: força e fraqueza',
     feelings:['força','orgulho','culpa'],
     historia:'Um anjo avisou a mãe de Sansão que ela teria um filho separado para Deus, e que o cabelo dele seria o sinal disso. Nunca deveria ser cortado.\nSansão cresceu forte. Certa vez, sozinho, enfrentou um leão. Outra vez derrotou muitos inimigos com a força que Deus lhe dava.\nMas Sansão era impulsivo e se apaixonou por Dalila, que estava sendo paga pelos inimigos para descobrir o segredo da força dele.\nDalila perguntou três vezes, e três vezes ele mentiu. Ela insistiu todos os dias, até cansar a alma dele. E ele contou: "Meu cabelo nunca foi cortado. Se cortarem, eu fico fraco como qualquer homem".\nDalila o fez dormir e mandou cortar o cabelo. Sansão acordou pensando: "Vou me levantar como das outras vezes". Mas Deus tinha saído dele. Os inimigos o prenderam, furaram os olhos dele e o puseram a girar um moinho na prisão.\nO cabelo começou a crescer de novo. E na última festa ele orou: "Deus, lembra de mim mais esta vez". E empurrou as colunas do templo.',
     ensina:'A força de Sansão não estava no cabelo: estava em Deus. O cabelo era o sinal de uma aliança que ele foi quebrando aos poucos. O perigo não é cair de uma vez: é brincar com o que te afasta de Deus todos os dias, até perder a força sem perceber.',
     oracao:'Deus, me mostra os pequenos descuidos que me afastam de Ti. E me dá forças para voltar. Amém.'
   },
-  {
+{
     id:'rt1', book:'Rute', ref:'Rute 1-4', titulo:'Rute: lealdade que muda tudo',
     feelings:['tristeza','solidão','confiança','família'],
     historia:'Num tempo de fome, uma família saiu de Belém para Moabe. Ali o pai morreu, e depois os dois filhos morreram também. Ficaram três viúvas: Noemi e as noras, Orfa e Rute.\nNoemi disse: "Voltem para a casa das suas mães. Eu já não tenho nada para dar". Orfa chorou e voltou.\nRute abraçou Noemi e disse: "Não insista para eu te deixar. Aonde você for, eu vou. O seu povo será o meu povo, e o seu Deus será o meu Deus".\nAs duas voltaram pobres para Belém. Rute foi trabalhar no campo, juntando espigas que caíam, para ter pão.\nO dono do campo era Boaz, parente de Noemi. Ele a protegeu e mandou deixar espigas de propósito para ela.\nDepois Boaz se casou com Rute. E ela teve um filho, Obede, que foi avô de Davi. Rute, uma estrangeira, entrou na família de Jesus.',
     ensina:'Rute não fez nada grandioso: foi leal, trabalhou, cuidou de uma sogra amargurada e viúva. Deus escreveu a história de uma nação inteira a partir da fidelidade pequena de uma mulher. Fidelidade no pouco não é pouco.',
     oracao:'Deus, me ensina a ser leal como Rute, mesmo quando é mais fácil ir embora. Amém.'
   },
-  {
+{
     id:'1sm3', book:'1 Samuel', ref:'1 Samuel 1-3', titulo:'Samuel ouve Deus',
     feelings:['esperança','fé','paciência'],
     historia:'Ana queria muito um filho e chorava no templo, orando baixinho. O sacerdote Eli até pensou que ela estivesse bêbada. Mas ela estava derramando o coração.\nDeus ouviu. Ana teve Samuel e, quando ele era pequeno, o entregou para servir no templo.\nCerta noite, Samuel estava deitado e ouviu: "Samuel! Samuel!"\nEle correu para Eli: "Chamou-me?" Eli disse: "Não. Deita de novo".\nIsso aconteceu três vezes. Então Eli entendeu e disse: "Se chamar de novo, responde: Fala, Senhor, que o teu servo escuta".\nDeus chamou de novo, e Samuel respondeu assim. E Deus falou com ele. Samuel cresceu, e Deus estava com ele.',
     ensina:'Deus fala com quem está começando, não só com os experientes. Samuel nem sabia reconhecer a voz de Deus, e Deus continuou chamando. Aprender a dizer "fala, Senhor, estou escutando" muda a vida.',
     oracao:'Fala, Senhor, que a tua serva escuta. Me ajuda a reconhecer a Tua voz no barulho do dia. Amém.'
   },
-  {
+{
     id:'1sm17', book:'1 Samuel', ref:'1 Samuel 16-17', titulo:'Davi e Golias',
     feelings:['medo','força','fé','confiança'],
     historia:'Deus mandou Samuel ungir um novo rei. Chegou em Belém, na casa de Jessé. Passaram sete filhos, e nenhum era o escolhido. Faltava o mais novo: Davi, que estava no campo com as ovelhas.\nDavi era moço, tocava harpa e cuidava de ovelhas. Foi ungido ali, no meio dos irmãos.\nTempo depois, o exército de Israel estava com medo de um gigante chamado Golias, que zombava do povo e do Deus de Israel todos os dias.\nDavi chegou ao acampamento levando pão para os irmãos. Ouviu as zombarias e ficou indignado: "Quem é esse para afrontar o exército do Deus vivo?"\nDavi recusou a armadura de Saul. Pegou o cajado, cinco pedras e a funda. E disse ao gigante: "Você vem com espada e lança. Eu vou em nome do Senhor".\nGirou a funda e acertou a testa do gigante. Golias caiu. E o povo de Israel venceu.',
     ensina:'Davi não foi preparado naquela hora: foi preparado antes, defendendo ovelhas no deserto, quando ninguém estava vendo. As vitórias escondidas de hoje são a coragem de amanhã. E ele não lutou com as armas dos outros: lutou com o que tinha.',
     oracao:'Deus, me ajuda a confiar em Ti quando o problema for maior que eu. E me prepara no escondido. Amém.'
   },
-  {
+{
     id:'1sm18', book:'1 Samuel', ref:'1 Samuel 18-20; 2 Samuel 1', titulo:'Davi e Jônatas',
     feelings:['solidão','gratidão','confiança'],
     historia:'Jônatas era filho do rei Saul, o herdeiro do trono. Davi era um pastor que tinha vencido o gigante.\nQuando se conheceram, a alma de Jônatas se ligou à de Davi, e ele passou a amar Davi como a si mesmo. Deu a Davi a própria capa, a espada, o arco e o cinto.\nSaul ficou com inveja de Davi e começou a querer matá-lo. Jônatas ficou no meio: defendeu Davi diante do pai e depois avisou Davi do perigo, arriscando a própria vida.\nOs dois choraram juntos quando precisaram se separar. Jônatas disse: "Vai em paz. O Senhor estará entre mim e você, para sempre".\nAnos depois Jônatas morreu na guerra. Davi chorou e disse: "Muito me pesa por você, meu irmão Jônatas. O seu amor por mim foi maravilhoso".',
     ensina:'Jônatas tinha tudo a perder: era o herdeiro, e Davi era o escolhido no lugar dele. Mesmo assim, escolheu amar. Amizade de verdade não é a que te usa: é a que te protege mesmo quando você ganha e ela perde.',
     oracao:'Deus, me dá amigos leais e me faz uma amiga leal. Amém.'
   },
-  {
+{
     id:'1rs3', book:'1 Reis', ref:'1 Reis 3:4-28', titulo:'Salomão e o bebê',
     feelings:['fé','paciência','gratidão'],
     historia:'Salomão era jovem quando virou rei. Ele orou: "Eu não sei como governar. Dá ao teu servo um coração que entende, para julgar o teu povo".\nDeus gostou do pedido. Deu a Salomão sabedoria e também o que ele não pediu: riqueza e honra.\nUm dia duas mulheres vieram ao rei. As duas tinham tido um bebê. Um morreu de noite, e uma trocou as crianças. As duas diziam: "O vivo é meu".\nSalomão disse: "Tragam uma espada. Dividam o menino vivo em dois e deem metade para cada uma".\nUma mulher gritou: "Não! Dá o menino vivo para ela. Não mate". A outra disse: "Que não seja nem meu nem seu".\nEntão Salomão disse: "Deem o menino vivo à primeira. Ela é a mãe".',
     ensina:'O amor de verdade abre mão de ter, para o outro viver. Salomão descobriu a mãe pelo amor, não pelo argumento. É assim que se reconhece quem ama: pelo que está disposto a perder.',
     oracao:'Deus, me dá um coração que entende, como Salomão pediu. Amém.'
   },
-  {
+{
     id:'1rs18', book:'1 Reis', ref:'1 Reis 18', titulo:'Elias no monte Carmelo',
     feelings:['fé','força','confiança'],
     historia:'Fazia três anos que não chovia. O rei Acabe e o povo tinham se afastado de Deus e adoravam um deus falso chamado Baal.\nElias chamou o povo: "Até quando vocês vão ficar em cima do muro? Se o Senhor é Deus, sigam o Senhor".\nPropôs uma prova: dois altares. O Deus que respondesse com fogo, esse era o Deus verdadeiro.\nOs profetas de Baal oraram, gritaram e se feriram o dia todo. Nada aconteceu.\nElias consertou o altar do Senhor com doze pedras, cavou uma vala e molhou tudo com água três vezes. E orou uma oração curta: "Senhor, mostra hoje que Tu és Deus em Israel".\nO fogo caiu e consumiu tudo. O povo se jogou no chão: "O Senhor é Deus!" Depois Elias orou de novo, e veio a chuva.',
     ensina:'Elias não fez barulho, não gritou, não se feriu: só orou. A fé não é a mais barulhenta, é a que confia. E às vezes você está sozinha no meio de muita gente errada, e ainda assim Deus responde.',
     oracao:'Senhor, mostra na minha vida hoje que Tu és Deus. Eu escolho o Teu lado. Amém.'
   },
-  {
+{
     id:'1rs19', book:'1 Reis', ref:'1 Reis 19:1-18', titulo:'Elias e o sussurro',
     feelings:['tristeza','solidão','ansiedade','esperança'],
     historia:'Depois da vitória no Carmelo, a rainha Jezabel ameaçou matar Elias. E ele, que tinha enfrentado o fogo, fugiu com medo.\nAndou um dia inteiro no deserto e sentou debaixo de uma árvore, pedindo para morrer: "Basta, Senhor. Eu não sou melhor que meus pais".\nEle dormiu. Um anjo o tocou e disse: "Levanta e come". Havia pão assado e água. Ele comeu e dormiu de novo. O anjo tocou outra vez: "Levanta e come, porque o caminho é longo".\nDepois de quarenta dias, chegou a um monte. Ali houve um vento forte que quebrou as pedras. Depois um terremoto. Depois fogo. E Deus não estava no vento, nem no terremoto, nem no fogo.\nDepois veio um sussurro suave. E Elias cobriu o rosto, porque sabia que era Deus.\nDeus não o repreendeu. Deu-lhe comida, descanso e uma nova missão. E disse: "Ainda tenho sete mil no meio do povo que não se ajoelharam".',
     ensina:'Elias teve uma crise depois da maior vitória da vida, e Deus não o chamou de fraco. Deu pão, sono e um sussurro. Se você está exausta, o primeiro remédio que Deus oferece é descanso, não cobrança. E você nunca está tão sozinha quanto o cansaço diz.',
     oracao:'Deus, no meu cansaço, fala baixinho comigo. Me dá descanso e me lembra que eu não estou sozinha. Amém.'
   },
-  {
+{
     id:'2rs5', book:'2 Reis', ref:'2 Reis 5:1-15', titulo:'Naamã e a menina',
     feelings:['orgulho','fé','gratidão'],
     historia:'Naamã era general do exército da Síria, forte e respeitado. Mas tinha uma doença de pele grave.\nNa casa dele vivia uma menina israelita, levada presa numa guerra. Ela servia a mulher de Naamã. E ela disse: "Se meu senhor fosse ao profeta que está em Samaria, ele o curaria".\nNaamã foi, com cavalos, carros e presentes. O profeta Eliseu nem saiu de casa: mandou um mensageiro dizer: "Vai e lava-te sete vezes no rio Jordão, e serás curado".\nNaamã ficou furioso: "Eu esperava que ele saísse, invocasse o nome de Deus e passasse a mão. E os rios da minha terra não são melhores que esse?"\nOs servos falaram: "Se ele tivesse pedido algo difícil, você não faria? Quanto mais algo simples".\nNaamã desceu e mergulhou sete vezes. E a pele dele ficou como a de uma criança.',
     ensina:'A cura veio por uma menina escrava, de quem ninguém esperava nada, e por um caminho simples que o orgulho de Naamã quase recusou. Às vezes Deus responde de um jeito humilde, e o orgulho é o que nos impede de sermos curados.',
     oracao:'Deus, me livra do orgulho que me faz recusar a Tua ajuda simples. Amém.'
   },
-  {
+{
     id:'jn1', book:'Jonas', ref:'Jonas 1-4', titulo:'Jonas e o grande peixe',
     feelings:['culpa','perdão','paciência'],
     historia:'Deus disse a Jonas: "Vai à cidade de Nínive e avisa que a maldade deles chegou até mim".\nJonas não queria. Embarcou num navio para o lado contrário, fugindo de Deus.\nVeio uma tempestade forte. Os marinheiros tinham medo. Jonas disse: "É por minha causa. Joguem-me ao mar".\nEles jogaram. O mar se acalmou. E um grande peixe engoliu Jonas. Ele ficou três dias e três noites dentro do peixe, orando.\nO peixe vomitou Jonas na praia. E Deus falou de novo: "Vai a Nínive".\nJonas foi. A cidade inteira se arrependeu, e Deus não a destruiu. Mas Jonas ficou bravo: "Eu sabia que Tu és bondoso e perdoas. Por isso fugi!"\nDeus respondeu: "Você tem pena de uma planta. E eu não teria pena de uma cidade com mais de cento e vinte mil pessoas?"',
     ensina:'Jonas queria que Deus fosse justo só com os outros. O livro termina com uma pergunta de Deus e sem resposta, porque a pergunta é para nós. Quem você acha que não merece perdão?',
     oracao:'Deus, tira do meu coração o desejo de que os outros se deem mal. Me ensina a Tua misericórdia. Amém.'
   },
-  {
+{
     id:'dn6', book:'Daniel', ref:'Daniel 6', titulo:'Daniel e os leões',
     feelings:['medo', 'fé', 'injustiça'],
     historia:'Daniel trabalhava no palácio de um rei poderoso. Fazia tudo com honestidade — e por isso o rei gostava dele e queria colocá-lo como chefe de todos.\nOs outros chefes ficaram com inveja. Procuraram um erro em Daniel, mas não acharam nada.\nEntão armaram um plano: convenceram o rei a assinar uma lei dizendo que, por trinta dias, ninguém podia orar a ninguém — só ao rei. Quem orasse seria jogado na cova dos leões.\nDaniel soube da lei. E fez o de sempre: subiu, abriu a janela, ajoelhou e orou três vezes naquele dia, como sempre fazia.\nOs inimigos o pegaram e o levaram ao rei. O rei ficou triste, tentou salvá-lo, mas a lei não podia ser mudada.\nDaniel foi jogado na cova. O rei passou a noite sem dormir.\nDe manhã, correu até a cova e gritou: "Daniel, o seu Deus conseguiu te salvar?"\nE Daniel respondeu: "Sim, meu rei. Deus mandou o anjo dele e fechou a boca dos leões."',
     ensina:'Daniel não ficou fiel porque era fácil. Ele ficou fiel porque sabia de quem era. A fé dele não dependia do dia ser bom — dependia de Deus ser Deus. Quando a sua rotina de oração for testada, lembre: é ali que a sua força nasce.',
     oracao:'Deus, me dá coragem pra ser fiel mesmo quando ninguém estiver olhando. Amém.'
   },
-  {
+{
     id:'dn3', book:'Daniel', ref:'Daniel 3', titulo:'A fornalha quente',
     feelings:['medo', 'força', 'fé'],
     historia:'O rei construiu uma estátua de ouro enorme e mandou todo mundo se ajoelhar diante dela quando a música tocasse.\nTrês amigos de Daniel — Sadraque, Mesaque e Abede-Nego — não se ajoelharam. Eles adoravam só a Deus.\nO rei ficou furioso: "Se vocês não se ajoelharem, vão ser jogados na fornalha acesa!"\nEles responderam com calma: "Nosso Deus pode nos livrar. Mas mesmo que não livre, não vamos adorar a sua estátua."\nO rei mandou aquecer a fornalha sete vezes mais e jogar os três dentro.\nE aí aconteceu o impossível: dentro do fogo, eles andavam. E havia uma quarta pessoa com eles, andando no meio das chamas.\nQuando saíram, nem cheiro de fumaça tinha neles. Nem as roupas queimaram.',
     ensina:'Eles não sabiam se seriam salvos. Escolheram ser fiéis de qualquer jeito. Fé de verdade não é um acordo com Deus — é confiança nele, mesmo sem garantia de sair ilesa.',
     oracao:'Deus, quando o medo apertar, me ajuda a confiar em você mais do que nas circunstâncias. Amém.'
   },
-  {
+{
     id:'et1', book:'Ester', ref:'Ester 2-9', titulo:'Ester: coragem de rainha',
     feelings:['medo', 'força', 'injustiça'],
     historia:'Ester era órfã, criada pelo primo Mordecai, e vivia num povo que estava longe de casa.\nO rei a escolheu para ser rainha. Mas havia um homem no palácio, Hamã, que odiava os judeus e armou um plano pra matar todos eles.\nMordecai mandou um recado a Ester: "Talvez você tenha chegado a esse lugar justamente por causa deste momento."\nEster tinha medo. Ir falar com o rei sem ser chamada podia custar a vida dela.\nEla pediu que todos jejuassem com ela por três dias. Depois se vestiu, respirou fundo e entrou.\nO rei estendeu o cetro: ela podia falar.\nEster contou tudo, com calma e coragem. O plano de Hamã caiu. E o povo dela foi salvo.',
     ensina:'Coragem não é não ter medo. É ter medo e ainda assim fazer o que precisa ser feito, depois de orar. Ester jejuou antes de agir — ela não foi sozinha.',
     oracao:'Deus, me dá coragem pra falar quando for preciso, e sabedoria pra saber a hora. Amém.'
   },
-  {
+{
     id:'ne1', book:'Neemias', ref:'Neemias 1-2; 8', titulo:'Os muros caídos',
     feelings:['tristeza', 'força', 'esperança'],
     historia:'Neemias servia um rei numa terra distante. Um dia chegou gente de Jerusalém e contou: os muros da cidade estão caídos, as portas queimadas, o povo humilhado.\nNeemias chorou. E orou. E jejuou.\nDepois de orar, ele fez um plano. Pediu ao rei permissão, madeira e cartas de proteção. E foi.\nChegando lá, de noite, ele andou sozinho ao redor dos muros, olhando cada pedra caída.\nEntão chamou o povo e disse: "Vamos reconstruir."\nTinha gente que zombava. Tinha ameaça. Tinha cansaço. Mas eles trabalharam com uma ferramenta numa mão e uma proteção na outra.\nE os muros ficaram de pé em cinquenta e dois dias.',
@@ -3705,34 +4089,62 @@ const BIBLIA = [
     oracao:'Deus, mostra o que eu posso reconstruir, e me dá disposição pra começar. Amém.'
   },
   {
+    id:'sl23', book:'Salmos', ref:'Salmos 23:1-6', titulo:'O pastor que não falha',
+    feelings:['confiança', 'medo', 'fé'],
+    historia:'Davi foi pastor de ovelhas antes de ser rei. Ele sabia do que estava falando.\n"O Senhor é o meu pastor; nada me faltará."\nOvelha não sabe se defender. Não tem dente forte, nem garra, nem faro bom. Ela depende do pastor pra achar água, comida e caminho.\nDavi diz que, mesmo andando pelo vale mais escuro, não vai ter medo — porque o pastor vai junto.\nEle não diz que não existe vale escuro. Ele diz que ninguém atravessa sozinho.\nNo fim, fala de uma mesa posta, do cálice transbordando, e de morar na casa de Deus pra sempre.',
+    ensina:'O salmo não promete caminho sem vale. Promete companhia dentro dele. Você pode atravessar o escuro sem estar sozinha.',
+    oracao:'Senhor, tu és o meu pastor. No vale escuro, me lembra que tu estás comigo. Amém.'
+  },
+  {
+    id:'sl91', book:'Salmos', ref:'Salmos 91:1-16', titulo:'Debaixo das asas',
+    feelings:['medo', 'confiança', 'esperança'],
+    historia:'Este salmo fala de abrigo. De quem mora no esconderijo do Altíssimo e descansa na sombra do Todo-Poderoso.\nEle chama Deus de "meu refúgio e minha fortaleza".\nFala de perigo de noite, de flecha de dia, de praga que anda no escuro. E diz: não vai te atingir.\nDiz que Deus manda os anjos cuidarem de você, e que eles vão te sustentar nas mãos.\nNo fim, Deus mesmo fala: "Porque a mim se apegou, eu o livrarei; eu o porei em lugar alto, porque conheceu o meu nome."\nNote: o salmo não diz que quem ama a Deus nunca vê perigo. Diz que não é o perigo que decide o fim.',
+    ensina:'Confiança não é acreditar que nada ruim vai acontecer. É saber onde se esconder quando acontece.',
+    oracao:'Deus, no dia difícil eu me escondo em ti. Obrigado por não me deixar sozinha. Amém.'
+  },
+  {
+    id:'sl139', book:'Salmos', ref:'Salmos 139:1-18', titulo:'Conhecido por inteiro',
+    feelings:['solidão', 'culpa', 'gratidão'],
+    historia:'Davi começa dizendo que Deus já o conhece. Sabe quando ele senta e quando levanta. Entende o pensamento dele de longe.\nSabe a palavra antes de ela sair da boca.\nE Davi pergunta: pra onde eu fugiria? Se subir ao céu, tu estás lá. Se descer ao abismo, lá também.\nNem o escuro esconde: pra Deus a noite brilha como o dia.\nDepois ele fala de como foi formado, escondido no ventre da mãe, e diz: "Eu te louvo porque de modo assombroso fui formado."\nE termina dizendo que os pensamentos de Deus são mais numerosos que a areia do mar.',
+    ensina:'Você não precisa se explicar nem se esconder. Ele já sabe de tudo — e mesmo assim te ama. Isso é descanso, não medo.',
+    oracao:'Deus, tu me conheces inteira e continuas comigo. Obrigado por isso. Amém.'
+  },
+  {
+    id:'pv3', book:'Provérbios', ref:'Provérbios 3:1-12', titulo:'Confiar de coração',
+    feelings:['ansiedade', 'confiança', 'paciência'],
+    historia:'Provérbios é um livro de conselhos práticos. Este capítulo fala de confiança.\n"Confia no Senhor de todo o teu coração e não te estribes no teu próprio entendimento."\nEstribar é se apoiar. O texto diz: não se apoie só na sua cabeça.\nDepois: "Reconhece-o em todos os teus caminhos, e ele endireitará as tuas veredas."\nFala também de honrar Deus com o que a gente tem, e de não desprezar a correção — porque quem corrige é porque ama.\nE lembra que a sabedoria vale mais do que pedra preciosa.',
+    ensina:'Confiar não é parar de pensar. É pensar, fazer a sua parte, e entregar o que você não controla.',
+    oracao:'Senhor, eu faço a minha parte e entrego o resto a ti. Endireita o meu caminho. Amém.'
+  },
+{
     id:'is9', book:'Isaías', ref:'Isaías 9:1-7; 53', titulo:'O Messias prometido',
     feelings:['esperança', 'fé', 'confiança'],
     historia:'Muitos anos antes de Jesus nascer, Deus falou pelo profeta Isaías.\nEle disse que viria uma criança, um filho, e que o governo estaria nos ombros dele. E disse os nomes: Maravilhoso Conselheiro, Deus Forte, Pai da Eternidade, Príncipe da Paz.\nIsaías também descreveu algo estranho: um servo que seria ferido, machucado, desprezado. Que carregaria a dor dos outros.\n"Ele foi ferido por causa das nossas transgressões", escreveu.\nNa época, ninguém entendeu direito. Como pode o Salvador ser ferido?\nSéculos depois, tudo se encaixou: o menino nasceu, cresceu, e foi ferido na cruz — por nós.',
     ensina:'Deus avisa antes. Ele prometeu o Salvador séculos antes de enviá-lo, e cumpriu. Se ele cumpriu aquela promessa, você pode confiar nas outras.',
     oracao:'Deus, obrigado por cumprir o que promete. Aumenta a minha confiança nas suas promessas pra mim. Amém.'
   },
-  {
+{
     id:'lc2', book:'Lucas', ref:'Lucas 2:1-20', titulo:'O menino na manjedoura',
     feelings:['esperança', 'gratidão', 'fé'],
     historia:'O rei mandou contar todas as pessoas do império. Cada um tinha que voltar à cidade de onde a família veio.\nJosé e Maria foram para Belém. Maria estava grávida, quase na hora.\nChegaram e não tinha lugar pra ficar. As casas estavam cheias.\nEntão o menino nasceu ali, num lugar de animais, e foi deitado numa manjedoura — o cocho onde se coloca comida pros bichos.\nNaquela noite, fora da cidade, uns pastores cuidavam das ovelhas. Um anjo apareceu e disse: "Não tenham medo. Hoje nasceu pra vocês o Salvador."\nEles largaram tudo e foram correndo.\nE acharam: um bebê, numa manjedoura, exatamente como o anjo disse.',
     ensina:'Deus não escolheu nascer num palácio. Escolheu um lugar simples e avisou primeiro aos pastores — gente comum, cansada, trabalhando de noite. Ele continua se aproximando de quem é simples.',
     oracao:'Jesus, obrigado por vir tão perto de mim. Ajuda eu a te receber no meu dia comum. Amém.'
   },
-  {
+{
     id:'mt4', book:'Mateus', ref:'Mateus 3:13-4:11', titulo:'O deserto e a escolha',
     feelings:['força', 'fé', 'confiança'],
     historia:'Jesus foi batizado no rio e o céu se abriu. Depois, o Espírito o levou pro deserto.\nQuarenta dias sem comer. No fim, com fome de verdade, o tentador chegou.\n"Se você é o Filho de Deus, transforma essas pedras em pão."\nJesus respondeu: "Nem só de pão vive o homem."\nDepois: "Joga-te daqui de cima, os anjos vão te pegar."\nJesus respondeu: "Não tentarás o Senhor teu Deus."\nDepois: "Eu te dou todos os reinos do mundo, se você se ajoelhar diante de mim."\nJesus respondeu: "Vai embora. Ao Senhor teu Deus adorarás."\nE o tentador foi embora. E anjos vieram servir a Jesus.',
     ensina:'Jesus venceu com a Palavra — não com força, não com discussão. A tentação sempre oferece um atalho. Conhecer a Bíblia é ter o que responder.',
     oracao:'Jesus, quando eu for tentada a pegar atalhos, me lembra do que é verdade. Amém.'
   },
-  {
+{
     id:'lc5', book:'Lucas', ref:'Lucas 5:1-11', titulo:'Pescadores de gente',
     feelings:['confiança', 'fé', 'esperança'],
     historia:'Jesus estava na beira do lago e a multidão apertava pra ouvir.\nEle viu dois barcos vazios e subiu num deles. Pediu a Simão: "Empurra um pouco pra fora." E dali ensinou o povo.\nQuando terminou, disse: "Agora vai pra fundo e lança as redes."\nSimão respondeu: "Mestre, a noite toda a gente tentou e não pegou nada. Mas, porque o senhor mandou, eu vou."\nLançaram. E pegaram tanto peixe que as redes começaram a rasgar. Tiveram que chamar o outro barco. Os dois ficaram cheios, quase afundando.\nSimão caiu de joelhos: "Sai de mim, Senhor, que eu sou um pecador."\nE Jesus disse: "Não tenha medo. De agora em diante você vai pescar gente."\nE eles deixaram os barcos e seguiram.',
     ensina:'Simão obedeceu mesmo depois de uma noite inteira de fracasso. Às vezes a virada vem depois do cansaço — no passo que parece não fazer sentido.',
     oracao:'Deus, me ajuda a obedecer mesmo quando eu já tentei e não deu certo. Amém.'
   },
-  {
+{
     id:'mt5', book:'Mateus', ref:'Mateus 5-7', titulo:'O Sermão do Monte',
     feelings:['humildade', 'perdão', 'confiança'],
     historia:'Jesus subiu num monte, sentou, e o povo se juntou ao redor. E ele começou a falar de um jeito que ninguém falava.\n"Bem-aventurados os humildes de espírito... os que choram... os mansos... os que têm fome de justiça..."\nEle disse que quem tem raiva do irmão precisa se acertar. Que olhar com desejo já é adultério do coração. Que o sim seja sim e o não seja não.\nDisse pra amar os inimigos e orar por quem persegue.\nDisse pra não ajuntar tesouro na terra, mas no céu.\nDisse: "Não andem ansiosos... olhem os pássaros do céu, as flores do campo."\nE no fim: "Quem ouve estas palavras e as pratica é como o homem que construiu a casa sobre a rocha."',
@@ -3740,6 +4152,27 @@ const BIBLIA = [
     oracao:'Jesus, me ensina a viver do seu jeito, um pouquinho a cada dia. Amém.'
   },
   {
+    id:'lc10', book:'Lucas', ref:'Lucas 10:25-37', titulo:'O bom samaritano',
+    feelings:['injustiça', 'humildade', 'força'],
+    historia:'Um especialista da lei perguntou a Jesus o que fazer pra herdar a vida eterna. Jesus devolveu a pergunta: o que está escrito?\nEle respondeu: amar a Deus e amar o próximo como a si mesmo. E quis se justificar: "E quem é o meu próximo?"\nEntão Jesus contou: um homem descia de Jerusalém pra Jericó e caiu nas mãos de assaltantes. Levaram tudo, feriram e o deixaram caído.\nUm sacerdote passou, viu, e seguiu pelo outro lado. Um levita também.\nMas um samaritano — gente que os judeus desprezavam — viu e teve compaixão. Limpou as feridas com azeite e vinho, colocou o homem no seu próprio animal, levou a uma hospedaria e cuidou dele.\nNo dia seguinte deu dinheiro ao dono: "Cuida dele, e o que gastar a mais eu pago quando voltar."\nJesus perguntou: qual dos três foi o próximo? E disse: "Vai e faze tu o mesmo."',
+    ensina:'Próximo não é quem mora perto. É quem está no seu caminho precisando — mesmo que seja alguém de quem você não gosta.',
+    oracao:'Jesus, abre os meus olhos pra quem está caído do meu lado. E me dá coragem de parar. Amém.'
+  },
+  {
+    id:'lc10b', book:'Lucas', ref:'Lucas 10:38-42', titulo:'Marta, Maria e a melhor parte',
+    feelings:['ansiedade', 'paciência', 'fé'],
+    historia:'Jesus chegou à casa de Marta, que o recebeu. Ela tinha uma irmã, Maria.\nMarta estava atarefada, correndo com o serviço. Maria sentou aos pés de Jesus e ficou ouvindo.\nMarta parou e reclamou: "Senhor, não te importas que minha irmã me deixe sozinha no serviço? Dize-lhe que me ajude."\nJesus respondeu com carinho, chamando o nome dela duas vezes: "Marta, Marta, estás ansiosa e perturbada com muitas coisas."\nE disse: "Uma só é necessária. Maria escolheu a boa parte, e essa não lhe será tirada."\nEle não tirou o serviço de Marta. Só mostrou que, naquele momento, o mais importante era sentar e ouvir.',
+    ensina:'Servir é bom, mas tem hora de parar. Se você está correndo por tudo e por todos, talvez o que falta não é força — é sentar aos pés dele.',
+    oracao:'Jesus, me ajuda a parar de correr e ficar quieta contigo um pouco. Amém.'
+  },
+  {
+    id:'mt25', book:'Mateus', ref:'Mateus 25:14-30', titulo:'Os talentos',
+    feelings:['medo', 'força', 'paciência'],
+    historia:'Jesus contou de um homem que ia viajar. Chamou os servos e entregou os bens deles pra cuidar.\nDeu cinco moedas de ouro a um, duas a outro, e uma ao último — a cada um conforme a capacidade.\nOs dois primeiros trabalharam e dobraram o valor.\nO último cavou um buraco e escondeu a moeda. Explicou depois: "Tive medo."\nQuando o senhor voltou, elogiou os dois: "Servo bom e fiel, entra na alegria do teu senhor."\nAo medroso, disse: "Servo mau e negligente." O problema não era ter recebido pouco — era não ter feito nada com o que recebeu.',
+    ensina:'O medo que paralisa faz perder mais do que o erro. Deus não compara você com o talento do outro: pergunta o que você fez com o seu.',
+    oracao:'Senhor, me tira do buraco do medo. Usa o pouco que eu tenho. Amém.'
+  },
+{
     id:'lc15', book:'Lucas', ref:'Lucas 15:11-32', titulo:'O filho que voltou',
     feelings:['culpa', 'perdão', 'família'],
     historia:'Um homem tinha dois filhos. O mais novo pediu a parte da herança e foi embora.\nGastou tudo com festa e amigos. Quando o dinheiro acabou, veio a fome. Ele foi cuidar de porcos — e tinha vontade de comer a comida dos porcos.\nUm dia, sentado no chão, ele caiu em si: "Até os empregados do meu pai têm pão. Eu vou voltar e pedir perdão."\nE voltou. Sujo, magro, ensaiando as palavras.\nMas quando ainda estava longe, o pai o viu. E correu.\nCorreu, abraçou, beijou. Nem deixou ele terminar o discurso. Mandou trazer a melhor roupa, o anel, os sapatos. E matar o bezerro pra festa.\n"Este meu filho estava morto e reviveu."',
@@ -3747,6 +4180,13 @@ const BIBLIA = [
     oracao:'Pai, obrigado por correr na minha direção. Me ajuda a voltar sempre que eu me afastar. Amém.'
   },
   {
+    id:'lc15b', book:'Lucas', ref:'Lucas 15:3-7', titulo:'A ovelha perdida',
+    feelings:['solidão', 'culpa', 'perdão'],
+    historia:'Jesus contou: um pastor tinha cem ovelhas e perdeu uma.\nEle não disse "tenho noventa e nove, está bom". Deixou as noventa e nove no campo e foi atrás da que faltava, até achar.\nQuando achou, não brigou. Colocou nos próprios ombros, alegre.\nChegando em casa, chamou os amigos e vizinhos: "Alegrem-se comigo, porque achei a minha ovelha perdida."\nE Jesus explicou: assim é no céu. Há mais alegria por um que se arrepende do que por noventa e nove que não precisam.',
+    ensina:'Você não é um número que se descarta. Se um se perde, o pastor deixa tudo e vai atrás — de você.',
+    oracao:'Bom Pastor, obrigado por vir atrás de mim. Me ajuda a não fugir mais. Amém.'
+  },
+{
     id:'mc4', book:'Marcos', ref:'Marcos 4:35-41', titulo:'A tempestade que obedeceu',
     feelings:['medo', 'ansiedade', 'confiança'],
     historia:'De noite, Jesus disse: "Vamos pro outro lado do lago."\nEles entraram no barco. E veio uma tempestade de vento. As ondas batiam dentro do barco — estava enchendo de água.\nJesus dormia, na popa, sobre um travesseiro.\nOs discípulos o acordaram: "Mestre, não te importa que a gente morra?"\nEle levantou, falou pro vento: "Cala-te, aquieta-te."\nE o vento parou. E ficou tudo calmo.\nEntão ele perguntou: "Por que vocês estão com tanto medo? Ainda não têm fé?"\nE eles ficaram com um medo diferente, um espanto: "Quem é este, que até o vento e o mar obedecem?"',
@@ -3754,13 +4194,27 @@ const BIBLIA = [
     oracao:'Jesus, quando a água encher o barco, me ajuda a lembrar que você está aqui. Amém.'
   },
   {
+    id:'mc5', book:'Marcos', ref:'Marcos 5:24-34', titulo:'A mulher que tocou no manto',
+    feelings:['solidão', 'fé', 'injustiça'],
+    historia:'Uma mulher sofria de hemorragia havia doze anos.\nTinha sofrido muito com muitos médicos, gastado tudo o que possuía, e em vez de melhorar, piorou.\nEla ouviu falar de Jesus e veio por trás, no meio da multidão.\nPensou: "Se eu tocar só na roupa dele, ficarei curada."\nTocou. E sentiu no corpo que estava curada.\nJesus parou e perguntou: "Quem tocou em mim?" Os discípulos acharam estranho — a multidão estava apertando ele.\nEla veio com medo, tremendo, e contou toda a verdade. E ele disse: "Filha, a tua fé te salvou; vai em paz."',
+    ensina:'Ela era invisível pra todos — menos pra ele. Jesus parou a multidão inteira por causa de uma pessoa. Ele para por você também.',
+    oracao:'Jesus, obrigado por me ver quando ninguém vê. Fortalece a minha fé. Amém.'
+  },
+  {
+    id:'mc12', book:'Marcos', ref:'Marcos 12:41-44', titulo:'A viúva pobre',
+    feelings:['humildade', 'gratidão', 'fé'],
+    historia:'Jesus estava sentado perto do cofre das ofertas do templo, observando o povo colocar dinheiro.\nMuitos ricos colocavam quantias grandes.\nVeio uma viúva pobre e colocou duas moedinhas, das menores que existiam.\nJesus chamou os discípulos e disse: "Em verdade vos digo que esta viúva pobre colocou mais do que todos."\nE explicou: "Todos deram do que lhes sobrava; ela, da sua pobreza, deu tudo o que tinha, todo o seu sustento."',
+    ensina:'Deus não conta o valor da moeda. Olha o tamanho do coração. O pouco dado com amor vale mais que muito dado por obrigação.',
+    oracao:'Senhor, aceita o meu pouco e faz dele muito. Amém.'
+  },
+{
     id:'jo6', book:'João', ref:'João 6:1-14', titulo:'Pão para todos',
     feelings:['gratidão', 'fé', 'esperança'],
     historia:'Uma multidão enorme seguia Jesus, porque via os sinais que ele fazia.\nChegou a hora de comer e não tinha comida por perto.\nJesus perguntou a Filipe: "Onde vamos comprar pão pra tanta gente?"\nFilipe fez a conta: "Nem duzentos denários bastariam."\nAndré trouxe um menino: "Aqui tem cinco pães e dois peixinhos. Mas o que é isso pra tanta gente?"\nJesus mandou o povo sentar na grama. Pegou os pães, deu graças, e começou a repartir.\nE não parou. Todos comeram até se fartar.\nE ainda recolheram doze cestos cheios de sobras. Só de homens tinha uns cinco mil.',
     ensina:'O milagre começou com o que havia — pouco, e nas mãos de um menino. Deus não espera você ter o suficiente. Ele espera você entregar o que tem.',
     oracao:'Deus, pega o pouco que eu tenho e faz o que eu não consigo. Amém.'
   },
-  {
+{
     id:'zaq', book:'Lucas', ref:'Lucas 19:1-10', titulo:'Zaqueu: o homem na árvore',
     feelings:['culpa', 'perdão', 'solidão'],
     historia:'Zaqueu era chefe dos cobradores de impostos e tinha ficado rico. E era baixinho.\nEle queria ver Jesus, mas a multidão não deixava. Ninguém queria dar lugar pra ele — cobrador de impostos era gente mal vista.\nEntão ele correu na frente e subiu num sicômoro, pra ver por cima da cabeça do povo.\nJesus passou, olhou pra cima e disse: "Zaqueu, desce depressa. Hoje eu preciso ficar na sua casa."\nEle desceu correndo e recebeu Jesus com alegria.\nE o povo começou a resmungar: "Foi se hospedar na casa de um pecador."\nZaqueu ficou de pé e disse: "Senhor, eu dou metade dos meus bens aos pobres. E se roubei alguém, devolvo quatro vezes mais."\nE Jesus disse: "Hoje a salvação entrou nesta casa."',
@@ -3768,82 +4222,97 @@ const BIBLIA = [
     oracao:'Jesus, obrigado por me procurar primeiro. Muda o que precisa mudar em mim. Amém.'
   },
   {
+    id:'jo3', book:'João', ref:'João 3:1-21', titulo:'Nicodemos, de noite',
+    feelings:['medo', 'fé', 'esperança'],
+    historia:'Nicodemos era fariseu e um dos principais dos judeus. Ele foi procurar Jesus de noite.\nComeçou com respeito: "Sabemos que tu és mestre vindo de Deus."\nJesus respondeu direto: "Se alguém não nascer de novo, não pode ver o reino de Deus."\nNicodemos não entendeu: "Como pode um homem nascer sendo velho?"\nJesus explicou que não era o corpo: é nascer da água e do Espírito. E comparou com o vento, que sopra onde quer — você ouve, mas não sabe de onde vem.\nDepois disse a frase mais conhecida da Bíblia: "Deus amou o mundo de tal maneira que deu o seu Filho unigênito, para que todo aquele que nele crê não pereça, mas tenha a vida eterna."',
+    ensina:'Ele veio de noite, com medo de ser visto. Jesus não o expulsou nem o humilhou — explicou com paciência. Dúvida sincera não é expulsa: é ensinada.',
+    oracao:'Jesus, obrigado por ter paciência com as minhas perguntas. Aumenta a minha fé. Amém.'
+  },
+{
     id:'jo4', book:'João', ref:'João 4:1-30; 39-42', titulo:'A mulher no poço',
     feelings:['solidão', 'culpa', 'perdão'],
     historia:'Jesus estava cansado e sentou na beira de um poço, ao meio-dia. Os discípulos foram comprar comida.\nUma mulher samaritana veio tirar água. E Jesus pediu: "Dá-me de beber."\nEla estranhou: judeus não falavam com samaritanos, e homens não falavam com mulheres sozinhas assim.\nJesus disse: "Se você soubesse quem está pedindo, você pediria água viva."\nEle falou da vida dela — dos maridos, da sede que ela tentava matar de tantos jeitos.\nEla tentou desviar o assunto, falar de religião, de onde se deve adorar.\nJesus respondeu: "Deus é Espírito. Os verdadeiros adoradores adoram em espírito e em verdade."\nEla disse: "Eu sei que o Messias vai vir."\nE Jesus: "Sou eu, que falo com você."\nEla largou o balde, voltou correndo pra cidade e contou pra todo mundo.',
     ensina:'Jesus falou a verdade pra ela sem humilhar. E ela, que evitava gente por causa do próprio passado, virou a primeira pessoa a anunciar Jesus naquela cidade.',
     oracao:'Jesus, tu sabes tudo de mim e mesmo assim me procuras. Me ensina a beber da tua água. Amém.'
   },
-  {
+{
     id:'jo11', book:'João', ref:'João 11:1-45', titulo:'Lázaro: quando parece tarde',
     feelings:['tristeza', 'fé', 'esperança'],
     historia:'Lázaro estava doente. Suas irmãs, Marta e Maria, mandaram avisar Jesus: "Senhor, aquele que amas está doente."\nJesus ficou onde estava dois dias. E Lázaro morreu.\nQuando Jesus chegou, já fazia quatro dias. Marta saiu ao encontro: "Senhor, se estivesses aqui, meu irmão não teria morrido."\nJesus disse: "Teu irmão vai ressuscitar."\nMarta: "Eu sei, no último dia."\nJesus: "Eu sou a ressurreição e a vida. Quem crê em mim, ainda que morra, viverá."\nMaria veio chorando. E Jesus chorou também.\nEle mandou tirar a pedra. Marta hesitou: "Senhor, já cheira mal."\nJesus clamou: "Lázaro, sai!"\nE ele saiu, ainda com as faixas. E Jesus disse: "Desliguem-no e deixem-no ir."',
     ensina:'Jesus chorou mesmo sabendo que ia ressuscitar. Ele não tem medo da sua dor — ele chora com você. E o tempo dele não é o seu: o milagre veio no quarto dia, não no segundo.',
     oracao:'Jesus, quando parecer tarde demais, me ajuda a confiar no teu tempo. E chora comigo quando eu chorar. Amém.'
   },
-  {
+{
     id:'mc11', book:'Marcos', ref:'Marcos 11:1-11', titulo:'O rei num jumentinho',
     feelings:['esperança', 'humildade', 'fé'],
     historia:'Jesus chegou perto de Jerusalém e disse a dois discípulos: "Vão ali na frente. Vocês vão achar um jumentinho amarrado, que ninguém montou ainda. Tragam."\nEles foram e acharam, exatamente como ele disse.\nPuseram as roupas sobre o animal e Jesus montou.\nO povo estendeu as roupas no caminho. Outros cortaram ramos do campo.\nE ia todo mundo gritando: "Hosana! Bendito o que vem em nome do Senhor!"\nEle entrou na cidade montado num jumentinho — não num cavalo de guerra, não num carro de rei.\nE chegou, olhou tudo ao redor e foi embora com os doze, porque já era tarde.',
     ensina:'O rei do mundo entrou montado num animal emprestado, de um jeito humilde. Ele não veio dar medo. Veio ser achado.',
     oracao:'Jesus, obrigado por vires assim, manso e perto. Reina no meu coração sem barulho. Amém.'
   },
-  {
+{
     id:'lc22', book:'Lucas', ref:'Lucas 22:7-23; João 13:1-17', titulo:'A última ceia',
     feelings:['gratidão', 'humildade', 'perdão'],
     historia:'Chegou a noite da ceia. Jesus sentou com os doze.\nEle pegou o pão, deu graças, partiu e deu a eles: "Isto é o meu corpo, que é dado por vocês. Fazei isto em memória de mim."\nDepois o cálice: "Este é o novo testamento no meu sangue, derramado por vocês."\nE no meio daquilo tudo, levantou-se, tirou a capa, amarrou uma toalha na cintura e começou a lavar os pés deles. Um por um. Até os de Judas.\nPedro não quis: "Tu não vais lavar os meus pés."\nJesus: "Se eu não te lavar, não tens parte comigo."\nE no fim disse: "Vós me chamais Senhor e Mestre. Se eu, o Senhor, lavei os vossos pés, deveis lavar os pés uns dos outros."',
     ensina:'Na mesma noite em que seria traído, Jesus se ajoelhou e lavou pés — inclusive os do traidor. O amor dele não espera a gente merecer.',
     oracao:'Jesus, me ensina a servir sem esperar nada em troca. Amém.'
   },
-  {
+{
     id:'lc22b', book:'Lucas', ref:'Lucas 22:54-62; João 21:15-19', titulo:'A negação e o recomeço',
     feelings:['culpa', 'perdão', 'tristeza'],
     historia:'Prenderam Jesus e levaram pra casa do sumo sacerdote. Pedro seguiu de longe.\nNo pátio, uma empregada olhou pra ele: "Esse também estava com ele."\nPedro: "Mulher, não o conheço."\nOutro disse: "Tu és um deles."\nPedro: "Homem, não sou."\nPassou mais ou menos uma hora e alguém insistiu: "É verdade, o jeito dele é da Galileia."\nE Pedro: "Não sei do que vocês estão falando."\nNaquele instante, o galo cantou. E Jesus virou e olhou pra ele.\nPedro saiu e chorou amargamente.\nDepois da ressurreição, à beira do mar, Jesus perguntou três vezes: "Pedro, tu me amas?" — três vezes, uma pra cada negação. E o restaurou.',
     ensina:'Pedro negou três vezes e Jesus perguntou três vezes — não pra humilhar, mas pra curar. O seu pior erro não é o fim da sua história com Deus.',
     oracao:'Jesus, tu sabes que eu te amo, mesmo com as minhas falhas. Me restaura. Amém.'
   },
-  {
+{
     id:'lc23', book:'Lucas', ref:'Lucas 23:26-49', titulo:'A cruz',
     feelings:['culpa', 'perdão', 'gratidão'],
     historia:'Condenaram Jesus à cruz no meio de dois criminosos.\nEle disse: "Pai, perdoa-lhes, porque não sabem o que fazem."\nUm dos criminosos zombou. O outro disse: "Nós merecemos. Este não fez nada de errado." E pediu: "Lembra-te de mim quando entrares no teu reino."\nJesus respondeu: "Hoje estarás comigo no paraíso."\nDo meio-dia às três da tarde, a terra ficou escura.\nE Jesus clamou: "Pai, nas tuas mãos entrego o meu espírito." E morreu.\nO centurião viu tudo e disse: "Verdadeiramente este homem era justo."\nAs mulheres que o seguiam desde a Galileia olhavam de longe.',
     ensina:'Na cruz, a primeira coisa que Jesus fez foi perdoar. Ele levou o que era nosso pra que a gente pudesse ser perdoado de verdade.',
     oracao:'Jesus, obrigado por ir até o fim por mim. Que eu nunca me acostume com isso. Amém.'
   },
-  {
+{
     id:'jo20', book:'João', ref:'João 20:1-18', titulo:'Ele vive',
     feelings:['esperança', 'fé', 'gratidão'],
     historia:'No primeiro dia da semana, bem cedo, Maria Madalena foi ao sepulcro e viu a pedra tirada.\nCorreu: "Levaram o Senhor!"\nPedro e outro discípulo correram. Entraram, viram os lençóis no chão e o pano da cabeça dobrado à parte.\nVoltaram pra casa, sem entender.\nMaria ficou ali, chorando. Olhou pra dentro: dois anjos. "Mulher, por que choras?"\nEla se virou e viu Jesus, mas não reconheceu. Pensou que era o jardineiro.\nJesus disse: "Maria!"\nE ela: "Mestre!"\nEle disse: "Vai dizer aos meus irmãos."\nE ela foi: "Eu vi o Senhor!"',
     ensina:'Jesus chamou Maria pelo nome, e ela o reconheceu na hora. Ele continua chamando cada um pelo nome. A tristeza dela virou a maior notícia da história.',
     oracao:'Jesus, tu vives. Chama o meu nome hoje, como chamaste o dela. Amém.'
   },
-  {
+{
     id:'lc24', book:'Lucas', ref:'Lucas 24:13-35', titulo:'O caminho de Emaús',
     feelings:['tristeza', 'esperança', 'solidão'],
     historia:'Dois discípulos iam pra Emaús, a uns onze quilômetros. E iam tristes, falando do que tinha acontecido.\nJesus chegou perto e andou com eles, mas os olhos deles não o reconheceram.\nEle perguntou: "Que conversa é essa?"\nCleopas respondeu: "Tu és o único que não sabe o que aconteceu em Jerusalém?"\nE contaram: o profeta, a condenação, a cruz, e agora o sepulcro vazio.\nEntão Jesus, começando por Moisés e os profetas, explicou tudo o que dizia respeito a ele.\nChegando na aldeia, ele fez menção de seguir. Eles insistiram: "Fica com a gente, já é tarde."\nNa mesa, ele tomou o pão, abençoou, partiu e deu. E os olhos deles se abriram. E ele desapareceu.\nE disseram: "Não ardia o nosso coração enquanto ele falava no caminho?"',
     ensina:'Eles andaram com Jesus e não o reconheceram, porque estavam olhando pra própria tristeza. Ele não os repreendeu: caminhou junto, escutou e explicou. Às vezes ele está andando do seu lado agora.',
     oracao:'Jesus, abre meus olhos pra te ver no caminho comum. Fica comigo. Amém.'
   },
-  {
+{
     id:'at2', book:'Atos', ref:'Atos 2:1-41', titulo:'O vento e o fogo',
     feelings:['esperança', 'força', 'fé'],
     historia:'Estavam todos juntos, no mesmo lugar.\nDe repente veio um som do céu, como um vento forte, e encheu a casa.\nApareceram línguas como de fogo e se repartiram sobre cada um.\nE todos ficaram cheios do Espírito Santo e começaram a falar em outras línguas.\nTinha gente de muitos países ali em Jerusalém, e cada um ouvia na própria língua.\nUns ficaram espantados. Outros zombaram: "Estão bêbados."\nPedro se levantou e disse: "Não estão bêbados. É o que o profeta Joel disse."\nE pregou Jesus: crucificado, ressuscitado, Senhor.\nE naquele dia quase três mil pessoas creram.',
     ensina:'O Espírito veio sobre gente comum, medrosa, que estava escondida. E transformou um grupo com medo em gente que falava de Jesus sem vergonha. Ele faz o mesmo hoje.',
     oracao:'Espírito Santo, enche a minha boca e o meu medo. Me dá coragem pra falar de Jesus. Amém.'
   },
-  {
+{
     id:'at3', book:'Atos', ref:'Atos 3:1-10', titulo:'A porta chamada Formosa',
     feelings:['solidão', 'esperança', 'gratidão'],
     historia:'Pedro e João subiam pro templo na hora da oração.\nNa porta chamada Formosa, havia um homem aleijado de nascença. Todo dia ele era colocado ali pra pedir esmola.\nEle pediu a Pedro e João.\nPedro disse: "Não tenho prata nem ouro. Mas o que tenho, eu te dou: em nome de Jesus Cristo, levanta e anda."\nPegou-o pela mão direita e levantou.\nE na hora os pés e os tornozelos ficaram firmes.\nEle deu um salto, ficou de pé e entrou com eles no templo, andando, saltando e louvando a Deus.\nE todo o povo o reconheceu: era o mendigo da porta.\nE ficaram cheios de espanto.',
     ensina:'Pedro não tinha dinheiro — tinha Jesus. E deu o que tinha. A gente também não precisa ter muito pra oferecer o que realmente importa.',
     oracao:'Jesus, usa o que eu tenho, mesmo que seja pouco. Amém.'
   },
-  {
+{
     id:'at9', book:'Atos', ref:'Atos 9:1-19', titulo:'Saulo: o encontro na estrada',
     feelings:['culpa', 'perdão', 'força'],
     historia:'Saulo perseguia os seguidores de Jesus. Ele ia pra Damasco com cartas pra prender quem encontrasse.\nNo caminho, de repente, uma luz do céu brilhou ao redor dele. Ele caiu no chão.\nE ouviu: "Saulo, Saulo, por que me persegues?"\nEle perguntou: "Quem és tu, Senhor?"\n"Eu sou Jesus, a quem tu persegues."\nEle ficou cego, três dias sem comer nem beber.\nEm Damasco, um discípulo chamado Ananias teve um sonho: "Vai procurar Saulo."\nAnanias resistiu: "Senhor, esse homem faz mal aos teus."\nE Deus: "Vai, porque ele é instrumento escolhido."\nAnanias foi, impôs as mãos e disse: "Saulo, irmão, o Senhor me enviou."\nE caíram dos olhos dele como que escamas. E ele viu. E foi batizado.',
     ensina:'Deus escolheu o homem que perseguia a igreja. Ninguém está fora do alcance do perdão — nem quem você acha que não tem jeito, nem você.',
     oracao:'Jesus, obrigado por me encontrar mesmo quando eu estava errada. Usa a minha vida. Amém.'
+  },
+  {
+    id:'at10', book:'Atos', ref:'Atos 10:1-48', titulo:'Pedro e Cornélio',
+    feelings:['orgulho', 'humildade', 'esperança'],
+    historia:'Cornélio era um oficial romano em Cesareia. Não era judeu, mas orava e ajudava os pobres.\nUm dia um anjo apareceu e disse: "As tuas orações e as tuas esmolas subiram como memorial diante de Deus. Manda chamar Simão, chamado Pedro."\nEnquanto isso, Pedro estava no terraço de uma casa, com fome, e teve uma visão: um lençol descia do céu cheio de animais.\nUma voz disse: "Mata e come." Pedro recusou: "Nunca comi nada impuro." A voz respondeu: "O que Deus purificou, não chames tu de impuro." Isso se repetiu três vezes.\nAí chegaram os homens de Cornélio. Pedro foi com eles — algo que um judeu não fazia: entrar na casa de um estrangeiro.\nEle disse: "Deus me mostrou que a nenhum homem chame de impuro." E enquanto falava, o Espírito Santo desceu sobre todos. E eles foram batizados.',
+    ensina:'Deus teve que mexer primeiro no preconceito de Pedro pra alcançar Cornélio. Às vezes o obstáculo não está em quem precisa — está em quem já está dentro.',
+    oracao:'Senhor, tira de mim o preconceito que me impede de amar. Usa-me pra chegar em quem eu não escolheria. Amém.'
   }
+
 ];
 
 const BIB_SENTIMENTOS = ['esperança','gratidão','medo','ansiedade','tristeza','solidão','perdão','família','fé','força','orgulho','humildade','injustiça','raiva','culpa','confiança','paciência'];
