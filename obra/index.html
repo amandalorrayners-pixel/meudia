@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Minha Obra — passo a passo</title>
+<meta name="theme-color" content="#1f3a5f">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{
+  --bg:#f4f6fb; --card:#fff; --txt:#16233a; --mut:#64748b; --line:#e3e8f2;
+  --pri:#1f3a5f; --pri2:#2f6fb0; --ok:#12855f; --warn:#b45309; --bad:#b3261e;
+  --f1:#6b7fd7; --f2:#a0703f; --f3:#5b6673; --f4:#c2612f; --f5:#2f7fb0; --f6:#7a5cb8; --f7:#2f8f74; --f8:#c0468a;
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--txt);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  font-size:17px; line-height:1.5; padding-bottom:86px;
+}
+.wrap{max-width:820px;margin:0 auto;padding:14px 14px 20px}
+h1{font-size:26px;margin:6px 0 2px}
+h2{font-size:20px;margin:0 0 10px}
+.sub{color:var(--mut);font-size:15px;margin:0 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:0 0 12px;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+.row{display:flex;gap:10px;align-items:center}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  border:0;border-radius:14px;padding:14px 18px;font-size:17px;font-weight:700;
+  background:var(--pri);color:#fff;cursor:pointer;width:100%;
+}
+.btn.alt{background:#fff;color:var(--pri);border:2px solid var(--pri)}
+.btn.ok{background:var(--ok)}
+.btn.sm{padding:10px 14px;font-size:15px;width:auto}
+.btn:active{transform:scale(.99)}
+input[type=text],textarea,select{
+  width:100%;padding:14px;border:2px solid var(--line);border-radius:14px;font-size:17px;
+  font-family:inherit;background:#fff;color:var(--txt)
+}
+textarea{min-height:110px;resize:vertical}
+.busca{position:relative;margin:0 0 14px}
+.busca input{padding-left:44px}
+.busca span{position:absolute;left:14px;top:13px;font-size:18px;color:var(--mut)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{
+  flex:0 0 auto;border:2px solid var(--line);background:#fff;color:var(--txt);
+  border-radius:999px;padding:9px 14px;font-size:15px;font-weight:600;cursor:pointer;white-space:nowrap
+}
+.chip.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+.etapa{
+  display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);
+  border-radius:16px;padding:14px;margin-bottom:10px;cursor:pointer
+}
+.etapa .num{
+  flex:0 0 42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;
+  font-weight:800;color:#fff;font-size:16px;background:var(--pri2)
+}
+.etapa .tt{flex:1}
+.etapa .tt b{display:block;font-size:17px;line-height:1.3}
+.etapa .tt small{color:var(--mut);font-size:14px}
+.etapa.done{opacity:.62}
+.etapa.done .tt b{text-decoration:line-through}
+.fase-tit{font-size:14px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:18px 0 8px}
+.bloco{border-radius:16px;padding:14px 16px;margin:0 0 10px;border:1px solid var(--line);background:#fff}
+.bloco h3{margin:0 0 8px;font-size:15px;letter-spacing:.04em;text-transform:uppercase}
+.bloco.O{border-left:6px solid var(--pri2)}
+.bloco.B{border-left:6px solid #c08a2e}
+.bloco.R{border-left:6px solid var(--bad)}
+.bloco.A{border-left:6px solid var(--ok)}
+.bloco ul{margin:6px 0 0;padding-left:20px}
+.bloco li{margin:5px 0}
+.extras{background:#f7f9fd;border:1px dashed var(--line);border-radius:16px;padding:12px 16px;margin:0 0 10px;font-size:15px}
+.extras div{margin:6px 0}
+.extras b{color:var(--pri)}
+.prog{height:10px;background:#e7ecf6;border-radius:999px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--ok);border-radius:999px;transition:width .3s}
+.topo{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.topo button{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:16px;font-weight:700;color:var(--pri);cursor:pointer}
+nav{
+  position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);
+  display:flex;padding:8px 6px calc(8px + env(safe-area-inset-bottom));z-index:20
+}
+nav button{
+  flex:1;background:none;border:0;font-family:inherit;font-size:12px;color:var(--mut);
+  display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 2px;cursor:pointer;font-weight:700
+}
+nav button i{font-style:normal;font-size:21px;line-height:1}
+nav button.on{color:var(--pri)}
+.view{display:none}
+.view.on{display:block}
+.tag{display:inline-block;font-size:13px;font-weight:800;color:#fff;border-radius:999px;padding:4px 10px}
+.vazio{color:var(--mut);text-align:center;padding:26px 10px}
+.mini{font-size:14px;color:var(--mut)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- LISTA -->
+  <section class="view on" id="v-lista">
+    <h1>🏗️ Minha Obra</h1>
+    <p class="sub">Passo a passo da obra — toque numa etapa para ver o que conferir.</p>
+    <div class="card" id="cardProg"></div>
+    <div class="busca"><span>🔎</span><input type="text" id="q" placeholder="Procurar etapa (ex: laje, reboco, esgoto)"></div>
+    <div class="chips" id="chips"></div>
+    <div id="lista"></div>
+  </section>
+
+  <!-- ETAPA -->
+  <section class="view" id="v-etapa">
+    <div class="topo"><button id="voltar">← Voltar</button></div>
+    <div id="etapaBox"></div>
+  </section>
+
+  <!-- PROGRESSO -->
+  <section class="view" id="v-prog">
+    <h1>📊 Como está a obra</h1>
+    <p class="sub">Cada fase mostra quantas etapas você já marcou como concluídas.</p>
+    <div id="progBox"></div>
+  </section>
+
+  <!-- AJUSTES -->
+  <section class="view" id="v-aj">
+    <h1>⚙️ Ajustes</h1>
+    <div class="card">
+      <h2>Seus dados</h2>
+      <p class="mini">Tudo fica salvo só neste aparelho. Se trocar de celular, use o backup.</p>
+      <button class="btn alt" id="btExport">💾 Salvar backup (arquivo)</button>
+      <div style="height:10px"></div>
+      <button class="btn alt" id="btImport">📂 Restaurar backup</button>
+      <input type="file" id="fileImp" accept=".json" style="display:none">
+      <div style="height:10px"></div>
+      <button class="btn" id="btLimpar" style="background:#b3261e">🧹 Apagar tudo</button>
+    </div>
+    <div class="card">
+      <h2>Sobre</h2>
+      <p class="mini">Guia de campo para obra residencial em alvenaria com estrutura de concreto armado.
+      É material de apoio: não substitui projeto, memorial, ART/RRT nem a responsabilidade técnica do profissional habilitado.</p>
+    </div>
+  </section>
+
+</div>
+
+<nav>
+  <button data-go="lista" class="on"><i>📋</i>Etapas</button>
+  <button data-go="prog"><i>📊</i>Progresso</button>
+  <button data-go="aj"><i>⚙️</i>Ajustes</button>
+</nav>
+
+<script>
+/* ================= DADOS ================= */
+
+const FASES = [
+  {id:'f1', n:'1', nome:'Preparação e canteiro', cor:'var(--f1)'},
+  {id:'f2', n:'2', nome:'Fundação', cor:'var(--f2)'},
+  {id:'f3', n:'3', nome:'Estrutura', cor:'var(--f3)'},
+  {id:'f4', n:'4', nome:'Alvenaria e vedações', cor:'var(--f4)'},
+  {id:'f5', n:'5', nome:'Instalações', cor:'var(--f5)'},
+  {id:'f6', n:'6', nome:'Cobertura', cor:'var(--f6)'},
+  {id:'f7', n:'7', nome:'Revestimentos', cor:'var(--f7)'},
+  {id:'f8', n:'8', nome:'Acabamento e entrega', cor:'var(--f8)'}
+];
+
+const ETAPAS = [
+{n:1, fase:'f1', titulo:'Limpeza do terreno e remoção de entulho',
+ o:'Retirar mato, lixo, raízes e entulho do terreno todo, deixando o terreno livre para medir, marcar e escavar.',
+ b:['Projeto aprovado e ART/RRT assinada','Terreno comprado, cercado e com acesso para caminhão','Contêiner ou caçamba contratada para o entulho'],
+ r:['Deixar raiz no lugar: ela apodrece depois e abre buraco embaixo do piso','Entulho enterrado no fundo do terreno, que depois cede','Perder as cotas do projeto por não ter ponto de referência (calçada, muro do vizinho)'],
+ a:['Terreno sem vegetação e sem lixo','Nenhum buraco ou monte solto na área de construção','Caçamba retirada','Fotos do terreno limpo, com o número da rua aparecendo'],
+ ferramentas:'Enxada, foice, carrinho, pá, luvas, botina',
+ tempo:'1 a 3 dias (terreno de 250 m²)',
+ quem:'Servente ou diarista; você confere no fim',
+ norma:'NBR 15575 (desempenho) — preparo do terreno',
+ dica:'Fotografe o terreno limpo com o portão e o número da casa. Serve para provar a situação inicial se o vizinho reclamar depois.'},
+
+{n:2, fase:'f1', titulo:'Canteiro de obras e ligações provisórias',
+ o:'Montar o mínimo para a obra funcionar: água, energia provisória, banheiro, local para guardar material e um canto para o mestre.',
+ b:['Ponto de água e de luz definidos com a concessionária','Espaço livre de 3x3 m no terreno','Tapume já instalado (protege o material)'],
+ r:['Ligar água e luz sem medidor: gera multa e corte no meio da concretagem','Guardar cimento direto no chão: ele endurece em pedra','Banheiro improvisado sem fossa: vira problema sanitário e de vizinhança'],
+ a:['Água corrente e energia com quadro provisório e disjuntor','Cimento e cal sobre palete, cobertos com lona','Banheiro químico ou fossa com tampa','Extintor e kit de primeiros socorros no canteiro'],
+ ferramentas:'Quadro provisório, mangueira, palete, lona, pregos',
+ tempo:'1 a 2 dias',
+ quem:'Eletricista e encanador para as ligações; servente para o resto',
+ norma:'NR-18 (segurança na construção) e NR-24 (condições sanitárias)',
+ dica:'Peça ligação provisória oficial. Custa pouco e evita parar a obra no dia da concretagem.'},
+
+{n:3, fase:'f1', titulo:'Tapumes e sinalização',
+ o:'Fechar o terreno com tapume e colocar placa de obra, protegendo o material e avisando quem passa na calçada.',
+ b:['Alinhamento com a prefeitura conferido (recuo do tapume)','Madeirite ou telha metálica disponível'],
+ r:['Tapume solto que cai com vento e atinge alguém','Falta de placa: fiscalização multa e a obra para','Deixar material de valor na calçada durante a noite'],
+ a:['Tapume firme, sem ponta de prego para a rua','Portão que fecha com cadeado','Placa com responsável técnico, ART/RRT e telefone','Calçada limpa e passagem livre para pedestre'],
+ ferramentas:'Madeirite, sarrafo, martelo, prego, cadeado, tinta',
+ tempo:'1 a 2 dias',
+ quem:'Servente com orientação do mestre',
+ norma:'Código de Obras do município e NR-18',
+ dica:'Pregue o tapume com a ponta do prego para dentro. Prego aparecendo já rendeu processo por acidente na calçada.'},
+
+{n:4, fase:'f1', titulo:'Locação da obra (gabarito)',
+ o:'Marcar no terreno exatamente onde ficam as paredes e os pilares, usando um gabarito de madeira com linha e prego.',
+ b:['Projeto com as medidas e o norte','Terreno limpo e nivelado','Trena de 30 m e nível a laser ou mangueira'],
+ r:['Medir só de um lado: a casa fica torta e o erro aparece na laje','Não conferir a diagonal: um cômodo vira trapézio','Gabarito frouxo que sai do lugar quando o servente encosta'],
+ a:['Diagonais iguais (diferença máxima de 1 cm)','Recuo frontal e lateral iguais ao projeto','Esquadro conferido pelo 3-4-5 em cada canto','Gabarito firme, com estacas cravadas e nível'],
+ ferramentas:'Trena, linha, nível a laser, esquadro, martelo, sarrafo, estacas',
+ tempo:'1 dia',
+ quem:'Mestre ou topógrafo; você confere as diagonais',
+ norma:'NBR 6122 (projetos e execução de fundações)',
+ dica:'Anote as medidas das diagonais no celular. Se o erro aparecer depois, você sabe de onde veio.'},
+
+{n:5, fase:'f1', titulo:'Escavação e movimento de terra',
+ o:'Tirar a terra onde vão as sapatas e o baldrame, e acertar o nível do terreno conforme o projeto.',
+ b:['Locação conferida e aprovada','Saber a profundidade das sapatas pelo projeto de fundação','Verificar se não passa tubulação de água, esgoto ou internet no local'],
+ r:['Escavar menos que o projeto: sapata apoiada em terra fofa','Escavar perto demais da divisa e derrubar o muro do vizinho','Deixar vala aberta na chuva: enche de água e desmorona'],
+ a:['Valas com fundo plano e largura do projeto','Profundidade conferida com trena em vários pontos','Terra guardada longe da borda (mínimo 50 cm)','Nenhuma vala aberta no fim do dia sem proteção'],
+ ferramentas:'Pá, picareta, carrinho, trena, nível',
+ tempo:'2 a 5 dias',
+ quem:'Servente ou mini-escavadeira com operador',
+ norma:'NBR 6122 e NBR 8036 (sondagem)',
+ dica:'Peça a sondagem (SPT) antes. Ela custa pouco e evita descobrir água no subsolo com a vala já aberta.'},
+
+{n:6, fase:'f1', titulo:'Conferência de nível e esquadro',
+ o:'Checar se o gabarito está no nível certo e no esquadro, antes de qualquer concreto.',
+ b:['Gabarito montado','Nível a laser ou mangueira de nível disponível'],
+ r:['Começar a forma com o gabarito fora de nível: a casa inteira herda o erro','Confiar só no olho','Não registrar a cota de referência'],
+ a:['Um ponto de nível marcado em estaca fixa (marco)','Diagonais conferidas de novo','Cota anotada e fotografada','Esquadro certo em todos os cantos'],
+ ferramentas:'Nível a laser, mangueira, trena, estacas, tinta',
+ tempo:'Meio dia',
+ quem:'Mestre',
+ norma:'NBR 6122',
+ dica:'Faça um marco de concreto com um prego no meio, longe do trânsito. É o seu ponto zero até o fim da obra.'},
+
+{n:7, fase:'f1', titulo:'Compactação do fundo e lastro de brita',
+ o:'Apertar o fundo da vala e jogar uma camada de brita para o concreto não misturar com a terra.',
+ b:['Vala escavada e no nível','Brita 1 ou 2 e maço/compactador disponíveis'],
+ r:['Concretar direto na terra fofa: a sapata afunda e trinca a parede','Lastro de brita com terra misturada','Camada fina demais, que não separa nada'],
+ a:['Fundo batido e firme, sem ponto mole','Brita em camada de 5 a 10 cm, uniforme','Fundo sem água acumulada','Largura do lastro igual à da sapata'],
+ ferramentas:'Maço, compactador de placa, pá, brita, trena',
+ tempo:'1 dia',
+ quem:'Servente',
+ norma:'NBR 6122',
+ dica:'Bata o pé no fundo: se afundar, ainda tem terra fofa. Compacte mais antes de concretar.'},
+
+{n:8, fase:'f2', titulo:'Forma das sapatas',
+ o:'Montar as caixas de madeira que dão o formato e a altura das sapatas.',
+ b:['Lastro de brita pronto','Madeira de forma (compensado ou tábua) e desmoldante','Medidas das sapatas no projeto'],
+ r:['Forma torta ou fora de medida: o pilar fica fora do centro da sapata','Forma sem escoramento que abre na hora do concreto','Esquecer o desmoldante e quebrar a madeira na desforma'],
+ a:['Medidas conferidas com trena em cada sapata','Forma travada com sarrafo e estaca','Altura igual em todas as sapatas (conferida no nível)','Pilar marcado no centro da sapata'],
+ ferramentas:'Compensado, sarrafo, martelo, prego, desmoldante, trena',
+ tempo:'1 a 2 dias',
+ quem:'Carpinteiro',
+ norma:'NBR 14931 (execução de estruturas de concreto)',
+ dica:'Marque o centro do pilar com um prego na forma. Depois é só esticar a linha e a ferragem entra no lugar certo.'},
+
+{n:9, fase:'f2', titulo:'Armadura das sapatas',
+ o:'Colocar o ferro (aço) dentro da forma, com o espaçamento e o cobrimento que o projeto pede.',
+ b:['Forma pronta e conferida','Aço cortado e dobrado conforme o projeto','Espaçadores (caranguejos) para o ferro não encostar na terra'],
+ r:['Ferro encostado no chão: enferruja e perde aderência','Espaçamento diferente do projeto (ferro faltando)','Emenda de ferro no meio do vão, onde a força é maior'],
+ a:['Espaçamento conferido com trena em 2 pontos','Cobrimento de 3 a 5 cm com espaçador','Ferro limpo, sem óleo e sem terra','Amarração firme, sem ferro solto'],
+ ferramentas:'Aço, armação, arame recozido, alicate, trena, espaçadores',
+ tempo:'1 dia',
+ quem:'Armador',
+ norma:'NBR 7480 (aço) e NBR 6118 (projeto de concreto)',
+ dica:'Confira o diâmetro do ferro na etiqueta do fornecedor. Já vi obra inteira com ferro 8 mm no lugar de 10 mm.'},
+
+{n:10, fase:'f2', titulo:'Concretagem das sapatas',
+ o:'Lançar o concreto dentro da forma, adensar com vibrador e deixar curar.',
+ b:['Armadura conferida e aprovada','Concreto contratado ou misturado no local','Vibrador e pessoal disponíveis'],
+ r:['Concreto velho (mais de 2 horas) que perde resistência','Falta de vibração: buraco dentro da sapata','Jogar concreto de 2 m de altura: separa a brita da massa'],
+ a:['Concreto lançado em camadas e vibrado','Sapata cheia até a altura da forma','Superfície desempenada','Cura molhada por pelo menos 3 dias'],
+ ferramentas:'Betoneira ou caminhão, vibrador, pá, desempenadeira, mangueira',
+ tempo:'1 dia',
+ quem:'Equipe de concretagem',
+ norma:'NBR 14931 e NBR 12655 (preparo de concreto)',
+ dica:'Peça o corpo de prova (testemunho) do concreto usinado. É a prova se alguém questionar a resistência.'},
+
+{n:11, fase:'f2', titulo:'Forma e armadura do baldrame',
+ o:'Montar a viga de concreto que corre embaixo das paredes, ligando todas as sapatas.',
+ b:['Sapatas concretadas e curadas','Forma de madeira e ferro do projeto','Nível e linha esticada entre sapatas'],
+ r:['Baldrame fora de nível: a parede fica torta e o piso desnivela','Ferro do baldrame emendado no mesmo ponto em todas as vigas','Forma estufada pelo concreto, aumentando a seção'],
+ a:['Baldrame no nível, conferido com mangueira ou laser','Largura e altura iguais ao projeto','Ferro com cobrimento e transpasse correto nos cantos','Forma travada a cada 50 cm'],
+ ferramentas:'Compensado, sarrafo, aço, arame, trena, nível',
+ tempo:'2 a 3 dias',
+ quem:'Carpinteiro e armador',
+ norma:'NBR 6118 e NBR 14931',
+ dica:'Confira o nível do baldrame com mangueira de água em 3 pontos. É a etapa que mais erro passa batido.'},
+
+{n:12, fase:'f2', titulo:'Concretagem do baldrame',
+ o:'Concretar a viga baldrame, vibrando bem, e manter molhado para curar.',
+ b:['Forma e armadura conferidas','Concreto disponível','Dia sem chuva forte'],
+ r:['Concretar com água dentro da forma: o concreto perde força','Tirar a forma cedo (menos de 3 dias) e a viga quebrar a quina','Não curar: trinca por retração'],
+ a:['Viga cheia, sem bicheira','Topo nivelado e desempenado','Forma retirada depois de 3 dias','Cura molhada feita por 7 dias'],
+ ferramentas:'Betoneira, vibrador, desempenadeira, mangueira',
+ tempo:'1 dia',
+ quem:'Equipe de concretagem',
+ norma:'NBR 14931',
+ dica:'No dia seguinte à concretagem, molhe a viga de manhã e à tarde. Custa zero e evita trinca.'},
+
+{n:13, fase:'f2', titulo:'Impermeabilização e drenagem do baldrame',
+ o:'Proteger a parte de baixo da parede contra a umidade que sobe do chão.',
+ b:['Baldrame concretado e curado','Manta asfáltica ou argamassa impermeável','Tubo dreno e brita (se o terreno for úmido)'],
+ r:['Pular esta etapa: o reboco descasca e o rodapé mofa em 2 anos','Impermeabilizar com a superfície suja ou molhada','Não fazer drenagem em terreno com nascente'],
+ a:['Superfície limpa, seca e sem ponta de concreto','Impermeabilização contínua, sem falha nos cantos','Dreno com caimento para fora do terreno','Fotos da etapa pronta antes de aterrar'],
+ ferramentas:'Manta asfáltica ou argamassa polimérica, maçarico ou trincha, tubo dreno',
+ tempo:'1 a 2 dias',
+ quem:'Impermeabilizador ou pedreiro treinado',
+ norma:'NBR 9575 e NBR 9574 (impermeabilização)',
+ dica:'Fotografe o baldrame impermeabilizado antes do aterro. É a única prova de que a etapa existiu.'},
+
+{n:14, fase:'f2', titulo:'Reaterro e compactação interna',
+ o:'Devolver terra dentro da obra, em camadas, apertando bem, para o piso não afundar depois.',
+ b:['Baldrame impermeabilizado e drenagem pronta','Terra limpa, sem entulho nem resto de comida','Compactador disponível'],
+ r:['Jogar terra de uma vez e não compactar: o piso cede e trinca','Usar terra com matéria orgânica: apodrece e afunda','Aterro encostado na parede sem proteção'],
+ a:['Camadas de 20 cm, cada uma compactada','Nível final igual ao projeto','Sem entulho misturado','Nenhum ponto mole ao pisar'],
+ ferramentas:'Compactador de placa (sapo), carrinho, pá, mangueira',
+ tempo:'2 a 4 dias',
+ quem:'Servente com compactador',
+ norma:'NBR 6122',
+ dica:'Molhe um pouco cada camada antes de compactar. Terra seca não compacta, só levanta poeira.'}
+,
+{n:15, fase:'f3', titulo:'Forma dos pilares',
+ o:'Montar as caixas de madeira que dão o formato dos pilares, no prumo e no esquadro.',
+ b:['Baldrame concretado e curado','Arranque do pilar (ferro) já saindo do baldrame','Compensado, sarrafo e escoramento disponíveis'],
+ r:['Pilar fora de prumo: a parede fica torta e o reboco fica grosso','Forma aberta na base: vaza concreto e cria bicheira','Não travar a forma: ela estufa com o peso do concreto'],
+ a:['Prumo conferido nos dois sentidos com nível de bolha','Seção igual ao projeto (ex: 14x30 cm)','Forma travada em cima, no meio e embaixo','Base vedada para não vazar concreto'],
+ ferramentas:'Compensado, sarrafo, martelo, prego, nível, prumo, trena',
+ tempo:'2 a 4 dias (casa térrea)',
+ quem:'Carpinteiro',
+ norma:'NBR 14931',
+ dica:'Confira o prumo com o nível encostado na forma. Um pilar torto de 2 cm vira 2 cm de reboco a mais na parede inteira.'},
+
+{n:16, fase:'f3', titulo:'Armadura dos pilares',
+ o:'Colocar o ferro do pilar, emendando com o arranque do baldrame e deixando o comprimento certo.',
+ b:['Forma do pilar montada','Ferro cortado e dobrado pelo projeto','Arame recozido e espaçadores'],
+ r:['Emendar todo o ferro na mesma altura: ponto fraco na estrutura','Ferro sem estribo no espaçamento certo','Ferro encostado na forma, sem cobrimento'],
+ a:['Transpasse de emenda conforme projeto (normalmente 40 a 50 vezes o diâmetro)','Estribos a cada 15 ou 20 cm, amarrados','Cobrimento com espaçador ou pastilha','Ferro no centro da seção'],
+ ferramentas:'Ferro, estribo, arame, alicate, trena, espaçadores',
+ tempo:'2 a 3 dias',
+ quem:'Armador',
+ norma:'NBR 6118 e NBR 7480',
+ dica:'Emende o ferro de um pilar na altura da cintura e o do pilar vizinho no pé. Nunca todos no mesmo nível.'},
+
+{n:17, fase:'f3', titulo:'Concretagem dos pilares',
+ o:'Lançar o concreto no pilar em camadas, vibrando com cuidado para não estourar a forma.',
+ b:['Armadura conferida e forma travada','Concreto disponível','Vibrador de mangueira (não de imersão curta)'],
+ r:['Jogar concreto de cima sem funil: separa a massa','Vibrar demais e estourar a forma','Deixar concreto cair na laje e secar: vira entulho'],
+ a:['Pilar cheio até a cota da viga','Sem bicheira nas quinas','Prumo conferido depois de concretar','Cura feita nos 3 dias seguintes'],
+ ferramentas:'Betoneira, vibrador, funil, desempenadeira, mangueira',
+ tempo:'1 dia',
+ quem:'Equipe de concretagem',
+ norma:'NBR 14931 e NBR 12655',
+ dica:'Use um funil ou uma bica de madeira. Concreto caindo de 2,5 m chega na base separado, sem brita.'},
+
+{n:18, fase:'f3', titulo:'Escoramento e forma de vigas',
+ o:'Montar o assoalho (fundo) das vigas e as laterais, apoiado em escoras firmes.',
+ b:['Pilares concretados','Escoras, garfos e compensado disponíveis','Projeto com a posição e o tamanho das vigas'],
+ r:['Escora em piso frouxo que afunda com o peso do concreto','Viga sem contra-flecha: fica com barriga depois','Fundo da viga fora de nível'],
+ a:['Escoras apoiadas em base firme (não em terra solta)','Fundo da viga nivelado e alinhado com o pilar','Laterais travadas a cada 50 cm','Espaçamento de escoras conforme projeto (em geral 80 a 100 cm)'],
+ ferramentas:'Escoras metálicas ou madeira, garfo, compensado, nível, martelo',
+ tempo:'3 a 5 dias',
+ quem:'Carpinteiro',
+ norma:'NBR 14931',
+ dica:'Ponha um calço de madeira dura embaixo de cada escora. Escora direto na terra afunda quando o concreto chega.'},
+
+{n:19, fase:'f3', titulo:'Armadura de vigas',
+ o:'Colocar o ferro longitudinal e os estribos das vigas, com o cobrimento certo.',
+ b:['Forma de vigas pronta','Ferro e estribos cortados conforme projeto','Espaçadores e arame'],
+ r:['Ferro negativo (o de cima) colocado embaixo: a viga trinca','Estribo faltando perto do pilar, onde a força é maior','Ferro apoiado direto no fundo da forma'],
+ a:['Ferro superior e inferior conforme projeto','Estribos mais juntos nos apoios (perto dos pilares)','Cobrimento de 2,5 cm com espaçador','Amarração firme e ferragem limpa'],
+ ferramentas:'Ferro, estribo, arame, alicate, trena, espaçadores',
+ tempo:'2 a 4 dias',
+ quem:'Armador',
+ norma:'NBR 6118',
+ dica:'Antes de concretar, passe a mão: o ferro de cima precisa estar em cima. Trocar é o erro mais comum e o mais caro.'},
+
+{n:20, fase:'f3', titulo:'Armadura de laje',
+ o:'Montar a tela de ferro da laje e os ferros negativos em cima das vigas.',
+ b:['Vigas armadas e forma da laje pronta (assoalho e escoras)','Ferro da laje cortado','Espaçadores tipo caranguejo'],
+ r:['Negativo sem o comprimento certo: trinca em cima da viga','Ferro pisoteado no dia da concretagem','Laje sem espaçador: ferro no fundo e ferrugem aparente'],
+ a:['Malha com espaçamento do projeto (ex: 15x15 cm)','Negativos com comprimento e dobra conforme projeto','Ferro amarrado e sobre espaçadores','Nenhum ferro faltando nas bordas'],
+ ferramentas:'Ferro, arame, alicate, trena, espaçadores, cavalete',
+ tempo:'2 a 4 dias',
+ quem:'Armador',
+ norma:'NBR 6118 e NBR 7480',
+ dica:'Coloque tabuas para circular sobre a ferragem. Servente pisando no ferro desmancha a laje inteira.'},
+
+{n:21, fase:'f3', titulo:'Tubulações embutidas antes da concretagem',
+ o:'Passar eletrodutos e tubos de água dentro da laje antes de concretar, para não quebrar depois.',
+ b:['Ferragem da laje pronta','Projeto elétrico e hidráulico em mãos','Tubos, conexões e fita para vedar as pontas'],
+ r:['Tubo passando no meio da viga: enfraquece a estrutura','Furar a laje depois: remendo sempre aparece na pintura','Eletroduto entupido com concreto'],
+ a:['Tubos amarrados na ferragem, sem cruzar viga','Pontas vedadas com fita ou sacola','Curva suave, sem amassar o tubo','Caixas de luz marcadas no lugar do projeto'],
+ ferramentas:'Eletroduto, tubo, conexões, arame, fita, serra',
+ tempo:'1 a 2 dias',
+ quem:'Eletricista e encanador junto com o armador',
+ norma:'NBR 5410 (elétrica) e NBR 5626 (água fria)',
+ dica:'Passe um arame guia dentro de cada eletroduto antes de concretar. Depois é só puxar a fiação por ele.'},
+
+{n:22, fase:'f3', titulo:'Concretagem da laje',
+ o:'Concretar a laje de uma vez, espalhando, vibrando e nivelando.',
+ b:['Ferragem e tubulações conferidas','Escoras todas no lugar','Concreto agendado com antecedência'],
+ r:['Concretar em etapas com junta fria no meio do vão','Não vibrar: laje com bicheira e infiltração','Deixar gente andando antes de o concreto pegar'],
+ a:['Laje concretada de uma vez, sem junta no meio','Espessura conferida com pontalete marcado','Superfície desempenada e no nível','Cura molhada iniciada no dia seguinte'],
+ ferramentas:'Caminhão ou betoneira, vibrador, régua, desempenadeira, mangueira',
+ tempo:'1 dia (laje de até 100 m²)',
+ quem:'Equipe de concretagem',
+ norma:'NBR 14931 e NBR 15575',
+ dica:'Marque a espessura da laje num pontalete com fita colorida. Assim ninguém deixa a laje fina sem perceber.'},
+
+{n:23, fase:'f3', titulo:'Cura, desforma e retirada de escoras',
+ o:'Manter o concreto molhado e só tirar forma e escoras no prazo certo.',
+ b:['Concretagem concluída','Calendário com a data da concretagem anotada'],
+ r:['Tirar escora em 3 dias: laje cede e trinca','Desformar batendo com marreta: quebra a quina','Não curar: aparece trinca de retração em 30 dias'],
+ a:['Cura molhada por 7 dias (estrutura)','Escoras retiradas só após 21 dias (ou conforme projeto)','Quinas inteiras, sem quebra','Nenhuma trinca visível na laje'],
+ ferramentas:'Mangueira, regador, pé de cabra, marreta de borracha',
+ tempo:'7 dias de cura + retirada gradual',
+ quem:'Servente e mestre',
+ norma:'NBR 14931',
+ dica:'Escreva com giz a data da concretagem na própria laje. Ninguém precisa lembrar de cabeça.'},
+
+{n:24, fase:'f4', titulo:'Marcação das paredes no piso',
+ o:'Desenhar no piso onde cada parede vai ficar, seguindo o projeto.',
+ b:['Laje ou contrapiso pronto e limpo','Projeto com as medidas dos cômodos','Linha, trena e esquadro'],
+ r:['Medir de parede a parede sem conferir a diagonal: cômodo torto','Marcar sem considerar a espessura do revestimento','Perder a referência do projeto (falta de ponto fixo)'],
+ a:['Medidas dos cômodos conferidas com trena','Diagonais iguais em cada cômodo','Portas e janelas marcadas no lugar certo','Traço visível e fácil de apagar'],
+ ferramentas:'Linha, trena, esquadro, giz ou tinta, metro',
+ tempo:'1 dia',
+ quem:'Mestre ou pedreiro',
+ norma:'NBR 8545 (alvenaria sem função estrutural)',
+ dica:'Confira a diagonal de cada cômodo. Dois centímetros de diferença já aparecem no piso e ninguém sabe de onde veio.'},
+
+{n:25, fase:'f4', titulo:'Primeira fiada e prumo',
+ o:'Assentar a primeira fileira de blocos no nível, que serve de guia para a parede toda.',
+ b:['Paredes marcadas no piso','Blocos, argamassa e nível disponíveis','Linha esticada no esquadro'],
+ r:['Primeira fiada fora de nível: a parede inteira sobe torta','Argamassa muito grossa que estufa a parede','Bloco molhado demais que escorrega'],
+ a:['Primeira fiada no nível (conferida com mangueira ou laser)','Juntas de 1 a 1,5 cm, uniformes','Bloco alinhado na linha e no esquadro','Cantos levantados primeiro (guias)'],
+ ferramentas:'Nível, linha, prumo, colher de pedreiro, masseira, trena',
+ tempo:'1 dia por parede',
+ quem:'Pedreiro',
+ norma:'NBR 8545 e NBR 15270 (blocos cerâmicos)',
+ dica:'Levante primeiro os cantos de cada parede e estique a linha entre eles. Parede reta sai do canto, não do meio.'},
+
+{n:26, fase:'f4', titulo:'Elevação da alvenaria',
+ o:'Subir as paredes fiada por fiada, amarrando os blocos e mantendo prumo e nível.',
+ b:['Primeira fiada pronta e no nível','Blocos e argamassa na quantidade da etapa','Andaime ou plataforma segura'],
+ r:['Parede sem amarração nos cantos: aparece trinca vertical','Junta de argamassa falhada (buraco entre blocos)','Subir parede de 3 m num dia e ela estufar'],
+ a:['Fiadas amarradas nos cantos (bloco intercalado)','Juntas cheias, sem vazio','Prumo conferido a cada 3 fiadas','Parede reta na linha e no nível'],
+ ferramentas:'Colher, masseira, nível, prumo, linha, andaime, trena',
+ tempo:'1 a 2 dias por parede',
+ quem:'Pedreiro e servente',
+ norma:'NBR 8545',
+ dica:'Nunca suba mais de 1,5 m de parede por dia. Argamassa fresca embaixo não segura peso em cima.'},
+
+{n:27, fase:'f4', titulo:'Vergas e contravergas',
+ o:'Colocar uma viga de concreto (ou bloco canaleta grauteado) em cima e embaixo de cada abertura de porta e janela.',
+ b:['Parede levantada até a altura da abertura','Canaleta ou forma de madeira e ferro','Argamassa ou concreto disponível'],
+ r:['Abertura sem verga: trinca em diagonal no canto da janela','Verga curta, que não apoia em pelo menos 20 cm de cada lado','Contraverga esquecida embaixo da janela'],
+ a:['Verga apoiada em pelo menos 20 a 30 cm de cada lado da abertura','Ferro dentro da canaleta e grauteado','Contraverga com caimento para fora (pingadeira)','Sem trinca no canto depois de 30 dias'],
+ ferramentas:'Canaleta, ferro, concreto, forma, nível, colher',
+ tempo:'1 dia para todas as aberturas de um pavimento',
+ quem:'Pedreiro',
+ norma:'NBR 8545 e NBR 6118',
+ dica:'É a etapa mais ignorada da obra e a que mais gera trinca de janela. Não deixe passar.'},
+
+{n:28, fase:'f4', titulo:'Encunhamento (última fiada)',
+ o:'Fechar a parede até a laje com uma fiada final apertada, que trava a alvenaria.',
+ b:['Parede levantada até faltar 3 a 5 cm da laje','Argamassa expansiva ou cunha de madeira','Espera de 7 dias após a parede subir'],
+ r:['Encunhar no mesmo dia: a parede não assentou e trinca','Deixar vão grande e encher de argamassa fraca','Encunhar com o pé de cabra forçando demais'],
+ a:['Fiada de encunhamento apertada, sem vão','Espera mínima de 7 dias antes de encunhar','Argamassa forte (traço 1:3) ou cunha','Sem trinca horizontal na ligação com a laje'],
+ ferramentas:'Argamassa, colher, cunha, martelo, trena',
+ tempo:'1 dia',
+ quem:'Pedreiro',
+ norma:'NBR 8545',
+ dica:'Espere a parede assentar. Encunhar no mesmo dia é a receita da trinca horizontal em cima da parede.'},
+
+{n:29, fase:'f4', titulo:'Conferência de prumo, nível e esquadro',
+ o:'Passar o olho técnico na alvenaria toda antes de começar revestimento e instalação.',
+ b:['Paredes levantadas e encunhadas','Prumo, nível, trena e esquadro em mãos'],
+ r:['Parede fora de prumo descoberta depois do reboco: retrabalho caro','Cômodo em trapézio que aparece na hora de assentar piso','Abertura de porta fora de medida'],
+ a:['Prumo de todas as paredes conferido','Esquadro dos cômodos conferido pelas diagonais','Medidas de portas e janelas iguais ao projeto','Nenhuma trinca visível'],
+ ferramentas:'Prumo, nível, trena, esquadro, linha',
+ tempo:'Meio dia por pavimento',
+ quem:'Mestre ou engenheiro',
+ norma:'NBR 8545 e NBR 15575',
+ dica:'Corrija agora, com massa e talhadeira. Depois do reboco, corrigir custa 10 vezes mais.'}
+,
+{n:30, fase:'f5', titulo:'Elétrica: marcação dos pontos e eletrodutos',
+ o:'Marcar onde ficam tomadas, interruptores e luminárias e abrir os rasgos na parede para os eletrodutos.',
+ b:['Paredes levantadas e conferidas','Projeto elétrico com a altura de cada ponto','Eletrodutos, caixas e ponteiro/rompedor'],
+ r:['Tomada a 30 cm do chão na cozinha, atrás do armário','Ponto de ar-condicionado sem prever o dreno','Rasgo profundo que corta o bloco e enfraquece a parede'],
+ a:['Alturas conferidas: interruptor 1,10 m, tomada 0,30 m (ou 1,10 m em área molhada)','Rasgos verticais e rasos (sem cortar o bloco todo)','Caixa de tomada na mesma altura em toda a casa','Pontos de TV, internet e ar-condicionado previstos'],
+ ferramentas:'Trena, lápis, ponteiro, rompedor, eletroduto, caixas',
+ tempo:'2 a 4 dias',
+ quem:'Eletricista',
+ norma:'NBR 5410 (instalações elétricas de baixa tensão)',
+ dica:'Ande pela casa imaginando os móveis antes de marcar. Tomada escondida atrás da geladeira é tomada que não existe.'},
+
+{n:31, fase:'f5', titulo:'Elétrica: caixas, quadros e conduletes',
+ o:'Fixar as caixas de luz, o quadro de distribuição e deixar os eletrodutos prontos e alinhados.',
+ b:['Rasgos prontos','Caixas e quadro de distribuição disponíveis','Argamassa para fixar'],
+ r:['Quadro em local de difícil acesso ou longe da entrada','Caixa torta e desalinhada','Caixa de passagem enterrada sem tampa'],
+ a:['Caixas alinhadas, no prumo e na mesma altura','Quadro com espaço para os disjuntores do projeto','Eletrodutos entrando nas caixas com folga','Caixas limpas, sem argamassa dentro'],
+ ferramentas:'Argamassa, colher, nível, caixas, quadro, trena',
+ tempo:'2 a 3 dias',
+ quem:'Eletricista',
+ norma:'NBR 5410',
+ dica:'Deixe o quadro com 20% de espaço livre. Depois sempre entra um disjuntor a mais.'},
+
+{n:32, fase:'f5', titulo:'Elétrica: fiação e identificação',
+ o:'Passar os fios pelos eletrodutos, ligar os circuitos e identificar cada um no quadro.',
+ b:['Eletrodutos e caixas prontos','Fios nas bitolas do projeto','Arame guia já passado nos tubos'],
+ r:['Fio fino em chuveiro ou ar-condicionado: esquenta e pega fogo','Misturar cores: fase, neutro e terra todos iguais','Circuito sem identificação no quadro'],
+ a:['Bitola correta por circuito (conferida no projeto)','Cores padrão: fase, neutro azul, terra verde/amarelo','Cada circuito identificado no quadro com etiqueta','Teste de continuidade feito em todos os pontos'],
+ ferramentas:'Fios, alicate, chave de fenda, fita, etiqueta, multímetro',
+ tempo:'3 a 5 dias',
+ quem:'Eletricista',
+ norma:'NBR 5410',
+ dica:'Fotografe o quadro aberto com as etiquetas. Daqui a dois anos ninguém lembra qual disjuntor é da cozinha.'},
+
+{n:33, fase:'f5', titulo:'Hidráulica: água fria e teste de pressão',
+ o:'Passar os tubos de água fria, soldar as conexões e testar tudo sob pressão antes de fechar a parede.',
+ b:['Projeto hidráulico com os pontos','Tubos, conexões e cola/solda apropriada','Bomba de teste ou registro para pressurizar'],
+ r:['Fechar a parede sem testar: vazamento aparece no reboco','Usar conexão de rosca mal vedada em parede','Tubo de diâmetro menor que o projeto (perde pressão no chuveiro)'],
+ a:['Teste de pressão feito (mínimo 24 h) sem cair a pressão','Tubos alinhados e no prumo nos pontos','Registro geral em local acessível','Fotos de toda a tubulação antes de fechar'],
+ ferramentas:'Tubos, conexões, cola, bomba de teste, chave, nível',
+ tempo:'3 a 5 dias + 24 h de teste',
+ quem:'Encanador',
+ norma:'NBR 5626 (instalação predial de água fria)',
+ dica:'Deixe o teste pressurizado de um dia para o outro e fotografe o manômetro. Se cair, você descobre antes do reboco.'},
+
+{n:34, fase:'f5', titulo:'Hidráulica: água quente',
+ o:'Passar a tubulação de água quente (ou a infraestrutura para o aquecimento) separada da água fria.',
+ b:['Projeto de água quente definido','Tubo adequado para temperatura (PPR ou cobre)','Pontos de chuveiro e torneira marcados'],
+ r:['Usar tubo de água fria na linha quente: deforma e vaza','Tubo quente encostado no frio: perde calor','Esquecer o retorno ou a válvula de alívio'],
+ a:['Tubulação identificada (fita ou tinta)','Distanciamento da linha fria','Teste de pressão a quente feito','Pontos na altura certa (chuveiro a 2,10 m)'],
+ ferramentas:'Tubo PPR/cobre, termofusora ou solda, conexões, chave',
+ tempo:'2 a 4 dias',
+ quem:'Encanador',
+ norma:'NBR 7198 (água quente) e NBR 5626',
+ dica:'Marque a linha quente com fita vermelha na parede antes de fechar. Evita furar o tubo quente ao pendurar espelho.'},
+
+{n:35, fase:'f5', titulo:'Esgoto e ventilação',
+ o:'Montar a rede de esgoto com caimento certo, caixas de inspeção e a coluna de ventilação.',
+ b:['Projeto de esgoto com os caimentos','Tubos de 40, 50, 75 e 100 mm e conexões','Caixas de inspeção e gordura'],
+ r:['Caimento errado: entope em 6 meses','Falta de ventilação: o ralo puxa o cheiro do esgoto','Curva 90 graus fechada no lugar de curva longa'],
+ a:['Caimento de 1% a 2% conferido com nível','Caixa de inspeção em cada mudança de direção','Coluna de ventilação até acima da cobertura','Teste de estanqueidade com água feito'],
+ ferramentas:'Tubos, conexões, cola, nível, trena, serra',
+ tempo:'3 a 5 dias',
+ quem:'Encanador',
+ norma:'NBR 8160 (sistemas prediais de esgoto sanitário)',
+ dica:'Encha a rede de água antes de fechar e veja se o nível se mantém. É o teste mais barato que existe.'},
+
+{n:36, fase:'f5', titulo:'Águas pluviais',
+ o:'Levar a água da chuva do telhado até a rua ou o poço, sem molhar a parede nem o vizinho.',
+ b:['Telhado ou laje com caimento definido','Calhas, condutores e caixas de areia','Projeto com o destino da água'],
+ r:['Jogar a água na calçada do vizinho: briga e processo','Condutor sem caixa de areia: entope com folha','Calha pequena para o volume de chuva da região'],
+ a:['Calha com caimento para o condutor','Condutor descendo até o chão, sem soltar na parede','Caixa de areia e grelha no ponto de saída','Água escoando para a rua ou infiltração no terreno'],
+ ferramentas:'Calha, tubo, conexões, serra, cola, nível, broca',
+ tempo:'2 a 3 dias',
+ quem:'Encanador ou serralheiro',
+ norma:'NBR 10844 (instalações prediais de águas pluviais)',
+ dica:'Ponha tela na boca da calha. Folha de árvore é a causa número 1 de calha entupida e infiltração no forro.'},
+
+{n:37, fase:'f5', titulo:'Gás e infraestrutura de ar-condicionado',
+ o:'Deixar prontos os caminhos de gás (se houver) e de ar-condicionado, antes de fechar as paredes.',
+ b:['Projeto de gás e de climatização','Tubos, eletrodutos e drenos','Profissional habilitado para o gás'],
+ r:['Instalar gás sem profissional habilitado: risco de explosão e multa','Esquecer o dreno do ar-condicionado','Furar viga para passar tubo'],
+ a:['Tubulação de gás aparente e sinalizada (amarela)','Dreno do split com caimento para fora','Tubulação de gás testada e com laudo do instalador','Pontos de ar-condicionado na posição do projeto'],
+ ferramentas:'Tubo de cobre, conexões, eletroduto, fita amarela, broca',
+ tempo:'1 a 2 dias',
+ quem:'Instalador de gás habilitado e técnico de ar-condicionado',
+ norma:'NBR 15526 (instalações de gás) e NBR 16401 (climatização)',
+ dica:'Já deixe o dreno do ar-condicionado passando dentro da alvenaria. Pinga na parede depois e mancha tudo.'},
+
+{n:38, fase:'f6', titulo:'Estrutura do telhado',
+ o:'Montar as tesouras, terças e caibros que sustentam as telhas.',
+ b:['Laje ou paredes no nível e com cinta pronta','Madeira tratada ou metálica','Projeto do telhado com a inclinação'],
+ r:['Madeira sem tratamento: cupim em 3 anos','Tesoura fora de esquadro: telhado torto e telha solta','Inclinação menor que a telha pede: chuva entra'],
+ a:['Madeira tratada e seca','Tesouras no esquadro e no prumo','Inclinação conforme o tipo de telha','Fixação com parafuso ou prego galvanizado'],
+ ferramentas:'Madeira, serrote, martelo, nível, trena, linha, parafusadeira',
+ tempo:'3 a 6 dias',
+ quem:'Carpinteiro',
+ norma:'NBR 7190 (madeira) e NBR 15575',
+ dica:'Confira a inclinação com um nível e um pedaço de madeira graduado. Telha cerâmica pede em torno de 30%.'},
+
+{n:39, fase:'f6', titulo:'Telhamento',
+ o:'Assentar as telhas na ordem certa, começando por baixo, para a água escorrer sem voltar.',
+ b:['Estrutura do telhado pronta e conferida','Telhas na quantidade certa, do mesmo lote','Andaime ou linha de vida para segurança'],
+ r:['Começar por cima: a telha de baixo fica por cima e a água entra','Telha quebrada no meio do telhado','Pisar na telha e trincar sem perceber'],
+ a:['Telhamento começando pela beira e subindo','Telhas alinhadas e sem fresta','Nenhuma telha quebrada ou manchada','Cumeeira assentada com argamassa ou peça própria'],
+ ferramentas:'Telhas, martelo, prego, linha, escada, EPI',
+ tempo:'2 a 5 dias',
+ quem:'Telhadista',
+ norma:'NBR 15575 e norma do fabricante da telha',
+ dica:'Compre 5% a mais de telha do mesmo lote. Telha de lote diferente muda de tom e aparece a emenda no telhado.'},
+
+{n:40, fase:'f6', titulo:'Calhas, rufos e condutores',
+ o:'Vedar os encontros do telhado com a parede (rufo) e instalar as calhas que recolhem a água.',
+ b:['Telhado montado','Chapa galvanizada ou alumínio para rufo e calha','Condutores já posicionados'],
+ r:['Rufo mal encaixado: infiltração no forro na primeira chuva','Calha sem caimento: água parada e mosquito','Emenda de calha colada errado que solta'],
+ a:['Rufo embutido na parede e vedado','Calha com caimento para o condutor','Emendas soldadas ou vedadas','Teste com mangueira feito antes de fechar o forro'],
+ ferramentas:'Chapa, tesoura de metal, rebite, vedante, nível, trena',
+ tempo:'2 a 3 dias',
+ quem:'Serralheiro ou calheiro',
+ norma:'NBR 10844',
+ dica:'Jogue água com a mangueira no telhado e fique embaixo olhando. Cinco minutos de teste evitam meses de mancha.'},
+
+{n:41, fase:'f6', titulo:'Subcobertura e ventilação do telhado',
+ o:'Colocar a manta de subcobertura e deixar o telhado respirar, evitando calor e umidade no forro.',
+ b:['Telhamento concluído','Manta de subcobertura e fita dupla face','Aberturas de ventilação previstas'],
+ r:['Telhado sem ventilação: forro cozinha e mofa','Manta mal esticada que rasga e vira funil','Fechar todas as telhas de ventilação'],
+ a:['Manta esticada e fixada nos caibros','Aberturas de ventilação (telha ventilada ou beiral aberto)','Nenhum ponto de água entrando','Temperatura do forro mais baixa no teste'],
+ ferramentas:'Manta, grampeador, fita, telha ventilada, escada',
+ tempo:'1 a 2 dias',
+ quem:'Telhadista',
+ norma:'NBR 15575 (desempenho térmico)',
+ dica:'Se o forro esquenta demais, a conta de luz sobe. Ventilação no telhado é economia todo mês.'},
+
+{n:42, fase:'f6', titulo:'Impermeabilização de lajes expostas',
+ o:'Impermeabilizar lajes de cobertura, terraços e varandas que ficam expostos à chuva.',
+ b:['Laje limpa, seca e curada (mínimo 28 dias)','Manta asfáltica ou sistema impermeabilizante','Caimento e ralos prontos'],
+ r:['Impermeabilizar com a laje úmida: a manta descola','Ralo sem reforço: infiltração no ponto mais crítico','Não testar: descobre a falha no inverno'],
+ a:['Superfície regularizada e seca','Manta com transpasse de 10 cm e subida de 20 cm nas paredes','Reforço nos ralos e cantos','Teste de lâmina de água por 72 h sem vazar'],
+ ferramentas:'Manta asfáltica, maçarico, primer, ralo, mangueira',
+ tempo:'2 a 4 dias + 3 dias de teste',
+ quem:'Impermeabilizador',
+ norma:'NBR 9575 e NBR 9574',
+ dica:'Encha a laje de água por 3 dias e olhe o teto do andar de baixo. Se não manchar, pode confiar.'}
+,
+{n:43, fase:'f7', titulo:'Chapisco',
+ o:'Jogar uma camada áspera de argamassa na parede para o emboço grudar e não cair.',
+ b:['Alvenaria limpa, sem poeira e sem tinta','Cimento, areia grossa e água','Parede molhada antes de começar'],
+ r:['Chapiscar parede seca: a argamassa desidrata e solta','Chapisco liso demais: o emboço descola em placas','Pular o chapisco no teto e na laje'],
+ a:['Superfície áspera e uniforme','Espessura de 0,5 a 1 cm','Sem falhas ou partes lisas','Parede molhada antes e depois'],
+ ferramentas:'Cimento, areia, masseira, colher, broxa, peneira',
+ tempo:'1 a 2 dias por casa',
+ quem:'Pedreiro e servente',
+ norma:'NBR 13281 (argamassas) e NBR 13755',
+ dica:'Se o chapisco estiver soltando com a unha, ele não está bom. Refazer agora custa 10 vezes menos.'},
+
+{n:44, fase:'f7', titulo:'Emboço interno',
+ o:'Deixar a parede reta e no prumo com a primeira camada grossa de argamassa.',
+ b:['Chapisco curado (mínimo 3 dias)','Massa de emboço preparada','Taliscas e mestras no prumo'],
+ r:['Parede sem mestra: fica ondulada e aparece na luz','Emboço grosso demais de uma vez: escorre e trinca','Não curar: trinca de retração e reboco oco'],
+ a:['Paredes no prumo (tolerância de 3 mm em 2 m)','Espessura de 1,5 a 2,5 cm','Superfície desempenada, sem ondulação','Cura molhada por 3 dias'],
+ ferramentas:'Argamassa, desempenadeira, régua, prumo, talisca, broxa',
+ tempo:'4 a 8 dias',
+ quem:'Pedreiro',
+ norma:'NBR 13755 e NBR 13281',
+ dica:'Encoste uma régua de 2 m na parede. Se entrar luz embaixo, o emboço está ondulado e a pintura vai denunciar.'},
+
+{n:45, fase:'f7', titulo:'Reboco externo',
+ o:'Fechar a fachada com a camada final de argamassa, no prumo e com caimento nos peitoris.',
+ b:['Chapisco e emboço externos prontos','Argamassa com aditivo impermeabilizante','Andaime montado com segurança'],
+ r:['Reboco sem impermeabilizante: a fachada mancha e mofa','Peitoril sem caimento: a água volta para a parede','Trabalhar no sol forte: a massa seca rápido e trinca'],
+ a:['Fachada no prumo e plana','Peitoris com caimento para fora','Aditivo impermeabilizante usado','Nenhuma trinca ou bolha depois de 30 dias'],
+ ferramentas:'Argamassa, desempenadeira, régua, andaime, broxa, aditivo',
+ tempo:'5 a 10 dias',
+ quem:'Pedreiro com andaime',
+ norma:'NBR 13755 e NBR 15575',
+ dica:'Evite rebocar entre 11h e 15h no sol. A massa seca antes de curar e a fachada racha em pouco tempo.'},
+
+{n:46, fase:'f7', titulo:'Contrapiso',
+ o:'Fazer a camada de regularização do piso, no nível e com a espessura certa para receber o acabamento.',
+ b:['Aterro compactado ou laje limpa','Argamassa de contrapiso e mestras de nível','Tubulações já embutidas e testadas'],
+ r:['Contrapiso fino: o piso solta depois','Sem juntas de dilatação em área grande: trinca','Nível errado: a água da chuva entra pela porta'],
+ a:['Espessura de 3 a 5 cm','Nível conferido em vários pontos','Superfície desempenada e áspera para aderir','Juntas de dilatação a cada 20 a 30 m²'],
+ ferramentas:'Argamassa, régua, desempenadeira, nível, mestra, trena',
+ tempo:'3 a 6 dias',
+ quem:'Pedreiro e servente',
+ norma:'NBR 13753 (pisos) e NBR 15575',
+ dica:'Deixe o piso interno 1 a 2 cm mais alto que a calçada. Assim a chuva não entra pela porta da frente.'},
+
+{n:47, fase:'f7', titulo:'Impermeabilização de áreas molhadas',
+ o:'Impermeabilizar banheiro, cozinha e área de serviço antes de assentar o piso e o azulejo.',
+ b:['Contrapiso curado e seco','Argamassa polimérica ou manta','Ralos e tubos já instalados'],
+ r:['Impermeabilizar só o piso e esquecer a parede do box','Ralo sem reforço: vaza para o vizinho de baixo','Assentar piso em cima de impermeabilização mole'],
+ a:['Impermeabilização subindo 30 cm nas paredes (box até 1,80 m)','Reforço com tela nos cantos e ralos','Teste de lâmina de água por 72 h','Fotos da etapa antes do piso'],
+ ferramentas:'Argamassa polimérica ou manta, trincha, rolo, tela, mangueira',
+ tempo:'1 a 2 dias por banheiro + teste',
+ quem:'Impermeabilizador',
+ norma:'NBR 9575 e NBR 9574',
+ dica:'Faça o teste da água parada no banheiro e olhe o teto de baixo. Infiltração de box é a campeã de briga com vizinho.'},
+
+{n:48, fase:'f7', titulo:'Revestimento cerâmico de parede',
+ o:'Assentar azulejo ou porcelanato nas paredes, com juntas alinhadas e sem peça oca.',
+ b:['Paredes rebocadas, no prumo e impermeabilizadas','Cerâmica, argamassa colada adequada e espaçadores','Nível, prumo e linha'],
+ r:['Argamassa errada (AC-I em área molhada)','Peça sem dupla colagem: fica oca e cai','Começar sem conferir o prumo: a última fiada fica com recorte torto'],
+ a:['Juntas alinhadas e de espessura constante','Nenhuma peça oca (bater e ouvir)','Recortes nas bordas, peças inteiras no centro','Rejunte aplicado depois de 24 h'],
+ ferramentas:'Cerâmica, argamassa AC-II/AC-III, desempenadeira dentada, espaçador, nível, cortador',
+ tempo:'3 a 6 dias por banheiro',
+ quem:'Azulejista',
+ norma:'NBR 13755 e NBR 13818 (placas cerâmicas)',
+ dica:'Bata com o cabo da colher em cada peça. Som oco significa peça que vai cair no pé de alguém.'},
+
+{n:49, fase:'f7', titulo:'Piso cerâmico e rejunte',
+ o:'Assentar o piso definitivo e aplicar o rejunte, deixando o ambiente pronto para limpar.',
+ b:['Contrapiso curado e nivelado','Piso escolhido e argamassa AC-III','Espaçadores e rejunte'],
+ r:['Assentar piso sobre contrapiso sujo ou solto','Não prever junta de dilatação: o piso estufa','Rejunte lavado tarde: mancha a cerâmica'],
+ a:['Peças no nível, sem degrau entre elas','Juntas de 3 a 5 mm alinhadas','Nenhuma peça solta ou oca','Rejunte limpo e sem falha'],
+ ferramentas:'Piso, argamassa, desempenadeira dentada, espaçador, nível, rejunte',
+ tempo:'4 a 8 dias',
+ quem:'Assentador de piso',
+ norma:'NBR 13753 e NBR 13818',
+ dica:'Guarde 1 caixa do piso. Se quebrar uma peça em 5 anos, você tem a mesma cor para o reparo.'}
+,
+
+{n:50, fase:'f8', titulo:'Forro de gesso ou drywall',
+ o:'Fechar o teto com forro, deixando as aberturas para luminárias e ar-condicionado.',
+ b:['Instalações elétricas e de ar-condicionado no teto prontas','Perfis, chapas e parafusos','Projeto de forro com alturas'],
+ r:['Fechar o forro antes de testar as instalações','Forro sem acesso para manutenção do ar-condicionado','Chapa parafusada sem espaçamento certo: trinca'],
+ a:['Forro no nível, sem ondulação','Aberturas de inspeção e para luminárias','Parafusos com espaçamento de 20 a 30 cm','Tratamento das juntas com fita e massa'],
+ ferramentas:'Perfis, chapas, parafusadeira, nível, trena, massa e fita',
+ tempo:'3 a 6 dias',
+ quem:'Gesseiro',
+ norma:'NBR 15758 (sistemas drywall)',
+ dica:'Deixe uma aleta de inspeção perto do ar-condicionado. Sem acesso, qualquer manutenção quebra o forro todo.'},
+
+{n:51, fase:'f8', titulo:'Esquadrias (portas e janelas)',
+ o:'Instalar portas e janelas no prumo e no nível, vedando bem para não entrar água e vento.',
+ b:['Vãos prontos e conferidos','Esquadrias entregues e conferidas (sem amassado)','Espuma de poliuretano e vedante'],
+ r:['Vão torto: a janela não fecha ou entra água','Pouca espuma de vedação: infiltração e vento','Porta raspando no piso por falta de nível'],
+ a:['Esquadria no prumo e no nível','Abertura e fechamento suaves','Vedação completa com espuma e silicone','Vidro com gaxeta e sem folga'],
+ ferramentas:'Esquadria, nível, cunha, espuma, silicone, parafusadeira',
+ tempo:'2 a 4 dias',
+ quem:'Serralheiro ou instalador de esquadria',
+ norma:'NBR 10821 (esquadrias) e NBR 15575',
+ dica:'Confira as medidas do vão antes de comprar a esquadria. Janela errada é prejuízo de 100% do valor.'},
+
+{n:52, fase:'f8', titulo:'Massa corrida, lixamento e pintura',
+ o:'Deixar a parede lisa e pintar, que é o que todo mundo vê no fim.',
+ b:['Reboco curado (mínimo 30 dias) e seco','Massa corrida, lixa, selador e tinta','Piso e esquadrias protegidos'],
+ r:['Pintar parede úmida: descasca em 3 meses','Lixar pouco: aparece a marca da desempenadeira','Não usar selador: a tinta mancha e gasta o dobro'],
+ a:['Parede lisa ao passar a mão','Sem manchas, sem bolha e sem escorrido','Duas demãos de tinta com intervalo','Cantos e rodapés recortados com fita'],
+ ferramentas:'Massa, lixa, desempenadeira, rolo, pincel, bandeja, fita',
+ tempo:'5 a 10 dias',
+ quem:'Pintor',
+ norma:'NBR 13245 (execução de pintura) e NBR 15575',
+ dica:'Passe a mão na parede com a luz do celular de lado. É assim que o defeito aparece depois, com a luz da janela.'},
+
+{n:53, fase:'f8', titulo:'Louças, metais e bancadas',
+ o:'Instalar vaso, pia, torneiras, chuveiro e bancadas, conferindo vedação.',
+ b:['Pisos e revestimentos prontos','Louças, metais e bancadas entregues','Veda-rosca, silicone e ferramentas'],
+ r:['Rosca sem vedação: vazamento dentro do armário','Vaso sem bolsa de cera: cheiro de esgoto no banheiro','Bancada sem apoio no meio: trinca'],
+ a:['Nenhum vazamento depois de 24 h de uso','Vaso firme, sem balançar','Silicone limpo e contínuo nas bordas','Torneiras e chuveiro com pressão boa'],
+ ferramentas:'Chave grifo, alicate, silicone, veda-rosca, bolsa de cera, nível',
+ tempo:'2 a 3 dias',
+ quem:'Encanador e instalador de bancada',
+ norma:'NBR 5626 e NBR 8160',
+ dica:'Abra todas as torneiras e deixe correr 5 minutos. Vazamento pequeno só aparece com água corrente.'},
+
+{n:54, fase:'f8', titulo:'Rodapés, limpeza fina e vistoria final',
+ o:'Fechar os detalhes, limpar tudo e conferir a obra item por item antes de entregar (ou de mudar).',
+ b:['Pintura seca, piso e louças instalados','Rodapé, soleira e peitoril disponíveis','Lista de conferência (use este app)'],
+ r:['Entregar sem vistoria: defeito aparece depois e vira discussão','Limpeza com ácido forte que mancha o porcelanato','Esquecer de testar todos os pontos de luz e tomada'],
+ a:['Rodapés e soleiras assentados e alinhados','Todos os pontos elétricos e hidráulicos testados','Nenhum entulho ou resto de material na obra','Lista de pendências fechada e fotos finais tiradas'],
+ ferramentas:'Rodapé, cola, prego, estilete, aspirador, pano, multímetro',
+ tempo:'2 a 4 dias',
+ quem:'Você + acabamento e limpeza',
+ norma:'NBR 15575 e NBR 5410 (teste final)',
+ dica:'Faça a vistoria com a casa vazia e a luz acesa, cômodo por cômodo. Depois de mudar, tudo fica mais difícil de achar.'}
+];
+
+const KEY='obra_v1';
+let S={done:{},notas:{}};
+try{const raw=localStorage.getItem(KEY); if(raw) S=Object.assign(S,JSON.parse(raw));}catch(e){}
+function salvar(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+
+const views={lista:document.getElementById('v-lista'),etapa:document.getElementById('v-etapa'),prog:document.getElementById('v-prog'),aj:document.getElementById('v-aj')};
+function go(v){
+  Object.keys(views).forEach(function(k){views[k].classList.toggle('on',k===v);});
+  document.querySelectorAll('nav button').forEach(function(b){b.classList.toggle('on',b.dataset.go===v);});
+  window.scrollTo(0,0);
+}
+document.querySelectorAll('nav button').forEach(function(b){b.addEventListener('click',function(){go(b.dataset.go); if(b.dataset.go==='prog') prog();});});
+
+function faseDe(id){var f=FASES.filter(function(x){return x.id===id;})[0]; return f||{nome:'',cor:'#999',n:''};}
+
+function cardProg(){
+  var total=ETAPAS.length;
+  var feitas=ETAPAS.filter(function(e){return S.done[e.n];}).length;
+  var pct=Math.round(feitas*100/total);
+  document.getElementById('cardProg').innerHTML=
+    '<div class="row" style="justify-content:space-between;margin-bottom:8px"><b>'+feitas+' de '+total+' etapas concluídas</b><span class="mini">'+pct+'%</span></div>'+
+    '<div class="prog"><i style="width:'+pct+'%"></i></div>'+
+    '<p class="mini" style="margin:10px 0 0">'+(pct===100?'Obra concluída! 🎉':'Marque a etapa quando ela estiver conferida e liberada.')+'</p>';
+}
+
+var filtroFase='todas', busca='';
+
+function chips(){
+  var box=document.getElementById('chips');
+  var html='<button class="chip '+(filtroFase==='todas'?'on':'')+'" data-f="todas">Todas</button>';
+  FASES.forEach(function(f){
+    var q=ETAPAS.filter(function(e){return e.fase===f.id;}).length;
+    html+='<button class="chip '+(filtroFase===f.id?'on':'')+'" data-f="'+f.id+'">'+f.n+'. '+f.nome+' ('+q+')</button>';
+  });
+  box.innerHTML=html;
+  box.querySelectorAll('.chip').forEach(function(c){
+    c.addEventListener('click',function(){filtroFase=c.dataset.f; chips(); lista();});
+  });
+}
+
+function lista(){
+  var q=busca.toLowerCase().trim();
+  var itens=ETAPAS.filter(function(e){
+    var okFase=(filtroFase==='todas'||e.fase===filtroFase);
+    var texto=(e.n+' '+e.titulo+' '+e.o+' '+e.b.join(' ')+' '+e.r.join(' ')+' '+e.a.join(' ')+' '+e.ferramentas+' '+e.dica).toLowerCase();
+    return okFase && (!q || texto.indexOf(q)>=0);
+  });
+  var box=document.getElementById('lista');
+  if(!itens.length){box.innerHTML='<div class="vazio">Nenhuma etapa encontrada.<br>Tente outra palavra.</div>';return;}
+  var html='', faseAnt=null;
+  itens.forEach(function(e){
+    if(e.fase!==faseAnt){faseAnt=e.fase;var f=faseDe(e.fase);
+      html+='<div class="fase-tit" style="color:'+f.cor+'">'+f.n+'. '+f.nome+'</div>';}
+    html+='<div class="etapa '+(S.done[e.n]?'done':'')+'" data-n="'+e.n+'">'+
+      '<div class="num" style="background:'+faseDe(e.fase).cor+'">'+(S.done[e.n]?'✓':e.n)+'</div>'+
+      '<div class="tt"><b>'+e.titulo+'</b><small>'+(S.done[e.n]?'concluída':'toque para abrir')+'</small></div></div>';
+  });
+  box.innerHTML=html;
+  box.querySelectorAll('.etapa').forEach(function(el){el.addEventListener('click',function(){abrirEtapa(+el.dataset.n);});});
+}
+
+function abrirEtapa(n){
+  var e=ETAPAS.filter(function(x){return x.n===n;})[0]; if(!e) return;
+  var f=faseDe(e.fase);
+  function li(arr){return arr.map(function(x){return '<li>'+x+'</li>';}).join('');}
+  document.getElementById('etapaBox').innerHTML=
+    '<div class="tag" style="background:'+f.cor+'">Etapa '+e.n+' · '+f.nome+'</div>'+
+    '<h1 style="margin:10px 0 12px">'+e.titulo+'</h1>'+
+    '<div class="bloco O"><h3>O · O que está sendo feito</h3><p style="margin:0">'+e.o+'</p></div>'+
+    '<div class="bloco B"><h3>B · Base — o que precisa estar pronto</h3><ul>'+li(e.b)+'</ul></div>'+
+    '<div class="bloco R"><h3>R · Risco — o erro que nasce aqui</h3><ul>'+li(e.r)+'</ul></div>'+
+    '<div class="bloco A"><h3>A · Aceite — conferir antes de liberar</h3><ul>'+li(e.a)+'</ul></div>'+
+    '<div class="extras">'+
+      '<div><b>🧰 Ferramentas:</b> '+e.ferramentas+'</div>'+
+      '<div><b>⏱️ Tempo típico:</b> '+e.tempo+'</div>'+
+      '<div><b>👷 Quem faz:</b> '+e.quem+'</div>'+
+      '<div><b>📘 Referência:</b> '+e.norma+'</div>'+
+      '<div><b>💡 Dica de mestre:</b> '+e.dica+'</div>'+
+    '</div>'+
+    '<div class="card"><h2 style="font-size:17px">Marcar etapa</h2>'+
+      '<button class="btn '+(S.done[e.n]?'ok':'alt')+'" id="btDone">'+(S.done[e.n]?'✓ Concluída — toque para desmarcar':'Marcar como concluída')+'</button>'+
+      '<div style="height:14px"></div><h2 style="font-size:17px">Minha anotação</h2>'+
+      '<textarea id="nota" placeholder="Ex: conferido dia 12/03 com o mestre João. Falta trocar 2 telhas.">'+(S.notas[e.n]||'')+'</textarea>'+
+      '<p class="mini" style="margin:6px 0 0">Salva sozinho neste aparelho.</p></div>'+
+    '<div class="row" style="gap:10px">'+
+      (e.n>1?'<button class="btn alt" id="btAnt">← Etapa '+(e.n-1)+'</button>':'')+
+      (e.n<ETAPAS.length?'<button class="btn" id="btProx">Etapa '+(e.n+1)+' →</button>':'')+
+    '</div>';
+  go('etapa');
+  document.getElementById('btDone').addEventListener('click',function(){
+    S.done[e.n]=!S.done[e.n]; salvar(); cardProg(); lista(); abrirEtapa(e.n);
+  });
+  var ta=document.getElementById('nota');
+  ta.addEventListener('input',function(){S.notas[e.n]=ta.value; salvar();});
+  var ant=document.getElementById('btAnt'); if(ant) ant.addEventListener('click',function(){abrirEtapa(e.n-1);});
+  var prox=document.getElementById('btProx'); if(prox) prox.addEventListener('click',function(){abrirEtapa(e.n+1);});
+}
+document.getElementById('voltar').addEventListener('click',function(){go('lista');});
+
+function prog(){
+  var html='';
+  FASES.forEach(function(f){
+    var ets=ETAPAS.filter(function(e){return e.fase===f.id;});
+    var feitas=ets.filter(function(e){return S.done[e.n];}).length;
+    var pct=Math.round(feitas*100/ets.length);
+    html+='<div class="card"><div class="row" style="justify-content:space-between"><b style="color:'+f.cor+'">'+f.n+'. '+f.nome+'</b><span class="mini">'+feitas+'/'+ets.length+'</span></div>'+
+      '<div class="prog" style="margin:8px 0 10px"><i style="width:'+pct+'%;background:'+f.cor+'"></i></div>'+
+      ets.map(function(e){return '<div class="mini" style="padding:3px 0">'+(S.done[e.n]?'✅':'⬜')+' '+e.n+'. '+e.titulo+'</div>';}).join('')+
+    '</div>';
+  });
+  document.getElementById('progBox').innerHTML=html;
+}
+
+document.getElementById('btExport').addEventListener('click',function(){
+  var blob=new Blob([JSON.stringify(S,null,2)],{type:'application/json'});
+  var a=document.createElement('a');
+  a.href=URL.createObjectURL(blob); a.download='minha-obra-backup.json'; a.click();
+});
+document.getElementById('btImport').addEventListener('click',function(){document.getElementById('fileImp').click();});
+document.getElementById('fileImp').addEventListener('change',function(ev){
+  var f=ev.target.files[0]; if(!f) return;
+  var r=new FileReader();
+  r.onload=function(){try{S=Object.assign({done:{},notas:{}},JSON.parse(r.result)); salvar(); render(); alert('Backup restaurado!');}catch(e){alert('Arquivo inválido.');}};
+  r.readAsText(f);
+});
+document.getElementById('btLimpar').addEventListener('click',function(){
+  if(confirm('Apagar todas as marcações e anotações?')){S={done:{},notas:{}}; salvar(); render();}
+});
+document.getElementById('q').addEventListener('input',function(ev){busca=ev.target.value; lista();});
+
+function render(){cardProg(); chips(); lista(); prog();}
+render();
+</script>
+</body>
+</html>
