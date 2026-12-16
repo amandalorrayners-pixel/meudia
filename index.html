@@ -335,7 +335,6 @@ body.nav-top nav{top:0;bottom:auto;border-top:0;border-bottom:1px solid var(--li
       <button data-go="notas"><span class="i">📝</span><div>Minhas notas<small id="maisNotes">0 notas</small></div></button>
       <button data-go="croche"><span class="i">🧶</span><div>Contador de crochê<small id="maisCroche">0 peças</small></div></button>
       <button data-go="biblia"><span class="i">📖</span><div>Bíblia (devocional)<small id="maisBiblia">72 histórias</small></div></button>
-      <button data-go="comics"><span class="i">🖼️</span><div>Bíblia em quadrinhos<small id="maisComics">44 histórias</small></div></button>
     </div>
     <div class="card" style="margin-top:14px">
       <h2>Recompensa</h2>
@@ -444,19 +443,6 @@ body.nav-top nav{top:0;bottom:auto;border-top:0;border-bottom:1px solid var(--li
     <div class="card" id="bibFavCard" style="display:none">
       <h2>⭐ Minhas favoritas</h2>
       <div id="bibFavs"></div>
-    </div>
-  </section>
-
-  <section class="view" id="v-comics">
-    <div class="card">
-      <div style="display:flex;align-items:flex-start;gap:10px;margin-bottom:8px">
-        <button class="btn sec small" id="cmBack" style="display:none;width:auto" onclick="cmVoltar()">← Voltar</button>
-        <div style="flex:1">
-          <div id="cmTitle" style="font-size:19px;font-weight:800;line-height:1.3">📖 Bíblia em quadrinhos</div>
-          <div class="meta" id="cmPage"></div>
-        </div>
-      </div>
-      <div id="cmBody"></div>
     </div>
   </section>
 
@@ -673,6 +659,7 @@ const TASK_FOLDERS = [
   {k:'pessoal', n:'Pessoal', e:'🙂', color:'#8B5CF6'},
   {k:'saude',   n:'Saúde',   e:'💊', color:'#10B981'},
   {k:'estudos', n:'Estudos', e:'📚', color:'#F59E0B'},
+  {k:'beleza',  n:'Beleza e cuidado', e:'💅', color:'#EC4899'},
   {k:'outros',  n:'Outros',  e:'📦', color:'#6B7280'}
 ];
 const CHORES = [
@@ -701,13 +688,31 @@ const CHORES = [
   {t:'Caminhar 30 minutos', f:'saude'},
   {t:'Estudar 30 minutos', f:'estudos'},
   {t:'Revisar a matéria', f:'estudos'},
+  {t:'Skincare da manhã (limpar, hidratar, protetor)', f:'beleza'},
+  {t:'Skincare da noite (limpar, tônico, hidratante)', f:'beleza'},
+  {t:'Passar protetor solar', f:'beleza'},
+  {t:'Esfoliação do rosto', f:'beleza'},
+  {t:'Esfoliação do corpo', f:'beleza'},
+  {t:'Máscara facial', f:'beleza'},
+  {t:'Hidratar o corpo', f:'beleza'},
+  {t:'Creme nos pés e mãos', f:'beleza'},
+  {t:'Fazer as sobrancelhas', f:'beleza'},
+  {t:'Fazer as unhas da mão', f:'beleza'},
+  {t:'Fazer a unha do pé', f:'beleza'},
+  {t:'Cuidar das cutículas', f:'beleza'},
+  {t:'Lavar o cabelo', f:'beleza'},
+  {t:'Máscara de hidratação no cabelo', f:'beleza'},
+  {t:'Depilação', f:'beleza'},
+  {t:'Banho relaxante', f:'beleza'},
+  {t:'Alongar 10 minutos', f:'beleza'},
+  {t:'Dormir 8 horas', f:'beleza'},
   {t:'Pagar uma conta', f:'pessoal'},
   {t:'Ligar para alguém', f:'pessoal'},
   {t:'Responder mensagens', f:'pessoal'}
 ];
 let taskFolder = 'todas';
 
-function folderOf(k){ return TASK_FOLDERS.find(f => f.k === k) || TASK_FOLDERS[4]; }
+function folderOf(k){ return TASK_FOLDERS.find(f => f.k === k) || TASK_FOLDERS.find(f => f.k === 'outros'); }
 function taskCat(t){ return t.cat || 'outros'; }
 function norm(s){ return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''); }
 
@@ -734,7 +739,8 @@ function renderTaskFolders(){
 
 function renderSuggest(){
   const q = norm($('#taskSearch').value.trim());
-  const base = q ? CHORES.filter(c => norm(c.t).indexOf(q) > -1) : CHORES.slice(0, 8);
+  const base = q ? CHORES.filter(c => norm(c.t).indexOf(q) > -1)
+    : (taskFolder !== 'todas' ? CHORES.filter(c => c.f === taskFolder) : CHORES.slice(0, 8));
   const box = $('#taskSuggest');
   if(!base.length){
     box.innerHTML = '<span class="meta">Não achei — escreva do seu jeito abaixo.</span>';
