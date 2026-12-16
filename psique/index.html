@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2b2140">
+<title>Psiquê — estudo do comportamento humano</title>
+<meta name="description" content="Aplicativo de estudo em psicanálise e comportamento humano: trilhas, conceitos, glossário, biblioteca, diário de auto-observação e quiz. Funciona offline.">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon-512.png">
+<link rel="apple-touch-icon" href="./icon-512.png">
+<style>
+:root{
+  --bg:#faf7f2; --bg2:#ffffff; --ink:#241f2e; --ink2:#5b5468; --line:#e6dfd4;
+  --brand:#6d5bd0; --brand2:#4a3aa8; --gold:#c9962f; --rose:#b8476b;
+  --ok:#2f7d5a; --warn:#b06a1f; --shadow:0 1px 2px rgba(36,31,46,.06),0 8px 24px rgba(36,31,46,.07);
+  --r:18px;
+}
+html[data-theme="dark"]{
+  --bg:#151220; --bg2:#1e1a2b; --ink:#efeaf6; --ink2:#b4abc6; --line:#332c46;
+  --brand:#9d8cf0; --brand2:#b7a9ff; --gold:#e0b352; --rose:#e28aa6;
+  --ok:#5fc79a; --warn:#e0a355; --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--ink);
+  font:16px/1.62 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  -webkit-font-smoothing:antialiased; padding-bottom:84px;
+}
+h1,h2,h3,h4,.serif{font-family:Georgia,"Iowan Old Style","Times New Roman",serif; font-weight:600; letter-spacing:-.01em}
+a{color:var(--brand2); text-decoration:none}
+.wrap{max-width:860px; margin:0 auto; padding:0 18px}
+
+/* ---------- topo ---------- */
+header.top{
+  position:sticky; top:0; z-index:30; background:color-mix(in srgb,var(--bg) 88%, transparent);
+  backdrop-filter:saturate(1.4) blur(12px); border-bottom:1px solid var(--line);
+}
+.top-in{max-width:860px; margin:0 auto; padding:12px 18px; display:flex; align-items:center; gap:12px}
+.brand{display:flex; align-items:center; gap:10px; min-width:0}
+.brand .mark{
+  width:38px;height:38px;border-radius:12px;flex:0 0 auto;
+  background:linear-gradient(145deg,var(--brand),var(--brand2));
+  display:grid;place-items:center;color:#fff;font-family:Georgia,serif;font-size:20px;
+  box-shadow:0 6px 16px rgba(109,91,208,.35)
+}
+.brand b{display:block; font-family:Georgia,serif; font-size:19px; line-height:1.1}
+.brand small{display:block; color:var(--ink2); font-size:11.5px; letter-spacing:.06em; text-transform:uppercase}
+.top .spacer{flex:1}
+.iconbtn{
+  border:1px solid var(--line); background:var(--bg2); color:var(--ink);
+  width:38px;height:38px;border-radius:12px;display:grid;place-items:center;cursor:pointer;font-size:16px
+}
+.iconbtn:active{transform:scale(.96)}
+
+/* ---------- cartões ---------- */
+.card{
+  background:var(--bg2); border:1px solid var(--line); border-radius:var(--r);
+  padding:18px; box-shadow:var(--shadow); margin:14px 0;
+}
+.hero{
+  background:linear-gradient(160deg, color-mix(in srgb,var(--brand) 14%, var(--bg2)), var(--bg2) 62%);
+  border:1px solid var(--line); border-radius:22px; padding:22px; margin:16px 0 6px; box-shadow:var(--shadow)
+}
+.hero h1{margin:.1em 0 .25em; font-size:27px; line-height:1.15}
+.hero p{margin:0; color:var(--ink2)}
+.kpis{display:flex; gap:10px; margin-top:16px; flex-wrap:wrap}
+.kpi{flex:1 1 90px; background:color-mix(in srgb,var(--bg2) 70%, transparent); border:1px solid var(--line); border-radius:14px; padding:10px 12px}
+.kpi b{display:block; font-size:20px; font-family:Georgia,serif}
+.kpi span{font-size:11.5px; color:var(--ink2); text-transform:uppercase; letter-spacing:.05em}
+
+.sect-head{display:flex; align-items:baseline; justify-content:space-between; margin:26px 0 4px}
+.sect-head h2{font-size:19px; margin:0}
+.sect-head small{color:var(--ink2); font-size:12.5px}
+
+/* trilha */
+.trilha{display:block; color:inherit}
+.trilha .card{margin:12px 0; transition:transform .12s ease}
+.trilha:active .card{transform:scale(.995)}
+.trilha-top{display:flex; gap:12px; align-items:flex-start}
+.trilha .num{
+  width:34px;height:34px;border-radius:11px; flex:0 0 auto; display:grid; place-items:center;
+  font-family:Georgia,serif; font-size:15px; color:#fff;
+}
+.trilha h3{margin:0; font-size:17px}
+.trilha p{margin:2px 0 0; color:var(--ink2); font-size:14px}
+.bar{height:7px; border-radius:99px; background:var(--line); overflow:hidden; margin-top:12px}
+.bar i{display:block; height:100%; background:linear-gradient(90deg,var(--brand),var(--gold)); border-radius:99px}
+.trilha .meta{display:flex; justify-content:space-between; margin-top:8px; font-size:12px; color:var(--ink2)}
+
+/* tópico */
+.tp-head{margin:18px 0 6px}
+.tp-head .eyebrow{font-size:12px; letter-spacing:.09em; text-transform:uppercase; color:var(--brand2); font-weight:600}
+.tp-head h1{font-size:26px; margin:.15em 0 .3em; line-height:1.15}
+.tp-head .sub{color:var(--ink2); font-size:15px}
+.tp-body p{margin:.75em 0}
+.tp-body h3{font-size:17px; margin:1.5em 0 .4em; display:flex; align-items:center; gap:8px}
+.tp-body h3 .dot{width:7px;height:7px;border-radius:99px;background:var(--gold);display:inline-block}
+.chip{display:inline-block; padding:5px 11px; border-radius:99px; background:color-mix(in srgb,var(--brand) 12%, var(--bg2)); border:1px solid var(--line); font-size:13px; margin:4px 6px 0 0}
+ul.clean{margin:.4em 0; padding-left:1.15em}
+ul.clean li{margin:.35em 0}
+.ref{display:flex; gap:10px; padding:11px 0; border-top:1px dashed var(--line); font-size:14px}
+.ref:first-child{border-top:0}
+.ref .yr{flex:0 0 auto; color:var(--gold); font-family:Georgia,serif}
+.callout{
+  border-left:3px solid var(--brand); background:color-mix(in srgb,var(--brand) 7%, var(--bg2));
+  padding:12px 14px; border-radius:0 12px 12px 0; margin:14px 0; font-size:14.5px
+}
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:8px; cursor:pointer;
+  border:1px solid var(--line); background:var(--bg2); color:var(--ink);
+  padding:11px 16px; border-radius:13px; font-size:14.5px; font-weight:600; font-family:inherit
+}
+.btn.primary{background:linear-gradient(145deg,var(--brand),var(--brand2)); color:#fff; border-color:transparent; box-shadow:0 8px 20px rgba(109,91,208,.28)}
+.btn.ghost{background:transparent}
+.btn:active{transform:scale(.98)}
+.btn[disabled]{opacity:.5}
+.row{display:flex; gap:10px; flex-wrap:wrap; align-items:center}
+.tp-nav{display:flex; gap:10px; margin:20px 0 8px}
+.tp-nav .btn{flex:1}
+
+/* lista de tópicos */
+.tp-item{display:flex; gap:12px; align-items:center; padding:13px 0; border-top:1px solid var(--line); color:inherit}
+.tp-item:first-child{border-top:0}
+.tp-item .tick{
+  width:24px;height:24px;border-radius:99px;border:1.5px solid var(--line); flex:0 0 auto;
+  display:grid;place-items:center;font-size:13px;color:transparent
+}
+.tp-item.done .tick{background:var(--ok); border-color:var(--ok); color:#fff}
+.tp-item .txt{flex:1; min-width:0}
+.tp-item .txt b{font-weight:600; font-size:15px; display:block}
+.tp-item .txt small{color:var(--ink2)}
+
+/* busca */
+.input{
+  width:100%; padding:13px 15px; border-radius:14px; border:1px solid var(--line);
+  background:var(--bg2); color:var(--ink); font:inherit; font-size:15px
+}
+.input:focus{outline:2px solid color-mix(in srgb,var(--brand) 45%, transparent); outline-offset:1px}
+.res{padding:12px 0; border-top:1px solid var(--line)}
+.res:first-child{border-top:0}
+.res .tag{font-size:11px; letter-spacing:.07em; text-transform:uppercase; color:var(--gold); font-weight:700}
+.res b{display:block; font-size:15px; margin-top:2px}
+.res small{color:var(--ink2)}
+
+/* glossário */
+.gl{border-top:1px solid var(--line); padding:13px 0}
+.gl:first-child{border-top:0}
+.gl b{font-family:Georgia,serif; font-size:16px}
+.gl p{margin:.3em 0 0; font-size:14.5px; color:var(--ink2)}
+.gl .who{font-size:12px; color:var(--brand2); font-weight:600}
+
+/* livros */
+.livro{display:flex; gap:12px; padding:14px 0; border-top:1px solid var(--line)}
+.livro:first-child{border-top:0}
+.livro .capa{
+  width:44px;height:62px;border-radius:6px;flex:0 0 auto;
+  background:linear-gradient(160deg,var(--brand),var(--brand2)); opacity:.9;
+  display:grid;place-items:center;color:#fff;font-family:Georgia,serif;font-size:11px;text-align:center;padding:4px;line-height:1.1
+}
+.livro .info{flex:1; min-width:0}
+.livro b{font-size:15px; display:block; line-height:1.25}
+.livro .aut{font-size:13px; color:var(--ink2)}
+.livro .why{font-size:13.5px; color:var(--ink2); margin-top:4px}
+.status{display:flex; gap:6px; margin-top:8px; flex-wrap:wrap}
+.status button{
+  border:1px solid var(--line); background:transparent; color:var(--ink2);
+  font:inherit; font-size:12px; padding:5px 10px; border-radius:99px; cursor:pointer
+}
+.status button.on{background:color-mix(in srgb,var(--brand) 16%, var(--bg2)); color:var(--ink); border-color:color-mix(in srgb,var(--brand) 40%, var(--line)); font-weight:600}
+
+/* diário */
+.entry{border:1px solid var(--line); border-radius:14px; padding:14px; margin:10px 0; background:var(--bg2)}
+.entry .when{font-size:12px; color:var(--ink2); letter-spacing:.04em}
+.entry .sit{font-family:Georgia,serif; font-size:16px; margin:.25em 0}
+.entry .line{font-size:14px; margin:.3em 0}
+.entry .line span{color:var(--ink2)}
+.entry .del{float:right; border:0; background:transparent; color:var(--rose); cursor:pointer; font-size:13px}
+textarea.input{min-height:70px; resize:vertical}
+label.f{display:block; font-size:13px; font-weight:600; margin:14px 0 6px}
+label.f span{font-weight:400; color:var(--ink2)}
+
+/* quiz */
+.q{border:1px solid var(--line); border-radius:16px; padding:16px; margin:12px 0; background:var(--bg2)}
+.q .enun{font-size:15.5px; font-weight:600; margin-bottom:10px}
+.opt{
+  display:block; width:100%; text-align:left; border:1px solid var(--line); background:transparent;
+  color:var(--ink); font:inherit; font-size:14.5px; padding:11px 13px; border-radius:12px; margin:7px 0; cursor:pointer
+}
+.opt.ok{border-color:var(--ok); background:color-mix(in srgb,var(--ok) 14%, var(--bg2))}
+.opt.no{border-color:var(--rose); background:color-mix(in srgb,var(--rose) 12%, var(--bg2))}
+.expl{font-size:13.5px; color:var(--ink2); margin-top:8px; display:none}
+.expl.show{display:block}
+
+/* nav inferior */
+nav.tabs{
+  position:fixed; bottom:0; left:0; right:0; z-index:40;
+  background:color-mix(in srgb,var(--bg2) 92%, transparent); backdrop-filter:blur(14px);
+  border-top:1px solid var(--line); padding:6px 4px calc(6px + env(safe-area-inset-bottom))
+}
+nav.tabs .in{max-width:860px; margin:0 auto; display:grid; grid-template-columns:repeat(5,1fr)}
+nav.tabs a{
+  display:grid; place-items:center; gap:2px; padding:7px 2px; border-radius:12px;
+  color:var(--ink2); font-size:10.5px; letter-spacing:.02em
+}
+nav.tabs a .ic{font-size:19px; line-height:1}
+nav.tabs a.on{color:var(--brand2); font-weight:700; background:color-mix(in srgb,var(--brand) 10%, transparent)}
+.footer{color:var(--ink2); font-size:12.5px; text-align:center; padding:26px 0 10px}
+.empty{color:var(--ink2); font-size:14px; padding:18px 0; text-align:center}
+.hr{height:1px; background:var(--line); margin:18px 0}
+.small{font-size:13px; color:var(--ink2)}
+.toast{
+  position:fixed; left:50%; transform:translateX(-50%) translateY(20px); bottom:96px;
+  background:var(--ink); color:var(--bg); padding:11px 18px; border-radius:99px; font-size:14px;
+  opacity:0; pointer-events:none; transition:.25s; z-index:60
+}
+.toast.show{opacity:1; transform:translateX(-50%) translateY(0)}
+@media (max-width:420px){ .hero h1{font-size:23px} .tp-head h1{font-size:22px} }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <div class="brand">
+      <div class="mark">Ψ</div>
+      <div><b>Psiquê</b><small>comportamento humano</small></div>
+    </div>
+    <div class="spacer"></div>
+    <button class="iconbtn" id="btnTheme" title="Tema claro/escuro">◐</button>
+  </div>
+</header>
+<main class="wrap" id="app"></main>
+<nav class="tabs">
+  <div class="in">
+    <a href="#/trilhas" data-tab="trilhas"><span class="ic">📚</span>Trilhas</a>
+    <a href="#/glossario" data-tab="glossario"><span class="ic">🔎</span>Glossário</a>
+    <a href="#/livros" data-tab="livros"><span class="ic">📖</span>Livros</a>
+    <a href="#/diario" data-tab="diario"><span class="ic">📝</span>Diário</a>
+    <a href="#/quiz" data-tab="quiz"><span class="ic">🎯</span>Quiz</a>
+  </div>
+</nav>
+<div class="toast" id="toast"></div>
+<script>
+/* =========================================================
+   PSIQUÊ — dados de estudo
+   Conteúdo baseado em obras clássicas e pesquisa contemporânea.
+   ========================================================= */
+
+const TRILHAS = [
+{
+  id:"fund", n:"1", nome:"Fundamentos de Freud", cor:"#6d5bd0",
+  desc:"O inconsciente, as instâncias psíquicas, as defesas e a lógica do sonho.",
+  topicos:[
+  {
+    id:"fund-1", t:"O inconsciente", sub:"A descoberta que mudou o estudo da mente",
+    resumo:[
+      "Freud não inventou a ideia de inconsciente, mas deu a ela estatuto científico: existem processos psíquicos que produzem efeitos (sonhos, lapsos, sintomas, chistes) sem que o sujeito saiba deles. O inconsciente, para a psicanálise, não é um porão escuro onde ficam lembranças: é um sistema com funcionamento próprio.",
+      "Esse sistema opera pelo processo primário: não conhece contradição, não respeita o tempo, desloca energia de uma representação para outra. É por isso que um sonho pode juntar três pessoas numa só, ou que uma lembrança de infância aparece com a força de hoje. O que chega à consciência é sempre um compromisso entre o desejo inconsciente e a censura."
+    ],
+    conceitos:["Processo primário x processo secundário","Censura e formação de compromisso","Atemporalidade e ausência de contradição","Formações do inconsciente: sonho, lapso, chiste, sintoma"],
+    observe:["Pense num esquecimento recente (nome, compromisso, chave). Havia algo desagradável ligado a isso?","Repare nos assuntos que você desvia quando alguém toca neles."],
+    perguntas:["Por que a hipótese do inconsciente é necessária se não podemos observá-lo diretamente?","Qual a diferença entre dizer que algo é inconsciente e dizer que é apenas automático?"],
+    refs:[{a:"Freud, S.", t:"O Inconsciente (Metapsicologia)", y:"1915"},{a:"Freud, S.", t:"A Interpretação dos Sonhos", y:"1900"},{a:"Garcia-Roza, L. A.", t:"Freud e o Inconsciente", y:"1984"}]
+  },
+  {
+    id:"fund-2", t:"Id, ego e superego", sub:"A segunda tópica: três instâncias em conflito",
+    resumo:[
+      "Em 1923 Freud reorganiza o aparelho psíquico em três instâncias. O id é o reservatório pulsional: busca satisfação imediata, sem tempo nem moral. O ego é a instância que negocia com a realidade, adia satisfações, organiza defesas e tenta conciliar as exigências contraditórias. O superego é o herdeiro das figuras de autoridade internalizadas: ele julga, cobra ideais e produz culpa.",
+      "A vida psíquica é o resultado desse jogo. Quando o ego se vê entre um impulso do id e uma proibição do superego, surge angústia e, com ela, defesas. Não é uma divisão em três pessoas: são três modos de funcionamento de um mesmo sujeito."
+    ],
+    conceitos:["Id: pulsão e princípio do prazer","Ego: mediação, realidade, defesa","Superego: ideal, proibição, culpa","Angústia como sinal de conflito"],
+    observe:["Quando você se cobra com palavras duras, de quem é essa voz?","O que você faria hoje se só o id falasse? E se só o superego falasse?"],
+    perguntas:["Um superego muito rígido pode produzir quais tipos de sofrimento?","Como o ego se defende sem que a pessoa perceba?"],
+    refs:[{a:"Freud, S.", t:"O Ego e o Id", y:"1923"},{a:"Freud, S.", t:"Novas Conferências Introdutórias à Psicanálise", y:"1933"}]
+  },
+  {
+    id:"fund-3", t:"Pulsão, libido e prazer", sub:"A energia que move o psiquismo",
+    resumo:[
+      "Pulsão (Trieb) é um conceito de fronteira entre o corpo e a mente: uma força constante que pressiona por satisfação, sem objeto fixo. Libido é o nome dessa energia quando investida em objetos, ideias ou no próprio eu. O aparelho psíquico busca reduzir a tensão desprazerosa, mas a vida adulta exige tolerar adiamentos: é o princípio da realidade.",
+      "Em 1920, ao observar que pessoas repetem experiências dolorosas, Freud propõe algo além do prazer: a compulsão à repetição e a pulsão de morte. O quadro fica mais complexo: não buscamos apenas prazer, mas também descarregar tensão, repetir o conhecido e, às vezes, destruir."
+    ],
+    conceitos:["Pulsão x instinto","Libido e investimento (catexia)","Princípio do prazer x princípio da realidade","Compulsão à repetição e pulsão de morte"],
+    observe:["Que situações você repete mesmo sabendo que doem?","O que você faz quando a tensão é grande e não há saída imediata?"],
+    perguntas:["Por que repetir o doloroso pode ser mais forte que buscar o prazeroso?","Como a cultura transforma pulsão em obra (sublimação)?"],
+    refs:[{a:"Freud, S.", t:"Três Ensaios sobre a Teoria da Sexualidade", y:"1905"},{a:"Freud, S.", t:"Além do Princípio do Prazer", y:"1920"}]
+  },
+  {
+    id:"fund-4", t:"Mecanismos de defesa", sub:"As estratégias inconscientes do eu",
+    resumo:[
+      "Defesa é o conjunto de operações que o ego usa para lidar com a angústia: afastar da consciência o que ameaça. Freud descreve o recalque como protótipo; Anna Freud sistematiza o repertório em 1936. Defesa não é doença: todos usamos. O problema é quando uma defesa rígida custa caro à vida.",
+      "Reconhecer a própria defesa é o primeiro passo para não ser governado por ela. Ninguém desmonta uma defesa por decisão: ela se transforma quando a angústia que a sustenta pode ser olhada com menos perigo."
+    ],
+    conceitos:["Recalque","Negação","Projeção","Racionalização","Formação reativa","Deslocamento","Regressão","Sublimação","Identificação","Isolamento e anulação"],
+    observe:["Qual dessas defesas você reconhece em si com mais frequência?","Em que situação você percebeu que estava se enganando de propósito?"],
+    perguntas:["Qual a diferença entre defesa adaptativa e defesa patológica?","Como a defesa aparece no discurso da pessoa?"],
+    refs:[{a:"Freud, A.", t:"O Ego e os Mecanismos de Defesa", y:"1936"},{a:"Freud, S.", t:"Inibições, Sintomas e Ansiedade", y:"1926"},{a:"Laplanche, J. & Pontalis, J.-B.", t:"Vocabulário da Psicanálise", y:"1967"}]
+  },
+  {
+    id:"fund-5", t:"Transferência e repetição", sub:"O passado que insiste no presente",
+    resumo:[
+      "Transferência é o deslocamento de padrões afetivos antigos para pessoas atuais, especialmente para quem ocupa lugar de cuidado ou autoridade. Em vez de recordar o conflito, a pessoa o repete na relação. Na clínica, a transferência é o motor do tratamento: ali o conflito pode ser vivido e elaborado, não apenas contado.",
+      "Freud nota em 1914 que o paciente repete em vez de lembrar. A saída não é interpretar rápido, mas elaborar (durcharbeiten): atravessar a repetição muitas vezes até que ela perca força."
+    ],
+    conceitos:["Transferência positiva e negativa","Contratransferência","Compulsão à repetição","Elaboração (perlaboração)"],
+    observe:["Você já reagiu a alguém de hoje como se fosse alguém do passado?","Que tipo de pessoa costuma te decepcionar do mesmo jeito?"],
+    perguntas:["Por que a repetição é mais forte que a lembrança?","O que muda quando a transferência é interpretada?"],
+    refs:[{a:"Freud, S.", t:"A Dinâmica da Transferência", y:"1912"},{a:"Freud, S.", t:"Recordar, Repetir e Elaborar", y:"1914"}]
+  },
+  {
+    id:"fund-6", t:"Sonhos e o trabalho do sonho", sub:"A via régia para o inconsciente",
+    resumo:[
+      "O sonho tem um conteúdo manifesto (o que lembramos) e um conteúdo latente (o desejo e os pensamentos oníricos). Entre eles trabalha a censura, que disfarça por meio da condensação (juntar elementos), do deslocamento (trocar a importância), da figuração (transformar ideia em imagem) e da elaboração secundária (dar coerência ao relato).",
+      "Para Freud, o sonho é realização (disfarçada) de desejo. Sonhos de angústia e pesadelos mostram o fracasso desse disfarce. Anotar sonhos é um exercício de escuta de si: não para decifrar símbolos fixos, mas para notar o que se repete."
+    ],
+    conceitos:["Conteúdo manifesto e latente","Condensação","Deslocamento","Figurabilidade","Elaboração secundária","Restos diurnos"],
+    observe:["Anote um sonho ao acordar, antes de qualquer interpretação.","O que do seu dia de ontem apareceu no sonho?"],
+    perguntas:["Por que não existe dicionário de símbolos dos sonhos?","O que o sonho revela sobre o desejo de quem sonha?"],
+    refs:[{a:"Freud, S.", t:"A Interpretação dos Sonhos", y:"1900"},{a:"Freud, S.", t:"Sobre o Sonho", y:"1901"}]
+  }
+  ]
+},
+{
+  id:"desenv", n:"2", nome:"Desenvolvimento e vínculo", cor:"#b8476b",
+  desc:"Como o psiquismo se forma: fases, apego, objetos, self e ciclo vital.",
+  topicos:[
+  {
+    id:"desenv-1", t:"Fases psicossexuais", sub:"Corpo, prazer e marcas da infância",
+    resumo:[
+      "Freud descreve um desenvolvimento marcado por zonas de prazer: oral (0-1 ano), anal (1-3), fálica (3-6), latência (6-11) e genital (adolescência). Em cada fase, o modo como a criança lida com satisfação e limite deixa marcas. Fixações não são destinos: são tendências que reaparecem sob pressão.",
+      "O complexo de Édipo, central na teoria, descreve o triângulo criança-pais e a renúncia necessária que funda o superego e o desejo. Leituras contemporâneas discutem o modelo, mas mantêm a ideia de que a criança precisa atravessar a interdição para se constituir como sujeito."
+    ],
+    conceitos:["Zonas erógenas","Fixação e regressão","Complexo de Édipo e castração","Latência"],
+    observe:["Que temas de controle, ordem ou autonomia te irritam mais?","Como você lida com limites e com espera?"],
+    perguntas:["O que a noção de fase explica e o que ela simplifica demais?","Como a interdição constitui o sujeito?"],
+    refs:[{a:"Freud, S.", t:"Três Ensaios sobre a Teoria da Sexualidade", y:"1905"},{a:"Freud, S.", t:"A Dissolução do Complexo de Édipo", y:"1924"}]
+  },
+  {
+    id:"desenv-2", t:"Apego e vínculo", sub:"A base segura que permite explorar",
+    resumo:[
+      "Bowlby propõe que o bebê nasce com um sistema de apego: busca proximidade com o cuidador quando se sente ameaçado. Quando o cuidador responde de forma sensível, forma-se uma base segura, de onde a criança explora o mundo. Dessa história nascem modelos internos de si e do outro.",
+      "Ainsworth observou padrões: seguro, ansioso-ambivalente, evitativo; Main e Solomon acrescentaram o desorganizado. Esses padrões tendem a se repetir nas relações adultas, inclusive amorosas, e podem mudar com experiências relacionais novas."
+    ],
+    conceitos:["Base segura","Modelos internos de funcionamento","Estilos de apego","Sensibilidade materna"],
+    observe:["Como você reage quando alguém importante demora a responder?","Você busca proximidade ou se afasta quando está mal?"],
+    perguntas:["Apego é destino? O que permite mudar um padrão?","Como o estilo de apego aparece no trabalho e na amizade?"],
+    refs:[{a:"Bowlby, J.", t:"Apego e Perda, vol. 1", y:"1969"},{a:"Ainsworth, M. et al.", t:"Patterns of Attachment", y:"1978"},{a:"Main, M. & Solomon, J.", t:"Procedures for Identifying Infants as Disorganized", y:"1986"}]
+  },
+  {
+    id:"desenv-3", t:"Relações objetais", sub:"Klein, Winnicott e o mundo interno",
+    resumo:[
+      "Klein mostra que o bebê se relaciona com objetos parciais (o seio bom e o seio mau) e que, ao integrar amor e ódio, passa da posição esquizoparanoide para a depressiva: reconhece que a mesma pessoa que frustra é a que ama. Daí nasce a culpa e o desejo de reparar.",
+      "Winnicott acrescenta o ambiente: a mãe suficientemente boa faz holding e permite que o bebê crie um espaço de brincar entre o interno e o externo. O objeto transicional (o paninho, o ursinho) é a primeira prova de que é possível suportar a ausência."
+    ],
+    conceitos:["Objeto parcial e total","Posição esquizoparanoide e depressiva","Identificação projetiva","Objeto transicional","Espaço potencial","Falso self"],
+    observe:["Você consegue ver a mesma pessoa como boa e má ao mesmo tempo?","O que te ajuda a suportar a ausência de alguém?"],
+    perguntas:["Por que integrar amor e ódio é uma conquista psíquica?","O que o brincar tem a ver com saúde mental?"],
+    refs:[{a:"Klein, M.", t:"Notas sobre Alguns Mecanismos Esquizoides", y:"1946"},{a:"Winnicott, D. W.", t:"O Brincar e a Realidade", y:"1971"},{a:"Winnicott, D. W.", t:"Distorção do Ego em Termos de Falso e Verdadeiro Self", y:"1960"}]
+  },
+  {
+    id:"desenv-4", t:"Self e individuação", sub:"Tornar-se quem se é",
+    resumo:[
+      "Mahler descreve o nascimento psicológico: simbiose, diferenciação, prática, reaproximação e constância do objeto. Kohut, pela psicologia do self, mostra que precisamos de espelhamento e de figuras idealizáveis para construir um self coeso; quando isso falta, surge a fragilidade narcísica.",
+      "Jung segue outro caminho: a individuação é o processo de integrar conteúdos inconscientes (sombra, anima/animus) até o Self, centro regulador da psique. Não é virar perfeito: é tornar-se inteiro, incluindo o que se rejeita em si."
+    ],
+    conceitos:["Separação-individuação","Selfobjects","Self coeso","Sombra","Arquétipos","Individuação"],
+    observe:["Que parte de você você esconde dos outros?","Quem te olhou com orgulho quando você era criança?"],
+    perguntas:["Qual a diferença entre narcisismo saudável e patológico?","Integrar a sombra muda o comportamento como?"],
+    refs:[{a:"Mahler, M.", t:"O Nascimento Psicológico da Criança Humana", y:"1975"},{a:"Kohut, H.", t:"A Análise do Self", y:"1971"},{a:"Jung, C. G.", t:"O Homem e Seus Símbolos", y:"1964"}]
+  },
+  {
+    id:"desenv-5", t:"Ciclo vital e identidade", sub:"Erikson e as crises necessárias",
+    resumo:[
+      "Erikson amplia a psicanálise para a vida inteira: oito estágios, cada um com uma crise psicossocial (confiança x desconfiança, autonomia x vergonha, iniciativa x culpa, indústria x inferioridade, identidade x confusão, intimidade x isolamento, generatividade x estagnação, integridade x desespero).",
+      "Cada crise resolvida deixa uma virtude; cada crise não resolvida deixa um tema que retorna. A adolescência ganha peso com a questão da identidade, retomada hoje como processo contínuo, não como etapa fechada."
+    ],
+    conceitos:["Crises psicossociais","Identidade e moratória","Intimidade","Generatividade","Integridade"],
+    observe:["Em que crise você sente que está agora?","O que você quer deixar para as próximas gerações?"],
+    perguntas:["Por que a identidade não se resolve de uma vez?","Como as crises anteriores reaparecem na vida adulta?"],
+    refs:[{a:"Erikson, E.", t:"Infância e Sociedade", y:"1950"},{a:"Erikson, E.", t:"Identidade: Juventude e Crise", y:"1968"}]
+  }
+  ]
+}
+];
+TRILHAS.push(
+{
+  id:"afeto", n:"3", nome:"Emoção, corpo e cérebro", cor:"#c9962f",
+  desc:"O que a neurociência afetiva acrescenta ao estudo do comportamento.",
+  topicos:[
+  {
+    id:"afeto-1", t:"O que é uma emoção", sub:"Corpo, cérebro e cultura",
+    resumo:[
+      "Damásio mostra que emoções são programas de ação do corpo (batimento, respiração, postura, expressão) disparados por estímulos relevantes; os sentimentos são a percepção desse estado. Sem emoção, a razão não decide bem: pacientes com lesão em áreas emocionais escolhem mal a vida prática.",
+      "Barrett vai além: emoções não são pacotes universais prontos, mas categorias que o cérebro constrói com sensações corporais, conceitos aprendidos e contexto cultural. Isso explica por que a mesma aceleração do coração pode ser vivida como medo, empolgação ou paixão."
+    ],
+    conceitos:["Emoção x sentimento","Marcador somático","Construção das emoções","Vocabulário emocional"],
+    observe:["Onde no corpo você sente primeiro que algo está errado?","Que palavras você usa para nomear o que sente? Você tem poucas ou muitas?"],
+    perguntas:["Se a emoção é construída, ela é menos real?","Nomear melhor o que se sente muda o comportamento?"],
+    refs:[{a:"Damásio, A.", t:"O Erro de Descartes", y:"1994"},{a:"Barrett, L. F.", t:"How Emotions Are Made", y:"2017"},{a:"Damásio, A.", t:"A Estranha Ordem das Coisas", y:"2018"}]
+  },
+  {
+    id:"afeto-2", t:"Sistemas afetivos primários", sub:"As sete emoções que todos os mamíferos têm",
+    resumo:[
+      "Panksepp mapeou circuitos subcorticais comuns a todos os mamíferos: BUSCA (exploração e desejo), RAIVA, MEDO, PÂNICO/TRISTEZA (separação), CUIDADO, PRAZER/SEXO e BRINCADEIRA. São estados afetivos básicos, anteriores à linguagem e à cultura.",
+      "Esses sistemas ajudam a ler o comportamento sem moralizar: uma pessoa explosiva tem RAIVA hiperativada; alguém apático pode ter BUSCA desligada. A clínica psicanalítica e a neurociência convergem quando descrevem o afeto como força que organiza a experiência."
+    ],
+    conceitos:["BUSCA (seeking)","MEDO e RAIVA","PÂNICO/SEPARAÇÃO","CUIDADO e BRINCADEIRA","Afeto primário"],
+    observe:["Qual desses sistemas parece mais ligado em você esta semana?","O que costuma ativar seu sistema de BUSCA?"],
+    perguntas:["Por que separar afeto de linguagem ajuda a entender animais e bebês?","O que acontece quando o sistema de BUSCA fica cronicamente desligado?"],
+    refs:[{a:"Panksepp, J.", t:"Affective Neuroscience", y:"1998"},{a:"Solms, M.", t:"The Hidden Spring", y:"2021"}]
+  },
+  {
+    id:"afeto-3", t:"Medo e ansiedade", sub:"Do reflexo à antecipação",
+    resumo:[
+      "LeDoux distingue o medo como resposta defensiva rápida (circuito amígdala) do medo consciente, que envolve córtex e memória. A ansiedade é a antecipação de ameaça: o corpo se prepara para algo que talvez não aconteça. É útil quando é proporcional e paralisante quando generaliza.",
+      "Aprender a temer é rápido; desaprender é lento. Por isso exposição gradual e segurança relacional funcionam melhor que evitar. Evitar alivia agora e ensina o cérebro que a ameaça era real."
+    ],
+    conceitos:["Circuito do medo","Condicionamento ao medo","Extinção e reconsolidação","Evitação"],
+    observe:["O que você evita por medo e o alívio dura pouco?","Seu corpo se prepara para ameaças que não existem?"],
+    perguntas:["Por que evitar aumenta a ansiedade a longo prazo?","Qual o papel da interpretação na ansiedade?"],
+    refs:[{a:"LeDoux, J.", t:"The Emotional Brain", y:"1996"},{a:"LeDoux, J.", t:"Anxious", y:"2015"}]
+  },
+  {
+    id:"afeto-4", t:"Regulação afetiva", sub:"Como aprendemos a nos acalmar",
+    resumo:[
+      "Schore mostra que a regulação emocional se constrói na relação: o cuidador empresta seu sistema nervoso ao bebê, sincronizando estados. Com o tempo, a criança internaliza essa função. Quando falta essa experiência, o corpo fica sem freio e sem nome para o que sente.",
+      "Fonagy acrescenta a mentalização: a capacidade de entender que o outro (e você) tem mente, intenções e estados internos. Mentalizar é o que permite sair do modo “defesa” e entrar no modo “compreensão”."
+    ],
+    conceitos:["Sincronia afetiva","Regulação diádica","Mentalização","Apego e autorregulação"],
+    observe:["Quem te acalma quando você perde o chão?","Você consegue pensar no que o outro sentia no meio de um conflito?"],
+    perguntas:["Regulação é só técnica ou é relação?","O que atrapalha a mentalização numa discussão?"],
+    refs:[{a:"Schore, A.", t:"Affect Regulation and the Origin of the Self", y:"1994"},{a:"Fonagy, P. et al.", t:"Affect Regulation, Mentalization and the Development of the Self", y:"2002"}]
+  },
+  {
+    id:"afeto-5", t:"Corpo, afeto e clínica", sub:"Reich, Solms e o que o corpo diz",
+    resumo:[
+      "Reich observou que o conflito se inscreve no corpo como tensão crônica: a couraça caracterial. Solms, partindo da neurociência, propõe que o afeto é a origem da consciência e que o id freudiano corresponde a sistemas do tronco encefálico que geram desejo e necessidade.",
+      "Na prática, isso significa que não se trata só de ideias: respiração, tônus, postura e ritmo dizem muito. Mudar comportamento envolve também o corpo, o sono e a segurança sentida."
+    ],
+    conceitos:["Couraça caracterial","Afeto e consciência","Tronco encefálico e desejo","Corpo na transferência"],
+    observe:["Onde você trava o corpo quando está com raiva?","Como você respira quando está ansiosa?"],
+    perguntas:["Por que só entender não basta para mudar?","O que o corpo revela que a fala esconde?"],
+    refs:[{a:"Reich, W.", t:"Análise do Caráter", y:"1933"},{a:"Solms, M. & Turnbull, O.", t:"The Brain and the Inner World", y:"2002"},{a:"Solms, M.", t:"The Hidden Spring", y:"2021"}]
+  }
+  ]
+},
+{
+  id:"comport", n:"4", nome:"Pensamento e comportamento", cor:"#2f7d5a",
+  desc:"Vieses, condicionamento, aprendizagem social, linguagem e hábitos.",
+  topicos:[
+  {
+    id:"comport-1", t:"Pensamento automático e vieses", sub:"Como a mente erra de forma previsível",
+    resumo:[
+      "Kahneman descreve dois modos de pensar: o Sistema 1, rápido, intuitivo e econômico; o Sistema 2, lento e esforçado. O Sistema 1 resolve quase tudo, mas usa atalhos (heurísticas) que produzem erros sistemáticos: ancoragem, disponibilidade, aversão à perda, excesso de confiança.",
+      "Beck, na terapia cognitiva, mostra que o sofrimento emocional costuma passar por pensamentos automáticos e distorções (catastrofização, tudo ou nada, leitura mental). Não é o fato que dói, mas o que se conclui dele em milésimos de segundo."
+    ],
+    conceitos:["Sistema 1 e Sistema 2","Heurísticas e vieses","Pensamento automático","Distorções cognitivas","Reestruturação"],
+    observe:["Qual pensamento apareceu antes da emoção ruim de hoje?","Você catastrofiza? Usa tudo ou nada?"],
+    perguntas:["Se os vieses são universais, como reduzir seu efeito?","Qual a diferença entre pensamento automático e crença central?"],
+    refs:[{a:"Kahneman, D.", t:"Rápido e Devagar: Duas Formas de Pensar", y:"2011"},{a:"Beck, A. et al.", t:"Cognitive Therapy of Depression", y:"1979"},{a:"Beck, J.", t:"Terapia Cognitivo-Comportamental: Teoria e Prática", y:"2011"}]
+  },
+  {
+    id:"comport-2", t:"Condicionamento e reforço", sub:"O que aumenta e o que diminui um comportamento",
+    resumo:[
+      "Pavlov mostrou que um estímulo neutro pode passar a eliciar resposta por associação. Skinner mostrou que o comportamento é moldado por consequências: reforço positivo (ganhar algo), negativo (remover algo ruim), punição e extinção. Esquemas intermitentes de reforço tornam o comportamento mais resistente.",
+      "Isso explica muito do cotidiano: notificações, jogos, likes e discussões que se repetem. Entender a consequência que mantém um comportamento é o caminho para mudá-lo."
+    ],
+    conceitos:["Condicionamento clássico","Condicionamento operante","Reforço positivo e negativo","Punição","Extinção","Reforço intermitente"],
+    observe:["Que comportamento seu é mantido por alívio imediato?","Quem reforça o que você quer parar de fazer?"],
+    perguntas:["Por que punir costuma funcionar pior que reforçar?","Como o reforço intermitente explica o vício em celular?"],
+    refs:[{a:"Pavlov, I.", t:"Reflexos Condicionados", y:"1927"},{a:"Skinner, B. F.", t:"Ciência e Comportamento Humano", y:"1953"},{a:"Skinner, B. F.", t:"Sobre o Behaviorismo", y:"1974"}]
+  },
+  {
+    id:"comport-3", t:"Aprendizagem social", sub:"Aprendemos vendo",
+    resumo:[
+      "Bandura demonstrou que crianças aprendem agressão observando adultos (experimento do boneco Bobo, 1961). Aprendizagem vicária dispensa reforço direto: basta ver o modelo ser recompensado. Autoeficácia, a crença na própria capacidade, prediz persistência e resultado.",
+      "Isso tem consequência prática: as pessoas ao redor funcionam como currículo. Mudar de ambiente muda comportamento mais rápido que mudar de discurso."
+    ],
+    conceitos:["Modelagem","Aprendizagem vicária","Autoeficácia","Reforço vicário"],
+    observe:["Quem você imita sem perceber?","De quem você aprendeu a lidar com conflito?"],
+    perguntas:["Por que o exemplo ensina mais que a regra?","Como a autoeficácia se constrói?"],
+    refs:[{a:"Bandura, A.", t:"Social Learning Theory", y:"1977"},{a:"Bandura, A.", t:"Autoeficácia: O Exercício do Controle", y:"1997"}]
+  },
+  {
+    id:"comport-4", t:"Linguagem e pensamento", sub:"A palavra organiza a experiência",
+    resumo:[
+      "Vygotsky propõe que funções psicológicas superiores nascem nas relações sociais e são internalizadas pela linguagem. A fala egocêntrica da criança não desaparece: vira fala interna, o diálogo que você tem consigo. A zona de desenvolvimento proximal mostra que aprendemos com ajuda de quem sabe um pouco mais.",
+      "Se o pensamento é mediado por signos, o vocabulário importa: quem tem mais palavras para nomear estados internos regula melhor o que sente."
+    ],
+    conceitos:["Mediação semiótica","Internalização","Fala interna","Zona de desenvolvimento proximal"],
+    observe:["Qual é o tom da sua conversa interna?","Você fala consigo como falaria com uma amiga?"],
+    perguntas:["Como a linguagem transforma a emoção?","O que a fala interna tem a ver com ansiedade?"],
+    refs:[{a:"Vygotsky, L.", t:"Pensamento e Linguagem", y:"1934"},{a:"Vygotsky, L.", t:"A Formação Social da Mente", y:"1978"}]
+  },
+  {
+    id:"comport-5", t:"Hábitos e mudança", sub:"Por que a força de vontade falha",
+    resumo:[
+      "Prochaska e DiClemente descrevem estágios de mudança: pré-contemplação, contemplação, preparação, ação, manutenção e recaída. Cobrar ação de quem está na pré-contemplação não funciona. A recaída não é fracasso: é parte do ciclo.",
+      "Hábito é um circuito de deixa, rotina e recompensa que se automatiza com repetição no mesmo contexto. Wood mostra que o ambiente manda mais que a intenção: mudar o contexto é mais eficaz que prometer esforço."
+    ],
+    conceitos:["Estágios de mudança","Entrevista motivacional","Deixa-rotina-recompensa","Controle por contexto"],
+    observe:["Qual hábito você já tentou mudar só com força de vontade?","Que deixa dispara o hábito que você quer mudar?"],
+    perguntas:["Por que mudar o ambiente funciona melhor que a promessa?","Como reconhecer em que estágio a pessoa está?"],
+    refs:[{a:"Prochaska, J. & DiClemente, C.", t:"Stages and Processes of Self-Change", y:"1983"},{a:"Duhigg, C.", t:"O Poder do Hábito", y:"2012"},{a:"Wood, W.", t:"Good Habits, Bad Habits", y:"2019"}]
+  }
+  ]
+}
+);
+TRILHAS.push(
+{
+  id:"relacoes", n:"5", nome:"Relações e desejo", cor:"#4a3aa8",
+  desc:"Transferência no cotidiano, narcisismo, amor, culpa e civilização.",
+  topicos:[
+  {
+    id:"relacoes-1", t:"Transferência no dia a dia", sub:"Por que repetimos com o chefe o que vivemos em casa",
+    resumo:[
+      "Fora do consultório, a transferência aparece em todo vínculo: você espera do chefe, do parceiro ou da amiga algo que aprendeu a esperar de figuras antigas. O outro é vestido com uma fantasia que não é dele, e você reage ao figurino, não à pessoa.",
+      "Reconhecer isso não elimina o fenômeno, mas cria uma folga: em vez de agir a partir do roteiro antigo, você pode perguntar o que está acontecendo de fato. Lacan chama de sujeito suposto saber essa posição de quem parece ter a resposta — e ela move amor, ódio e idealização."
+    ],
+    conceitos:["Sujeito suposto saber","Idealização","Amor de transferência","Repetição"],
+    observe:["Que figura antiga você reconhece em alguém de hoje?","Você já se decepcionou com alguém antes de conhecer de verdade?"],
+    perguntas:["Como diferenciar percepção de transferência?","Por que a idealização termina em decepção?"],
+    refs:[{a:"Freud, S.", t:"A Dinâmica da Transferência", y:"1912"},{a:"Lacan, J.", t:"O Seminário, livro 11: Os Quatro Conceitos Fundamentais", y:"1964"},{a:"Roudinesco, E.", t:"Por Que a Psicanálise?", y:"1999"}]
+  },
+  {
+    id:"relacoes-2", t:"Narcisismo e autoestima", sub:"O eu como objeto de amor",
+    resumo:[
+      "Freud (1914) mostra que investir energia no próprio eu é normal e necessário: sem narcisismo não há autoestima nem projeto. O problema aparece quando o eu precisa ser sustentado por admiração constante ou quando qualquer crítica vira catástrofe (ferida narcísica).",
+      "Kohut descreve o self que se forma em espelhamento e idealização; quando o ambiente falha, o adulto busca fora o que faltou dentro. O narcisismo patológico, hoje, é menos vaidade e mais fragilidade disfarçada de superioridade."
+    ],
+    conceitos:["Narcisismo primário e secundário","Ideal do ego","Ferida narcísica","Espelhamento","Grandiosidade e fragilidade"],
+    observe:["Como você reage a uma crítica justa?","De quem você precisa ouvir que fez bem?"],
+    perguntas:["Qual a fronteira entre autoestima e narcisismo?","Por que a pessoa grandiosa se ofende tão fácil?"],
+    refs:[{a:"Freud, S.", t:"Introdução ao Narcisismo", y:"1914"},{a:"Kohut, H.", t:"A Análise do Self", y:"1971"},{a:"Green, A.", t:"Narcisismo de Vida, Narcisismo de Morte", y:"1983"}]
+  },
+  {
+    id:"relacoes-3", t:"Amor, desejo e falta", sub:"O objeto que nunca completa",
+    resumo:[
+      "Freud observou a clivagem entre amor terno e desejo: quando alguém é muito idealizado, o desejo pode esfriar; quando é degradado, o desejo aparece. Lacan radicaliza: o desejo é desejo do desejo do outro e se sustenta na falta — o objeto causa o desejo, mas não o satisfaz.",
+      "Fromm acrescenta a dimensão prática: amor é atividade, cuidado, responsabilidade, respeito e conhecimento, não apenas sentimento. Amar exige sair do narcisismo e reconhecer o outro como outro."
+    ],
+    conceitos:["Clivagem amor/desejo","Objeto causa do desejo","Falta constitutiva","Fantasia","Amor como atividade"],
+    observe:["Você idealiza e depois desvaloriza a mesma pessoa?","O que você espera que o outro preencha em você?"],
+    perguntas:["Por que o desejo esfria quando a conquista se completa?","Amar exige renúncia narcísica?"],
+    refs:[{a:"Freud, S.", t:"Sobre a Tendência Universal à Depreciação na Esfera do Amor", y:"1912"},{a:"Lacan, J.", t:"Escritos", y:"1966"},{a:"Fromm, E.", t:"A Arte de Amar", y:"1956"}]
+  },
+  {
+    id:"relacoes-4", t:"Culpa, civilização e mal-estar", sub:"O preço de viver junto",
+    resumo:[
+      "Em O Mal-Estar na Civilização (1930), Freud argumenta que a vida social exige renúncia pulsional: para conviver, adiamos e transformamos desejos. O superego cultural cobra esse preço e devolve em culpa — muitas vezes inconsciente.",
+      "A agressividade não desaparece com a civilização: ela se volta para dentro (culpa, autopunição) ou para fora (violência, preconceito). Reconhecer essa tensão evita duas ilusões: a de que bastam regras, e a de que basta liberar tudo."
+    ],
+    conceitos:["Renúncia pulsional","Superego cultural","Culpa inconsciente","Agressividade","Sublimação"],
+    observe:["Onde você se pune sem motivo claro?","Que desejos você renunciou para ser aceita?"],
+    perguntas:["Por que a culpa pode ser maior que o ato?","É possível viver em sociedade sem renunciar a nada?"],
+    refs:[{a:"Freud, S.", t:"O Mal-Estar na Civilização", y:"1930"},{a:"Freud, S.", t:"Totem e Tabu", y:"1913"}]
+  }
+  ]
+},
+{
+  id:"clinica", n:"6", nome:"Sofrimento e clínica", cor:"#b06a1f",
+  desc:"Angústia, luto, trauma e a busca de sentido.",
+  topicos:[
+  {
+    id:"clinica-1", t:"Angústia e sintoma", sub:"O corpo cobra o que a palavra cala",
+    resumo:[
+      "Em 1926 Freud revisa sua teoria: a angústia não é só energia represada, é sinal de perigo para o eu. Diante dela, o eu monta defesas; quando a defesa falha, surge o sintoma — uma solução de compromisso que traz alívio e sofrimento ao mesmo tempo.",
+      "O sintoma tem sentido: ele diz algo que não pode ser dito de outro modo. Por isso a clínica não remove sintomas por decreto: escuta o que eles sustentam."
+    ],
+    conceitos:["Angústia-sinal","Inibição","Sintoma como compromisso","Benefício secundário"],
+    observe:["Que sintoma seu piora em semanas de tensão?","O que você não consegue dizer e o corpo diz?"],
+    perguntas:["Por que tirar o sintoma rápido pode não resolver?","Qual a diferença entre angústia e medo?"],
+    refs:[{a:"Freud, S.", t:"Inibições, Sintomas e Ansiedade", y:"1926"},{a:"Freud, S.", t:"Cinco Lições de Psicanálise", y:"1910"}]
+  },
+  {
+    id:"clinica-2", t:"Luto e melancolia", sub:"Quando a perda vira acusação de si",
+    resumo:[
+      "No luto, o mundo fica pobre: a pessoa sabe o que perdeu e, aos poucos, desinveste o objeto perdido. Na melancolia, é o eu que fica pobre: a pessoa se acusa, se desvaloriza e não sabe bem o que perdeu — porque a perda foi de um objeto idealizado, e a raiva pelo abandono se voltou contra si.",
+      "A diferença clínica é crucial: no luto há elaboração possível; na melancolia, risco de autoagressão. Reconhecer a raiva escondida é parte do trabalho."
+    ],
+    conceitos:["Trabalho de luto","Identificação com o objeto perdido","Autoacusação","Ambivalência"],
+    observe:["Quando perdeu algo importante, você ficou triste com o mundo ou com você?","Que raiva você sentiu de quem partiu?"],
+    perguntas:["Por que a culpa aparece no lugar da raiva?","O que diferencia luto de depressão melancólica?"],
+    refs:[{a:"Freud, S.", t:"Luto e Melancolia", y:"1917"},{a:"Kübler-Ross, E.", t:"Sobre a Morte e o Morrer", y:"1969"}]
+  },
+  {
+    id:"clinica-3", t:"Trauma", sub:"O que não pôde ser dito nem lembrado",
+    resumo:[
+      "Ferenczi descreve o trauma como confusão de línguas: a criança fala a língua do afeto e encontra a do adulto. Quando o adulto nega o que aconteceu, a criança duvida da própria percepção — a base da dissociação. O evento não é só o que ocorreu, mas a falta de reconhecimento.",
+      "Van der Kolk mostra que o trauma se guarda no corpo e na memória implícita: reações, tensões, flashbacks, evitação. Por isso tratar exige segurança relacional e regulação, não apenas contar a história."
+    ],
+    conceitos:["Confusão de línguas","Dissociação","Memória implícita","Reexperiência e evitação","Segurança relacional"],
+    observe:["Que reação desproporcional você tem e não sabe de onde vem?","O que seu corpo faz quando lembra de algo difícil?"],
+    perguntas:["Por que negar o trauma é tão danoso quanto o evento?","O que é necessário para que a narrativa não revitimize?"],
+    refs:[{a:"Ferenczi, S.", t:"Confusão de Línguas entre Adultos e Crianças", y:"1932"},{a:"van der Kolk, B.", t:"O Corpo Guarda as Marcas", y:"2014"},{a:"Herman, J.", t:"Trauma and Recovery", y:"1992"}]
+  },
+  {
+    id:"clinica-4", t:"Sentido e sofrimento", sub:"Quando a dor não pode ser evitada",
+    resumo:[
+      "Frankl, sobrevivente de campos de concentração, mostra que o ser humano suporta quase tudo se encontra sentido — no trabalho, no amor ou na atitude diante do inevitável. Logoterapia não é pensamento positivo: é reconhecer que a dor tem endereço e que a resposta é escolha.",
+      "Yalom lista quatro preocupações existenciais: morte, liberdade, isolamento e falta de sentido. A angústia existencial não é doença: é o preço de saber que somos finitos e livres."
+    ],
+    conceitos:["Vontade de sentido","Logoterapia","Angústia existencial","Morte, liberdade, isolamento, ausência de sentido"],
+    observe:["O que dá sentido aos seus dias hoje?","Que finitude você evita pensar?"],
+    perguntas:["Sentido se descobre ou se constrói?","Por que a liberdade angustia?"],
+    refs:[{a:"Frankl, V.", t:"Em Busca de Sentido", y:"1946"},{a:"Yalom, I.", t:"Psicoterapia Existencial", y:"1980"}]
+  }
+  ]
+}
+);
+TRILHAS.push(
+{
+  id:"sociedade", n:"7", nome:"Sociedade e cultura", cor:"#7a5c3e",
+  desc:"Massas, representações sociais, papéis e jogos relacionais.",
+  topicos:[
+  {
+    id:"sociedade-1", t:"Psicologia das massas", sub:"Por que a multidão pensa diferente",
+    resumo:[
+      "Freud (1921) lê as massas com as ferramentas da psicanálise: na multidão, o indivíduo deixa de lado parte de suas inibições e se identifica com os outros em torno de um líder ou de uma ideia. O ideal do ego é substituído por um objeto comum — daí a sensação de força e a perda de senso crítico.",
+      "Le Bon, antes dele, já descrevera o contágio e a sugestionabilidade das multidões. Hoje, redes sociais produzem algo parecido em escala: bolhas, linchamentos virtuais e histeria coletiva mostram os mesmos mecanismos."
+    ],
+    conceitos:["Identificação horizontal","Ideal do ego coletivo","Contágio e sugestionabilidade","Desindividuação"],
+    observe:["Em que grupo você já pensou como o grupo, e não como você?","O que você já postou que não postaria sozinha?"],
+    perguntas:["O que a internet muda e o que ela apenas amplia?","Como resistir ao contágio de uma multidão?"],
+    refs:[{a:"Freud, S.", t:"Psicologia das Massas e Análise do Eu", y:"1921"},{a:"Le Bon, G.", t:"Psicologia das Multidões", y:"1895"},{a:"Zimbardo, P.", t:"O Efeito Lúcifer", y:"2007"}]
+  },
+  {
+    id:"sociedade-2", t:"Representações sociais", sub:"Como o conhecimento vira senso comum",
+    resumo:[
+      "Moscovici estudou como a psicanálise foi apropriada pelo público francês: ideias complexas viram imagens simples por dois processos — objetivação (transformar conceito em imagem concreta) e ancoragem (encaixar o novo em categorias conhecidas).",
+      "Toda teoria que circula passa por isso. Entender representações sociais ajuda a não confundir o conceito com o que o senso comum fez dele — inclusive dentro de nós."
+    ],
+    conceitos:["Objetivação","Ancoragem","Senso comum","Teoria das representações sociais"],
+    observe:["Que ideia de psicanálise você ouviu na rua e não é bem assim?","Como você explica algo complexo para alguém leigo?"],
+    perguntas:["Simplificar é trair?","Como o senso comum deforma e ao mesmo tempo difunde?"],
+    refs:[{a:"Moscovici, S.", t:"A Psicanálise, sua Imagem e seu Público", y:"1961"},{a:"Jodelet, D.", t:"As Representações Sociais", y:"1989"}]
+  },
+  {
+    id:"sociedade-3", t:"Papéis e jogos relacionais", sub:"Análise transacional no cotidiano",
+    resumo:[
+      "Berne propõe que cada pessoa se comunica a partir de três estados do ego: Pai (regras, valores), Adulto (realidade, aqui-e-agora) e Criança (desejo, espontaneidade). Transações cruzadas geram conflito: um Adulto fala com Adulto, mas recebe resposta de Pai.",
+      "Jogos psicológicos são padrões repetitivos com um pagamento emocional escondido (por exemplo, provocar e depois se sentir rejeitado). Sair do jogo exige reconhecer o papel que se ocupa."
+    ],
+    conceitos:["Estados do ego","Transação cruzada","Jogos psicológicos","Script de vida"],
+    observe:["Em que conversa você virou Pai sem querer?","Qual jogo você repete com a mesma pessoa?"],
+    perguntas:["Por que o jogo se repete mesmo doendo?","Como falar do lugar de Adulto?"],
+    refs:[{a:"Berne, E.", t:"Jogos que as Pessoas Jogam", y:"1964"},{a:"Berne, E.", t:"O Que Você Diz Depois de Dizer Olá?", y:"1972"}]
+  }
+  ]
+},
+{
+  id:"metodo", n:"8", nome:"Método e ética", cor:"#2b2140",
+  desc:"Como se escuta, o que é ético e o que a pesquisa mostra.",
+  topicos:[
+  {
+    id:"metodo-1", t:"Escuta analítica", sub:"Atenção flutuante e associação livre",
+    resumo:[
+      "Freud recomenda ao analista atenção flutuante: não selecionar o que é importante, deixar que a fala do paciente organize o campo. Ao paciente, pede associação livre: dizer tudo o que vier, sem censura — inclusive o que parece irrelevante.",
+      "A regra fundamental é impossível de cumprir por completo, e é justamente aí que aparece o que interessa: as interrupções, os silêncios, as voltas. Escutar é notar o que a fala faz, não apenas o que ela diz."
+    ],
+    conceitos:["Atenção flutuante","Associação livre","Neutralidade e abstinência","Interpretação"],
+    observe:["O que você diria se não pudesse escolher as palavras?","Que assunto você sempre contorna?"],
+    perguntas:["Por que a regra da associação livre funciona se ninguém a cumpre?","O que a neutralidade não significa?"],
+    refs:[{a:"Freud, S.", t:"Recomendações aos Médicos que Exercem a Psicanálise", y:"1912"},{a:"Freud, S.", t:"Sobre o Início do Tratamento", y:"1913"}]
+  },
+  {
+    id:"metodo-2", t:"Ética e poder", sub:"O que não se faz em nome da cura",
+    resumo:[
+      "Toda relação terapêutica envolve poder: alguém conta e alguém interpreta. A ética exige sigilo, limites claros, ausência de exploração e reconhecimento de que o saber do paciente sobre si é insubstituível. Lacan lembra que o analista não deve ocupar o lugar de quem sabe tudo.",
+      "No Brasil, o Código de Ética do Psicólogo (CFP, 2005) define sigilo, consentimento, limites da atuação e proibição de práticas que humilhem ou explorem. Ética não é apêndice: é parte do método."
+    ],
+    conceitos:["Sigilo","Transferência e poder","Consentimento","Limites da atuação","Supervisão"],
+    observe:["Você já contou algo que não devia sobre outra pessoa?","Onde termina cuidado e começa controle?"],
+    perguntas:["Por que o sigilo protege o tratamento e não só o paciente?","Como o poder do especialista pode adoecer a relação?"],
+    refs:[{a:"CFP", t:"Código de Ética Profissional do Psicólogo", y:"2005"},{a:"Lacan, J.", t:"A Direção do Tratamento e os Princípios do seu Poder", y:"1958"}]
+  },
+  {
+    id:"metodo-3", t:"Pesquisa e eficácia", sub:"O que a evidência diz sobre a psicanálise",
+    resumo:[
+      "Shedler (2010) revisa estudos e mostra que a psicoterapia psicodinâmica tem efeitos comparáveis a outras abordagens, com ganhos que continuam após o fim do tratamento. Leichsenring e Rabung (2008) encontraram efeitos grandes em quadros complexos com terapia de longo prazo.",
+      "Fonagy e colaboradores mostram que os efeitos dependem menos da técnica isolada e mais da aliança terapêutica, da capacidade de mentalização e do contexto. Estudo crítico também existe: nem todo mundo responde, e há debate sobre metodologia."
+    ],
+    conceitos:["Eficácia e efetividade","Aliança terapêutica","Estudos de resultado","Limites da evidência"],
+    observe:["O que você já viu funcionar em você, além da técnica?","Como você avalia se uma terapia está ajudando?"],
+    perguntas:["Por que a relação terapêutica pesa tanto no resultado?","Como ler um estudo sem se enganar com um único artigo?"],
+    refs:[{a:"Shedler, J.", t:"The Efficacy of Psychodynamic Psychotherapy", y:"2010"},{a:"Leichsenring, F. & Rabung, S.", t:"Effectiveness of Long-term Psychodynamic Psychotherapy", y:"2008"},{a:"Fonagy, P.", t:"Attachment Theory and Psychoanalysis", y:"2001"}]
+  }
+  ]
+}
+);
+const GLOSSARIO = [
+ {t:"Abreação", d:"Descarga emocional ligada à rememoração de uma experiência traumática; no início da psicanálise era usada como método catártico.", who:"Breuer e Freud, 1895"},
+ {t:"Afeto", d:"Carga emocional ligada a uma representação. Para Solms, o afeto é a base da consciência e vem de sistemas do tronco encefálico.", who:"Freud, 1915; Solms, 2021"},
+ {t:"Agressividade", d:"Tendência a atacar ou destruir; na segunda tópica, ligada à pulsão de morte voltada para fora.", who:"Freud, 1920"},
+ {t:"Aliança terapêutica", d:"Vínculo de trabalho entre paciente e terapeuta, independente da transferência; prediz resultado do tratamento.", who:"Greenson, 1967"},
+ {t:"Angústia-sinal", d:"Sinal que o eu emite diante de um perigo interno, mobilizando defesas antes que o trauma aconteça.", who:"Freud, 1926"},
+ {t:"Apego", d:"Sistema inato que busca proximidade do cuidador em situações de ameaça; origina modelos internos de relação.", who:"Bowlby, 1969"},
+ {t:"Arquétipo", d:"Padrão estruturante herdado da psique coletiva, que organiza imagens e experiências.", who:"Jung, 1934"},
+ {t:"Associação livre", d:"Regra técnica: dizer tudo o que vier à mente, sem seleção nem censura.", who:"Freud, 1895"},
+ {t:"Atenção flutuante", d:"Modo de escuta do analista que suspende a seleção consciente do que é importante.", who:"Freud, 1912"},
+ {t:"Autoeficácia", d:"Crença na própria capacidade de realizar uma tarefa; prediz persistência e desempenho.", who:"Bandura, 1977"},
+ {t:"Castração", d:"Complexo ligado à interdição e à renúncia; estrutura a diferença e o desejo.", who:"Freud, 1924"},
+ {t:"Catexia", d:"Investimento de energia psíquica em um objeto, ideia ou no próprio eu.", who:"Freud, 1905"},
+ {t:"Compulsão à repetição", d:"Tendência a repetir experiências dolorosas em vez de recordá-las.", who:"Freud, 1920"},
+ {t:"Condensação", d:"Mecanismo do sonho que funde vários elementos em uma única imagem.", who:"Freud, 1900"},
+ {t:"Contratransferência", d:"Conjunto de reações inconscientes do terapeuta ao paciente.", who:"Heimann, 1950"},
+ {t:"Couraça caracterial", d:"Tensão muscular crônica que expressa e sustenta o caráter e as defesas.", who:"Reich, 1933"},
+ {t:"Defesa", d:"Operação psíquica que afasta da consciência o que gera angústia.", who:"Freud, 1926; A. Freud, 1936"},
+ {t:"Deslocamento", d:"Transferência de energia de uma representação para outra, menos ameaçadora.", who:"Freud, 1900"},
+ {t:"Dissociação", d:"Separação de conteúdos mentais do curso principal da consciência, comum no trauma.", who:"Janet, 1889; Ferenczi, 1932"},
+ {t:"Elaboração (perlaboração)", d:"Processo de atravessar repetidamente o conflito até que ele perca força.", who:"Freud, 1914"},
+ {t:"Ego", d:"Instância que media pulsão, realidade e proibição; sede das defesas.", who:"Freud, 1923"},
+ {t:"Extinção", d:"Enfraquecimento de uma resposta condicionada quando o reforço deixa de ocorrer.", who:"Pavlov, 1927"},
+ {t:"Fantasia", d:"Cena imaginária que realiza, de modo disfarçado, um desejo.", who:"Freud, 1911; Klein, 1930"},
+ {t:"Fixação", d:"Permanência de investimento em uma fase ou objeto anterior do desenvolvimento.", who:"Freud, 1905"},
+ {t:"Formação reativa", d:"Adoção do oposto do impulso temido (por exemplo, pudor extremo contra exibicionismo).", who:"Freud, 1926"},
+ {t:"Falso self", d:"Defesa em que a pessoa se adapta às exigências do ambiente e esconde o self verdadeiro.", who:"Winnicott, 1960"},
+ {t:"Holding", d:"Sustentação física e emocional oferecida pelo cuidador, que permite ao bebê se constituir.", who:"Winnicott, 1960"},
+ {t:"Id", d:"Reservatório pulsional que busca satisfação imediata, sem tempo nem moral.", who:"Freud, 1923"},
+ {t:"Ideal do ego", d:"Modelo ao qual o sujeito compara seu eu; fonte de cobrança e de culpa.", who:"Freud, 1914"},
+ {t:"Identificação", d:"Processo de tornar-se como o outro, incorporando traços e funções.", who:"Freud, 1921"},
+ {t:"Identificação projetiva", d:"Mecanismo em que partes do self são projetadas no outro e controladas ali.", who:"Klein, 1946"},
+ {t:"Individuação", d:"Processo de integrar conteúdos inconscientes até constituir o Self.", who:"Jung, 1928"},
+ {t:"Inconsciente", d:"Sistema psíquico com leis próprias (processo primário) que produz efeitos sem o saber do sujeito.", who:"Freud, 1915"},
+ {t:"Internalização", d:"Transformação de relações externas em funções internas, mediada por signos.", who:"Vygotsky, 1934"},
+ {t:"Interpretação", d:"Intervenção que propõe um sentido ao material trazido, tornando consciente o que estava recalcado.", who:"Freud, 1900"},
+ {t:"Libido", d:"Energia pulsional investida em objetos, ideias ou no eu.", who:"Freud, 1905"},
+ {t:"Luto", d:"Trabalho psíquico de desinvestimento do objeto perdido, com dor e elaboração.", who:"Freud, 1917"},
+ {t:"Melancolia", d:"Quadro em que a perda do objeto se transforma em perda no eu, com autoacusação.", who:"Freud, 1917"},
+ {t:"Mentalização", d:"Capacidade de compreender comportamentos como expressão de estados mentais.", who:"Fonagy, 2002"},
+ {t:"Narcisismo", d:"Investimento libidinal no próprio eu; normal em certa medida, patológico quando rígido.", who:"Freud, 1914"},
+ {t:"Negação", d:"Recusa em reconhecer um fato ou percepção dolorosa.", who:"A. Freud, 1936"},
+ {t:"Objeto transicional", d:"Objeto (pano, ursinho) que medeia a ausência da mãe e inaugura o espaço do brincar.", who:"Winnicott, 1953"},
+ {t:"Posição depressiva", d:"Conquista de integrar amor e ódio no mesmo objeto, com culpa e reparação.", who:"Klein, 1935"},
+ {t:"Posição esquizoparanoide", d:"Modo de relação em que o objeto é dividido em bom e mau, com idealização e perseguição.", who:"Klein, 1946"},
+ {t:"Princípio da realidade", d:"Adiamento da satisfação em função das exigências do mundo.", who:"Freud, 1911"},
+ {t:"Princípio do prazer", d:"Tendência a buscar redução imediata da tensão e obtenção de prazer.", who:"Freud, 1905"},
+ {t:"Projeção", d:"Atribuição ao outro de impulsos ou sentimentos próprios inaceitáveis.", who:"Freud, 1911"},
+ {t:"Pulsão", d:"Força constante que pressiona por satisfação, na fronteira entre corpo e psique.", who:"Freud, 1905"},
+ {t:"Pulsão de morte", d:"Tendência à descarga total, à repetição e à destruição.", who:"Freud, 1920"},
+ {t:"Recalque", d:"Operação que mantém fora da consciência uma representação ligada a um conflito.", who:"Freud, 1915"},
+ {t:"Reforço", d:"Consequência que aumenta a frequência de um comportamento (positivo: acrescenta; negativo: remove algo ruim).", who:"Skinner, 1953"},
+ {t:"Regressão", d:"Retorno a modos de funcionamento anteriores diante de dificuldade.", who:"Freud, 1905"},
+ {t:"Repetição", d:"Atualização de padrões antigos em vez de recordação; base da transferência.", who:"Freud, 1914"},
+ {t:"Resistência", d:"Força que se opõe ao acesso ao inconsciente durante o tratamento.", who:"Freud, 1900"},
+ {t:"Self", d:"Centro regulador da psique, que integra consciente e inconsciente.", who:"Jung, 1928; Kohut, 1971"},
+ {t:"Sombra", d:"Conteúdos rejeitados pelo eu, que permanecem inconscientes e influenciam o comportamento.", who:"Jung, 1951"},
+ {t:"Sublimação", d:"Desvio da pulsão para fins socialmente valorizados.", who:"Freud, 1905"},
+ {t:"Sujeito suposto saber", d:"Posição atribuída ao outro de quem se espera a resposta; motor da transferência.", who:"Lacan, 1964"},
+ {t:"Superego", d:"Instância que internaliza proibições e ideais, produzindo culpa.", who:"Freud, 1923"},
+ {t:"Sintoma", d:"Formação de compromisso entre desejo e defesa, que produz sofrimento e satisfação disfarçada.", who:"Freud, 1926"},
+ {t:"Transferência", d:"Deslocamento de padrões afetivos antigos para pessoas atuais.", who:"Freud, 1912"},
+ {t:"Trauma", d:"Experiência que ultrapassa a capacidade de elaboração e deixa marcas no corpo e na memória.", who:"Ferenczi, 1932"},
+ {t:"Zona de desenvolvimento proximal", d:"Distância entre o que se faz sozinho e o que se faz com ajuda.", who:"Vygotsky, 1934"}
+];
+const LIVROS = [
+ {t:"A Interpretação dos Sonhos", a:"Sigmund Freud", y:"1900", why:"O livro fundador da técnica psicanalítica: mostra como o sonho se forma e o que ele esconde."},
+ {t:"Três Ensaios sobre a Teoria da Sexualidade", a:"Sigmund Freud", y:"1905", why:"Introduz a pulsão, a libido e as fases do desenvolvimento."},
+ {t:"Escritos sobre a Técnica", a:"Sigmund Freud", y:"1911-1915", why:"Recomendações práticas: transferência, recordar, repetir, elaborar."},
+ {t:"Introdução ao Narcisismo", a:"Sigmund Freud", y:"1914", why:"Base para entender autoestima, ideal do ego e feridas narcísicas."},
+ {t:"Luto e Melancolia", a:"Sigmund Freud", y:"1917", why:"Texto curto e decisivo sobre perda, culpa e depressão."},
+ {t:"Além do Princípio do Prazer", a:"Sigmund Freud", y:"1920", why:"Onde aparecem a compulsão à repetição e a pulsão de morte."},
+ {t:"O Ego e o Id", a:"Sigmund Freud", y:"1923", why:"A segunda tópica em poucas páginas: id, ego e superego."},
+ {t:"Inibições, Sintomas e Ansiedade", a:"Sigmund Freud", y:"1926", why:"Reformula a angústia como sinal e explica a formação do sintoma."},
+ {t:"O Mal-Estar na Civilização", a:"Sigmund Freud", y:"1930", why:"O preço psíquico de viver em sociedade."},
+ {t:"Psicologia das Massas e Análise do Eu", a:"Sigmund Freud", y:"1921", why:"Identificação, líder e multidão."},
+ {t:"O Ego e os Mecanismos de Defesa", a:"Anna Freud", y:"1936", why:"O catálogo clássico das defesas, com exemplos."},
+ {t:"Notas sobre Alguns Mecanismos Esquizoides", a:"Melanie Klein", y:"1946", why:"Origem das posições e da identificação projetiva."},
+ {t:"Inveja e Gratidão", a:"Melanie Klein", y:"1957", why:"Aprofunda o mundo interno e a destrutividade primitiva."},
+ {t:"O Brincar e a Realidade", a:"Donald W. Winnicott", y:"1971", why:"Objeto transicional, espaço potencial e criatividade."},
+ {t:"Apego e Perda (3 vols.)", a:"John Bowlby", y:"1969-1980", why:"A teoria do apego na fonte, com base etológica."},
+ {t:"Patterns of Attachment", a:"Mary Ainsworth et al.", y:"1978", why:"A pesquisa que descreveu os estilos de apego."},
+ {t:"A Análise do Self", a:"Heinz Kohut", y:"1971", why:"Narcisismo saudável, selfobjects e coerência do self."},
+ {t:"O Nascimento Psicológico da Criança Humana", a:"Margaret Mahler", y:"1975", why:"Separação-individuação passo a passo."},
+ {t:"O Homem e Seus Símbolos", a:"Carl G. Jung", y:"1964", why:"Introdução acessível a arquétipos, sombra e individuação."},
+ {t:"O Livro Vermelho", a:"Carl G. Jung", y:"2009", why:"Registro do confronto pessoal de Jung com o inconsciente."},
+ {t:"Infância e Sociedade", a:"Erik Erikson", y:"1950", why:"Os oito estágios do ciclo vital."},
+ {t:"Escritos", a:"Jacques Lacan", y:"1966", why:"Textos-chave sobre estádio do espelho, transferência e sujeito."},
+ {t:"O Seminário, livro 11", a:"Jacques Lacan", y:"1964", why:"Os quatro conceitos fundamentais, incluindo transferência."},
+ {t:"Em Busca de Sentido", a:"Viktor Frankl", y:"1946", why:"Relato e teoria sobre sentido diante do sofrimento extremo."},
+ {t:"Psicoterapia Existencial", a:"Irvin Yalom", y:"1980", why:"Morte, liberdade, isolamento e falta de sentido na clínica."},
+ {t:"A Arte de Amar", a:"Erich Fromm", y:"1956", why:"Amor como prática e não apenas sentimento."},
+ {t:"O Medo à Liberdade", a:"Erich Fromm", y:"1941", why:"Por que fugimos da liberdade e nos submetemos."},
+ {t:"Análise do Caráter", a:"Wilhelm Reich", y:"1933", why:"O corpo como lugar do conflito e da defesa."},
+ {t:"Confusão de Línguas entre Adultos e Crianças", a:"Sándor Ferenczi", y:"1932", why:"Texto fundador sobre trauma e dissociação."},
+ {t:"O Corpo Guarda as Marcas", a:"Bessel van der Kolk", y:"2014", why:"Trauma, corpo e memória, com pesquisa atual."},
+ {t:"Trauma and Recovery", a:"Judith Herman", y:"1992", why:"Reconhece o trauma como questão social e clínica."},
+ {t:"Rápido e Devagar", a:"Daniel Kahneman", y:"2011", why:"Os dois sistemas de pensamento e os vieses."},
+ {t:"Cognitive Therapy of Depression", a:"Aaron Beck et al.", y:"1979", why:"Pensamento automático, distorções e reestruturação."},
+ {t:"Ciência e Comportamento Humano", a:"B. F. Skinner", y:"1953", why:"Condicionamento operante em detalhe."},
+ {t:"Social Learning Theory", a:"Albert Bandura", y:"1977", why:"Modelagem, reforço vicário e autoeficácia."},
+ {t:"Pensamento e Linguagem", a:"Lev Vygotsky", y:"1934", why:"Linguagem como instrumento do pensamento."},
+ {t:"O Poder do Hábito", a:"Charles Duhigg", y:"2012", why:"Deixa, rotina e recompensa em linguagem acessível."},
+ {t:"Good Habits, Bad Habits", a:"Wendy Wood", y:"2019", why:"A ciência do hábito e o peso do contexto."},
+ {t:"O Erro de Descartes", a:"António Damásio", y:"1994", why:"Emoção e razão: o marcador somático."},
+ {t:"How Emotions Are Made", a:"Lisa Feldman Barrett", y:"2017", why:"A emoção como construção do cérebro."},
+ {t:"Affective Neuroscience", a:"Jaak Panksepp", y:"1998", why:"Os sistemas afetivos primários nos mamíferos."},
+ {t:"The Emotional Brain", a:"Joseph LeDoux", y:"1996", why:"Circuitos do medo e memória emocional."},
+ {t:"Anxious", a:"Joseph LeDoux", y:"2015", why:"Ansiedade, consciência e tratamento."},
+ {t:"Affect Regulation and the Origin of the Self", a:"Allan Schore", y:"1994", why:"Regulação afetiva e desenvolvimento do self."},
+ {t:"The Hidden Spring", a:"Mark Solms", y:"2021", why:"Neuropsicanálise: afeto, consciência e o id."},
+ {t:"Attachment Theory and Psychoanalysis", a:"Peter Fonagy", y:"2001", why:"A ponte entre apego, mentalização e psicanálise."},
+ {t:"A Psicanálise, sua Imagem e seu Público", a:"Serge Moscovici", y:"1961", why:"Como uma teoria vira senso comum."},
+ {t:"Jogos que as Pessoas Jogam", a:"Eric Berne", y:"1964", why:"Análise transacional aplicada ao cotidiano."},
+ {t:"Vocabulário da Psicanálise", a:"Laplanche e Pontalis", y:"1967", why:"Referência para conferir o sentido exato dos conceitos."},
+ {t:"Por Que a Psicanálise?", a:"Elisabeth Roudinesco", y:"1999", why:"Defesa histórica e cultural da psicanálise."}
+];
+
+const QUIZ = [
+ {q:"Para Freud, o que caracteriza o funcionamento do inconsciente?", o:["Ele obedece à lógica e ao princípio da contradição","Ele ignora tempo e contradição e opera por deslocamento","Ele só aparece durante o sono"], c:1, e:"O inconsciente opera pelo processo primário: sem contradição, sem tempo, com deslocamento e condensação."},
+ {q:"Qual instância psíquica internaliza proibições e ideais, produzindo culpa?", o:["Id","Ego","Superego"], c:2, e:"O superego é herdeiro das figuras de autoridade e cobra o ideal, gerando culpa."},
+ {q:"Transferência é:", o:["Inventar lembranças","Deslocar padrões afetivos antigos para pessoas atuais","Mudar de terapeuta"], c:1, e:"Na transferência o passado é atualizado na relação presente, em vez de apenas lembrado."},
+ {q:"Qual mecanismo de defesa atribui ao outro sentimentos próprios inaceitáveis?", o:["Projeção","Sublimação","Regressão"], c:0, e:"A projeção põe no outro o que não se aceita em si."},
+ {q:"No sonho, a condensação é:", o:["A troca de importância entre elementos","A fusão de vários elementos em uma imagem","O relato organizado ao acordar"], c:1, e:"Condensação funde; deslocamento troca a importância; elaboração secundária organiza o relato."},
+ {q:"Para Bowlby, apego é:", o:["Um vício afetivo","Um sistema inato de busca de proximidade em situações de ameaça","Uma fase que termina aos 3 anos"], c:1, e:"O apego é um sistema comportamental inato, ativo ao longo da vida."},
+ {q:"A posição depressiva, em Klein, é a conquista de:", o:["Ficar triste sempre","Integrar amor e ódio no mesmo objeto","Não sentir culpa"], c:1, e:"Integrar o objeto bom e o mau gera culpa e desejo de reparação."},
+ {q:"O objeto transicional (Winnicott) serve para:", o:["Substituir a mãe para sempre","Mediar a ausência e abrir o espaço do brincar","Ensinar disciplina"], c:1, e:"Ele sustenta a passagem entre o interno e o externo, na ausência do cuidador."},
+ {q:"Segundo Erikson, a crise central da adolescência é:", o:["Intimidade x isolamento","Identidade x confusão de papéis","Integridade x desespero"], c:1, e:"A adolescência é o momento de construir identidade, tema retomado ao longo da vida."},
+ {q:"Para Damásio, os marcadores somáticos mostram que:", o:["Emoção atrapalha a razão","Emoção participa das decisões racionais","Razão e emoção são separadas"], c:1, e:"Sem emoção, a decisão prática fica comprometida."},
+ {q:"Os sistemas afetivos de Panksepp são:", o:["Aprendidos na cultura","Circuitos subcorticais comuns aos mamíferos","Exclusivos dos humanos"], c:1, e:"São bases afetivas inatas: BUSCA, MEDO, RAIVA, CUIDADO, PÂNICO, PRAZER e BRINCADEIRA."},
+ {q:"Por que evitar o que dá medo aumenta a ansiedade?", o:["Porque o cérebro aprende que a ameaça era real","Porque cansa o corpo","Porque muda a personalidade"], c:0, e:"A evitação impede a extinção e confirma a expectativa de perigo."},
+ {q:"Mentalização (Fonagy) é:", o:["Meditar","Compreender comportamentos como expressão de estados mentais","Repetir pensamentos positivos"], c:1, e:"Mentalizar é reconhecer mente em si e no outro, base da regulação afetiva."},
+ {q:"Sistema 1, em Kahneman, é:", o:["Lento e deliberado","Rápido, intuitivo e sujeito a vieses","Sempre errado"], c:1, e:"Rápido e econômico, ele resolve a maior parte, mas erra de forma previsível."},
+ {q:"Reforço negativo é:", o:["Punição","Remover algo ruim para aumentar um comportamento","Elogiar alguém"], c:1, e:"Reforço sempre aumenta a frequência do comportamento; negativo porque retira um estímulo aversivo."},
+ {q:"Bandura mostrou que crianças:", o:["Só aprendem com recompensa direta","Aprendem observando modelos","Não aprendem agressão"], c:1, e:"A aprendizagem vicária dispensa reforço direto: basta observar."},
+ {q:"Para Vygotsky, a fala egocêntrica da criança:", o:["Desaparece sem deixar rastro","Torna-se fala interna, o diálogo consigo","É sinal de doença"], c:1, e:"Ela é internalizada e passa a organizar o pensamento."},
+ {q:"No modelo de Prochaska e DiClemente, a recaída é:", o:["Fracasso definitivo","Parte do ciclo de mudança","Sinal de falta de vontade"], c:1, e:"A recaída é etapa prevista; o importante é retomar o processo."},
+ {q:"Em Freud (1930), a culpa na civilização vem de:", o:["Excesso de liberdade","Renúncia pulsional cobrada pelo superego cultural","Falta de regras"], c:1, e:"Renunciar a pulsões para conviver gera culpa, muitas vezes inconsciente."},
+ {q:"Na melancolia (1917), a diferença em relação ao luto é que:", o:["O eu fica pobre, com autoacusação","Não há perda","Durou menos de um mês"], c:0, e:"A raiva pelo objeto perdido se volta contra o próprio eu."},
+ {q:"Para Ferenczi, o trauma infantil se agrava porque:", o:["A criança é frágil","O adulto nega o ocorrido e a criança duvida da própria percepção","A memória é curta"], c:1, e:"A confusão de línguas e a negação produzem dissociação."},
+ {q:"Shedler (2010) conclui que a psicoterapia psicodinâmica:", o:["Não tem evidência","Tem efeitos comparáveis a outras abordagens, com ganhos mantidos","Só funciona em casos leves"], c:1, e:"A revisão mostra eficácia e manutenção dos ganhos após o término."}
+];
+/* ================= estado ================= */
+const KEY = "psique-v1";
+const def = { lidos:{}, livros:{}, diario:[], tema:"light" };
+let S = load();
+function load(){
+  try { return Object.assign({}, def, JSON.parse(localStorage.getItem(KEY) || "{}")); }
+  catch(e){ return Object.assign({}, def); }
+}
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} }
+
+const app = document.getElementById("app");
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const norm = s => String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+
+const TODOS = TRILHAS.flatMap(tr => tr.topicos.map(t => Object.assign({}, t, {trilha:tr})));
+const totalTopicos = TODOS.length;
+const totalLidos = () => TODOS.filter(t => S.lidos[t.id]).length;
+
+function toast(msg){
+  const el = document.getElementById("toast");
+  el.textContent = msg; el.classList.add("show");
+  clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove("show"), 1800);
+}
+
+/* ================= tema ================= */
+function aplicarTema(){
+  document.documentElement.setAttribute("data-theme", S.tema);
+  document.querySelector('meta[name=theme-color]').setAttribute("content", S.tema === "dark" ? "#151220" : "#faf7f2");
+}
+document.getElementById("btnTheme").addEventListener("click", () => {
+  S.tema = S.tema === "dark" ? "light" : "dark"; save(); aplicarTema();
+});
+
+/* ================= trilhas ================= */
+function pct(tr){
+  const n = tr.topicos.filter(t => S.lidos[t.id]).length;
+  return { n, total: tr.topicos.length, p: Math.round(n / tr.topicos.length * 100) };
+}
+
+function viewTrilhas(){
+  const lidos = totalLidos();
+  const pctGeral = Math.round(lidos / totalTopicos * 100);
+  return `
+  <section class="hero">
+    <div class="eyebrow small" style="letter-spacing:.09em;text-transform:uppercase;color:var(--brand2);font-weight:700">Estudo guiado</div>
+    <h1>Comportamento humano, do inconsciente ao hábito</h1>
+    <p>Oito trilhas que atravessam a psicanálise clássica, o desenvolvimento, a neurociência afetiva e a pesquisa sobre comportamento — sempre com as obras de referência ao lado.</p>
+    <div class="kpis">
+      <div class="kpi"><b>${lidos}/${totalTopicos}</b><span>tópicos</span></div>
+      <div class="kpi"><b>${pctGeral}%</b><span>do percurso</span></div>
+      <div class="kpi"><b>${LIVROS.length}</b><span>livros</span></div>
+    </div>
+  </section>
+
+  <div style="margin:18px 0 4px">
+    <input class="input" id="busca" type="search" placeholder="Buscar tema, conceito, autor, livro..." autocomplete="off">
+    <div id="resBusca"></div>
+  </div>
+
+  <div class="sect-head"><h2>Trilhas</h2><small>toque para abrir</small></div>
+  ${TRILHAS.map(tr => { const q = pct(tr); return `
+    <a class="trilha" href="#/trilha/${tr.id}">
+      <div class="card">
+        <div class="trilha-top">
+          <div class="num" style="background:${tr.cor}">${tr.n}</div>
+          <div style="flex:1;min-width:0">
+            <h3>${esc(tr.nome)}</h3>
+            <p>${esc(tr.desc)}</p>
+          </div>
+        </div>
+        <div class="bar"><i style="width:${q.p}%"></i></div>
+        <div class="meta"><span>${q.total} tópicos</span><span>${q.n} estudados · ${q.p}%</span></div>
+      </div>
+    </a>`; }).join("")}
+
+  <div class="card" style="margin-top:22px">
+    <h3 style="margin:0 0 6px;font-size:17px">Como usar</h3>
+    <p class="small" style="margin:0">Leia o tópico, responda mentalmente as perguntas de observação e marque como estudado. O diário serve para aplicar um conceito por dia à sua própria experiência — é ali que a teoria vira leitura de si.</p>
+  </div>
+  <div class="footer">Conteúdo de estudo · referências citadas em cada tópico<br>Não substitui acompanhamento psicológico</div>`;
+}
+
+function viewTrilha(id){
+  const tr = TRILHAS.find(t => t.id === id);
+  if (!tr) return `<p class="empty">Trilha não encontrada.</p>`;
+  const q = pct(tr);
+  return `
+  <div class="tp-head">
+    <div class="eyebrow">Trilha ${tr.n}</div>
+    <h1>${esc(tr.nome)}</h1>
+    <div class="sub">${esc(tr.desc)}</div>
+  </div>
+  <div class="bar" style="margin:14px 0"><i style="width:${q.p}%"></i></div>
+  <div class="small">${q.n} de ${q.total} tópicos estudados</div>
+  <div class="card" style="padding:6px 18px;margin-top:16px">
+    ${tr.topicos.map((t,i) => `
+      <a class="tp-item ${S.lidos[t.id]?'done':''}" href="#/topico/${t.id}">
+        <span class="tick">✓</span>
+        <span class="txt"><b>${i+1}. ${esc(t.t)}</b><small>${esc(t.sub)}</small></span>
+      </a>`).join("")}
+  </div>
+  <div class="tp-nav"><a class="btn" href="#/trilhas">← Todas as trilhas</a></div>`;
+}
+
+function viewTopico(id){
+  const i = TODOS.findIndex(t => t.id === id);
+  if (i < 0) return `<p class="empty">Tópico não encontrado.</p>`;
+  const t = TODOS[i], ant = TODOS[i-1], prox = TODOS[i+1];
+  const lido = !!S.lidos[t.id];
+  return `
+  <div class="tp-head">
+    <div class="eyebrow">${esc(t.trilha.nome)} · tópico ${i+1} de ${totalTopicos}</div>
+    <h1>${esc(t.t)}</h1>
+    <div class="sub">${esc(t.sub)}</div>
+  </div>
+  <div class="tp-body">
+    ${t.resumo.map(p => `<p>${esc(p)}</p>`).join("")}
+    <h3><span class="dot"></span>Conceitos-chave</h3>
+    <div>${t.conceitos.map(c => `<span class="chip">${esc(c)}</span>`).join("")}</div>
+    <h3><span class="dot"></span>Observe em você</h3>
+    <div class="callout">${t.observe.map(o => `<div>· ${esc(o)}</div>`).join("")}</div>
+    <h3><span class="dot"></span>Perguntas para pensar</h3>
+    <ul class="clean">${t.perguntas.map(p => `<li>${esc(p)}</li>`).join("")}</ul>
+    <h3><span class="dot"></span>Onde ler isso na fonte</h3>
+    <div>${t.refs.map(r => `<div class="ref"><span class="yr">${esc(r.y)}</span><span><b>${esc(r.t)}</b><br><span class="small">${esc(r.a)}</span></span></div>`).join("")}</div>
+  </div>
+  <div class="row" style="margin-top:22px">
+    <button class="btn ${lido?'':'primary'}" id="btnLido" data-id="${t.id}">${lido ? '✓ Estudado — desmarcar' : 'Marcar como estudado'}</button>
+    <a class="btn ghost" href="#/diario">Anotar no diário</a>
+  </div>
+  <div class="tp-nav">
+    ${ant ? `<a class="btn" href="#/topico/${ant.id}">← ${esc(ant.t.slice(0,18))}${ant.t.length>18?'…':''}</a>` : `<a class="btn" href="#/trilha/${t.trilha.id}">← Trilha</a>`}
+    ${prox ? `<a class="btn" href="#/topico/${prox.id}">${esc(prox.t.slice(0,18))}${prox.t.length>18?'…':''} →</a>` : `<a class="btn" href="#/trilhas">Fim →</a>`}
+  </div>`;
+}
+
+/* ================= glossário ================= */
+function viewGlossario(){
+  return `
+  <div class="tp-head"><div class="eyebrow">Consulta</div><h1>Glossário</h1>
+  <div class="sub">${GLOSSARIO.length} conceitos com autor e ano. Use a busca para achar rápido.</div></div>
+  <input class="input" id="buscaGl" type="search" placeholder="Buscar conceito..." style="margin:14px 0">
+  <div class="card" id="listaGl" style="padding:6px 18px"></div>
+  <div class="footer">Definições sintéticas, para orientar a leitura — não substituem o texto original.</div>`;
+}
+function renderGlossario(f){
+  const q = norm(f || "");
+  const itens = GLOSSARIO.filter(g => !q || norm(g.t).includes(q) || norm(g.d).includes(q)).sort((a,b)=>a.t.localeCompare(b.t,"pt-BR"));
+  document.getElementById("listaGl").innerHTML = itens.length ? itens.map(g => `
+    <div class="gl"><b>${esc(g.t)}</b> <span class="who">· ${esc(g.who)}</span>
+    <p>${esc(g.d)}</p></div>`).join("") : `<p class="empty">Nada encontrado.</p>`;
+}
+
+/* ================= livros ================= */
+function viewLivros(){
+  return `
+  <div class="tp-head"><div class="eyebrow">Biblioteca</div><h1>Livros de referência</h1>
+  <div class="sub">${LIVROS.length} obras usadas neste app. Marque o que você quer ler, está lendo ou já leu.</div></div>
+  <div class="row" style="margin:14px 0">
+    <button class="btn ghost" data-filtro="todos">Todos</button>
+    <button class="btn ghost" data-filtro="quero">Quero ler</button>
+    <button class="btn ghost" data-filtro="lendo">Lendo</button>
+    <button class="btn ghost" data-filtro="li">Já li</button>
+  </div>
+  <div id="listaLivros"></div>`;
+}
+function renderLivros(filtro){
+  const itens = LIVROS.filter(l => !filtro || filtro === "todos" || S.livros[l.t] === filtro);
+  document.getElementById("listaLivros").innerHTML = itens.length ? itens.map(l => {
+    const st = S.livros[l.t] || "";
+    const mk = (v, txt) => `<button data-livro="${esc(l.t)}" data-st="${v}" class="${st===v?'on':''}">${txt}</button>`;
+    return `<div class="livro">
+      <div class="capa">${esc(l.y)}</div>
+      <div class="info">
+        <b>${esc(l.t)}</b>
+        <div class="aut">${esc(l.a)}</div>
+        <div class="why">${esc(l.why)}</div>
+        <div class="status">${mk("quero","Quero ler")}${mk("lendo","Lendo")}${mk("li","Já li")}</div>
+      </div></div>`;
+  }).join("") : `<p class="empty">Nenhum livro nesse filtro.</p>`;
+}
+
+/* ================= diário ================= */
+function viewDiario(){
+  const lista = S.diario.slice().reverse();
+  return `
+  <div class="tp-head"><div class="eyebrow">Auto-observação</div><h1>Diário</h1>
+  <div class="sub">Um registro por vez: o que aconteceu, o que você pensou, o que sentiu no corpo e o que fez. Depois, relacione com um conceito.</div></div>
+
+  <div class="card">
+    <label class="f">1. Situação <span>(o fato, sem interpretação)</span></label>
+    <textarea class="input" id="dSit" placeholder="Ex.: minha amiga demorou 3 horas para responder"></textarea>
+    <label class="f">2. Pensamento automático <span>(o que passou pela cabeça)</span></label>
+    <textarea class="input" id="dPen" placeholder="Ex.: ela está me evitando"></textarea>
+    <label class="f">3. Emoção e corpo <span>(o que sentiu e onde)</span></label>
+    <textarea class="input" id="dEmo" placeholder="Ex.: aperto no peito, vontade de sumir"></textarea>
+    <label class="f">4. O que eu fiz <span>(ação ou impulso)</span></label>
+    <textarea class="input" id="dAca" placeholder="Ex.: mandei três mensagens seguidas"></textarea>
+    <label class="f">5. Que conceito ilumina isso? <span>(opcional)</span></label>
+    <input class="input" id="dCon" placeholder="Ex.: apego ansioso, transferência, catastrofização">
+    <div class="row" style="margin-top:16px">
+      <button class="btn primary" id="btnSalvar">Salvar registro</button>
+      <button class="btn ghost" id="btnExport">Baixar cópia (backup)</button>
+    </div>
+  </div>
+
+  <div class="sect-head"><h2>Registros</h2><small>${S.diario.length === 1 ? "1 registro" : S.diario.length + " registros"}</small></div>
+  ${lista.length ? lista.map((e,idx) => `
+    <div class="entry">
+      <button class="del" data-del="${S.diario.length-1-idx}">apagar</button>
+      <div class="when">${esc(e.data)}</div>
+      <div class="sit">${esc(e.sit || "(sem situação)")}</div>
+      ${e.pen?`<div class="line"><span>Pensamento:</span> ${esc(e.pen)}</div>`:""}
+      ${e.emo?`<div class="line"><span>Emoção/corpo:</span> ${esc(e.emo)}</div>`:""}
+      ${e.aca?`<div class="line"><span>Ação:</span> ${esc(e.aca)}</div>`:""}
+      ${e.con?`<div class="line"><span>Conceito:</span> ${esc(e.con)}</div>`:""}
+    </div>`).join("") : `<p class="empty">Nenhum registro ainda. Comece pelo de hoje.</p>`}`;
+}
+
+/* ================= quiz ================= */
+let quizState = { respostas:{}, acertos:0 };
+function viewQuiz(){
+  quizState = { respostas:{}, acertos:0 };
+  return `
+  <div class="tp-head"><div class="eyebrow">Teste rápido</div><h1>Quiz</h1>
+  <div class="sub">${QUIZ.length} perguntas sobre os conceitos das trilhas. Errar aqui é parte do estudo: leia a explicação.</div></div>
+  <div id="quizBox">${QUIZ.map((q,i) => `
+    <div class="q" data-i="${i}">
+      <div class="enun">${i+1}. ${esc(q.q)}</div>
+      ${q.o.map((o,j) => `<button class="opt" data-i="${i}" data-j="${j}">${esc(o)}</button>`).join("")}
+      <div class="expl" id="expl-${i}">${esc(q.e)}</div>
+    </div>`).join("")}</div>
+  <div class="card" id="placar" style="display:none">
+    <h3 style="margin:0 0 6px;font-size:17px">Resultado</h3>
+    <div class="small" id="placarTxt"></div>
+    <div class="row" style="margin-top:12px"><button class="btn primary" onclick="location.reload()">Refazer</button></div>
+  </div>`;
+}
+
+/* ================= busca global ================= */
+function renderBusca(q){
+  const box = document.getElementById("resBusca");
+  if (!q || q.length < 2) { box.innerHTML = ""; return; }
+  const n = norm(q);
+  const res = [];
+  TODOS.forEach(t => {
+    if (norm(t.t).includes(n) || norm(t.sub).includes(n) || norm(t.resumo.join(" ")).includes(n) || t.conceitos.some(c => norm(c).includes(n)))
+      res.push({tag:"Tópico", t:t.t, s:t.sub, href:"#/topico/"+t.id});
+  });
+  GLOSSARIO.forEach(g => { if (norm(g.t).includes(n) || norm(g.d).includes(n)) res.push({tag:"Glossário", t:g.t, s:g.d.slice(0,90)+"…", href:"#/glossario"}); });
+  LIVROS.forEach(l => { if (norm(l.t).includes(n) || norm(l.a).includes(n)) res.push({tag:"Livro", t:l.t, s:l.a+" · "+l.y, href:"#/livros"}); });
+  box.innerHTML = res.length ? `<div class="card" style="padding:6px 18px;margin-top:10px">${res.slice(0,12).map(r => `
+    <a class="res" href="${r.href}"><div class="tag">${r.tag}</div><b>${esc(r.t)}</b><small>${esc(r.s)}</small></a>`).join("")}</div>`
+    : `<p class="empty">Nada encontrado para "${esc(q)}".</p>`;
+}
+
+/* ================= router ================= */
+function render(){
+  const h = location.hash.replace(/^#\/?/, "") || "trilhas";
+  const [rota, arg] = h.split("/");
+  document.querySelectorAll("nav.tabs a").forEach(a => a.classList.toggle("on", a.dataset.tab === rota));
+  window.scrollTo(0,0);
+
+  if (rota === "trilhas") app.innerHTML = viewTrilhas();
+  else if (rota === "trilha") app.innerHTML = viewTrilha(arg);
+  else if (rota === "topico") app.innerHTML = viewTopico(arg);
+  else if (rota === "glossario") { app.innerHTML = viewGlossario(); renderGlossario(""); }
+  else if (rota === "livros") { app.innerHTML = viewLivros(); renderLivros("todos"); }
+  else if (rota === "diario") app.innerHTML = viewDiario();
+  else if (rota === "quiz") app.innerHTML = viewQuiz();
+  else app.innerHTML = viewTrilhas();
+
+  ligarEventos(rota);
+}
+
+function ligarEventos(rota){
+  const b = document.getElementById("btnLido");
+  if (b) b.addEventListener("click", () => {
+    const id = b.dataset.id;
+    if (S.lidos[id]) delete S.lidos[id]; else S.lidos[id] = true;
+    save(); toast(S.lidos[id] ? "Marcado como estudado" : "Desmarcado"); render();
+  });
+
+  const busca = document.getElementById("busca");
+  if (busca) busca.addEventListener("input", e => renderBusca(e.target.value));
+
+  const buscaGl = document.getElementById("buscaGl");
+  if (buscaGl) buscaGl.addEventListener("input", e => renderGlossario(e.target.value));
+
+  document.querySelectorAll("[data-filtro]").forEach(btn => btn.addEventListener("click", () => {
+    document.querySelectorAll("[data-filtro]").forEach(x => x.classList.remove("primary"));
+    btn.classList.add("primary");
+    renderLivros(btn.dataset.filtro);
+  }));
+
+  document.querySelectorAll("[data-livro]").forEach(btn => btn.addEventListener("click", () => {
+    const t = btn.dataset.livro, st = btn.dataset.st;
+    S.livros[t] = S.livros[t] === st ? "" : st;
+    if (!S.livros[t]) delete S.livros[t];
+    save(); renderLivros(document.querySelector("[data-filtro].primary")?.dataset.filtro || "todos");
+  }));
+
+  const salvar = document.getElementById("btnSalvar");
+  if (salvar) salvar.addEventListener("click", () => {
+    const sit = document.getElementById("dSit").value.trim();
+    const pen = document.getElementById("dPen").value.trim();
+    const emo = document.getElementById("dEmo").value.trim();
+    const aca = document.getElementById("dAca").value.trim();
+    const con = document.getElementById("dCon").value.trim();
+    if (!sit && !pen && !emo) { toast("Escreva pelo menos a situação"); return; }
+    const d = new Date();
+    S.diario.push({ data: d.toLocaleDateString("pt-BR") + " " + d.toLocaleTimeString("pt-BR", {hour:"2-digit",minute:"2-digit"}), sit, pen, emo, aca, con });
+    save(); toast("Registro salvo"); render();
+  });
+
+  const exp = document.getElementById("btnExport");
+  if (exp) exp.addEventListener("click", () => {
+    const blob = new Blob([JSON.stringify(S, null, 2)], {type:"application/json"});
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "psique-backup.json";
+    a.click();
+    toast("Backup baixado");
+  });
+
+  document.querySelectorAll("[data-del]").forEach(btn => btn.addEventListener("click", () => {
+    if (!confirm("Apagar este registro?")) return;
+    S.diario.splice(Number(btn.dataset.del), 1);
+    save(); render();
+  }));
+
+  document.querySelectorAll(".opt").forEach(btn => btn.addEventListener("click", () => {
+    const i = Number(btn.dataset.i), j = Number(btn.dataset.j);
+    if (quizState.respostas[i] !== undefined) return;
+    const q = QUIZ[i];
+    quizState.respostas[i] = j;
+    const bloco = btn.closest(".q");
+    bloco.querySelectorAll(".opt").forEach((o, k) => {
+      if (k === q.c) o.classList.add("ok");
+      else if (k === j) o.classList.add("no");
+    });
+    document.getElementById("expl-" + i).classList.add("show");
+    if (j === q.c) quizState.acertos++;
+    if (Object.keys(quizState.respostas).length === QUIZ.length) {
+      const box = document.getElementById("placar");
+      box.style.display = "block";
+      const p = Math.round(quizState.acertos / QUIZ.length * 100);
+      document.getElementById("placarTxt").textContent = `${quizState.acertos} de ${QUIZ.length} corretas (${p}%). ${p >= 80 ? "Excelente — conceitos bem fixados." : p >= 50 ? "Bom caminho: revise os tópicos das que errou." : "Vale reler as trilhas com calma antes de refazer."}`;
+      box.scrollIntoView({behavior:"smooth", block:"center"});
+    }
+  }));
+}
+
+window.addEventListener("hashchange", render);
+aplicarTema();
+render();
+
+/* PWA */
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+}
+</script>
+</body>
+</html>
