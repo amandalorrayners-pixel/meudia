@@ -107,7 +107,7 @@ nav button.on{color:var(--pri)}
 
   <section class="view" id="v-calc">
     <h1>🧮 Calculadoras</h1>
-    <p class="sub">Coloque os dados da sua casa e o app calcula material, fio, disjuntor, caixa d'água.</p>
+    <p class="sub">Coloque os dados da sua casa e o app calcula material, fio, disjuntor, caixa d'água, piso e tinta.</p>
     <div class="chips" id="calcChips"></div>
     <div id="calcBox"></div>
   </section>
@@ -334,7 +334,7 @@ document.getElementById('btLimpar').addEventListener('click',function(){
 });
 /* ================= CALCULADORAS ================= */
 var calcAtual='alv';
-var CALCS=[['alv','🧱 Alvenaria'],['ele','⚡ Elétrica'],['hid','🚿 Hidráulica']];
+var CALCS=[['alv','🧱 Alvenaria'],['ele','⚡ Elétrica'],['hid','🚿 Hidráulica'],['acb','🎨 Acabamento']];
 function desenhaCalc(){
   var ch=document.getElementById('calcChips');
   ch.innerHTML=CALCS.map(function(c){return '<button class="chip'+(calcAtual===c[0]?' on':'')+'" data-c="'+c[0]+'">'+c[1]+'</button>';}).join('');
@@ -342,6 +342,7 @@ function desenhaCalc(){
   if(calcAtual==='alv'){document.getElementById('calcBox').innerHTML=formAlv();calcAlv();}
   if(calcAtual==='ele'){document.getElementById('calcBox').innerHTML=formEle();calcEle();}
   if(calcAtual==='hid'){document.getElementById('calcBox').innerHTML=formHid();calcHid();}
+  if(calcAtual==='acb'){document.getElementById('calcBox').innerHTML=formAcb();calcAcb();}
 }
 function num(id,def){var el=document.getElementById(id);if(!el)return def;var v=parseFloat(el.value);return isNaN(v)?def:v;}
 
@@ -395,6 +396,77 @@ function addAlv(blocos,cim,cal,areia,tipo){
   addCompra('Cimento CP II',cim,'saco 50 kg',40,52,'Holcim / Votoran');
   addCompra('Cal hidratada',cal,'saco 20 kg',25,38,'Itaú / Ical');
   addCompra('Areia média',areia,'m³',130,175,'Areial da região');
+  go('mat');
+}
+/* ---------- ACABAMENTO ---------- */
+var PECAS={
+  '60x60':{n:'Porcelanato acetinado 60x60',m2:1.44,p:[65,130]},
+  '80x80':{n:'Porcelanato 80x80',m2:1.28,p:[80,160]},
+  '45x45':{n:'Cerâmica esmaltada 45x45',m2:1.58,p:[45,90]},
+  '20x120':{n:'Porcelanato 20x120 (madeira)',m2:1.44,p:[90,180]}
+};
+function formAcb(){
+  var c=S.cfg||{};
+  return '<div class="card"><h2>Piso e rodapé</h2>'+
+  '<div class="duo"><div class="campo"><label>Largura do ambiente (m)</label><input type="number" id="acbLar" step="0.1" value="'+(c.lar||3.5)+'" oninput="calcAcb()"></div>'+
+  '<div class="campo"><label>Comprimento (m)</label><input type="number" id="acbComp" step="0.1" value="'+(c.comp||4)+'" oninput="calcAcb()"></div></div>'+
+  '<div class="duo"><div class="campo"><label>Ambientes iguais (un)</label><input type="number" id="acbAmb" min="1" value="'+(c.amb||4)+'" oninput="calcAcb()"></div>'+
+  '<div class="campo"><label>Portas (para o rodapé)</label><input type="number" id="acbPort" min="0" value="'+(c.pord||4)+'" oninput="calcAcb()"></div></div>'+
+  '<div class="campo"><label>Tamanho da peça</label><select id="acbPeca" onchange="calcAcb()">'+
+  '<option value="60x60">Porcelanato 60x60</option><option value="80x80">Porcelanato 80x80</option><option value="45x45">Cerâmica 45x45</option><option value="20x120">Porcelanato 20x120</option></select></div>'+
+  '<div class="mini">Já vem com 10% de perda para recorte e quebra.</div>'+
+  '<div id="resAcb"></div></div>'+
+  '<div class="card"><h2>Pintura das paredes</h2>'+
+  '<div class="duo"><div class="campo"><label>Perímetro das paredes (m)</label><input type="number" id="acbPer" step="0.5" value="'+(c.per2||56)+'" oninput="calcAcb()"></div>'+
+  '<div class="campo"><label>Altura da parede (m)</label><input type="number" id="acbAlt" step="0.1" value="'+(c.alt2||2.8)+'" oninput="calcAcb()"></div></div>'+
+  '<div class="duo"><div class="campo"><label>Portas (un)</label><input type="number" id="acbP2" min="0" value="'+(c.p2||4)+'" oninput="calcAcb()"></div>'+
+  '<div class="campo"><label>Janelas (un)</label><input type="number" id="acbJ2" min="0" value="'+(c.j2||4)+'" oninput="calcAcb()"></div></div>'+
+  '<div class="mini">Conta 2 demãos de tinta e 1 de selador.</div>'+
+  '<div id="resAcb2"></div></div>';
+}
+function calcAcb(){
+  var lar=num('acbLar',3.5), comp=num('acbComp',4), amb=num('acbAmb',4), port=num('acbPort',0);
+  var pk=document.getElementById('acbPeca').value, P=PECAS[pk];
+  var area=lar*comp*amb, areaP=area*1.10, cx=Math.ceil(areaP/P.m2);
+  var arg=Math.ceil(area*5/20), rej=Math.ceil(area*0.5);
+  var perim=2*(lar+comp)*amb, rod=Math.max(0,perim-port*0.8);
+  var cmin=cx*P.p[0]+arg*28+rej*9, cmax=cx*P.p[1]+arg*45+rej*18;
+  var per=num('acbPer',56), alt=num('acbAlt',2.8), p2=num('acbP2',0), j2=num('acbJ2',0);
+  var ap=Math.max(0,per*alt-p2*1.68-j2*1.44);
+  var litros=ap*2/10, latas18=Math.ceil(litros/18), latas36=Math.ceil(litros/3.6);
+  var selLat=Math.ceil(ap/10/18), massaLatas=Math.ceil(ap*1.5/25);
+  S.cfg.lar=lar;S.cfg.comp=comp;S.cfg.amb=amb;S.cfg.pord=port;S.cfg.per2=per;S.cfg.alt2=alt;S.cfg.p2=p2;S.cfg.j2=j2;salvar();
+  document.getElementById('resAcb').innerHTML=
+    '<div class="res"><h4>Piso</h4>'+
+    '<div class="l"><span>Área de piso</span><b>'+fmt(area,1)+' m²</b></div>'+
+    '<div class="l"><span>Com 10% de perda</span><b>'+fmt(areaP,1)+' m²</b></div>'+
+    '<div class="l"><span>Caixas de '+pk+'</span><b>'+cx+' caixas</b></div>'+
+    '<div class="l"><span>Argamassa AC-III</span><b>'+arg+' sacos 20 kg</b></div>'+
+    '<div class="l"><span>Rejunte</span><b>'+rej+' pacotes 1 kg</b></div>'+
+    '<div class="l"><span>Rodapé</span><b>'+fmt(rod,1)+' m</b></div>'+
+    '<div class="l"><span>Custo do piso (material)</span><b>R$ '+fmt(cmin)+' a '+fmt(cmax)+'</b></div>'+
+    '</div>';
+  document.getElementById('resAcb2').innerHTML=
+    '<div class="res"><h4>Pintura</h4>'+
+    '<div class="l"><span>Área de parede a pintar</span><b>'+fmt(ap,1)+' m²</b></div>'+
+    '<div class="l"><span>Tinta (2 demãos)</span><b>'+fmt(litros,1)+' L</b></div>'+
+    '<div class="l"><span>Latas de 18 L</span><b>'+latas18+' latas</b></div>'+
+    '<div class="l"><span>ou latas de 3,6 L</span><b>'+latas36+' latas</b></div>'+
+    '<div class="l"><span>Selador (1 demão)</span><b>'+selLat+' lata(s) 18 L</b></div>'+
+    '<div class="l"><span>Massa corrida</span><b>'+massaLatas+' lata(s) 25 kg</b></div>'+
+    '</div>'+
+    '<div class="alerta ok">🌱 Piso de porcelanato com argamassa AC-III e rejunte flexível dura décadas sem troca — menos entulho no futuro. Guarde 1 caixa de sobra para reparo.</div>'+
+    '<div style="height:10px"></div><button class="btn alt" onclick="addAcb('+cx+','+arg+','+rej+',\''+pk+'\','+latas18+','+selLat+','+massaLatas+','+rod.toFixed(1)+')">➕ Adicionar à lista de compras</button>';
+}
+function addAcb(cx,arg,rej,pk,latas18,selLat,massaLatas,rod){
+  var P=PECAS[pk];
+  addCompra(P.n,cx,'caixa',P.p[0],P.p[1],'Eliane / Portobello / Delta');
+  addCompra('Argamassa AC-III',arg,'saco 20 kg',28,45,'Quartzolit / Cimentcola');
+  addCompra('Rejunte flexível',rej,'pacote 1 kg',9,18,'Quartzolit / Weber');
+  addCompra('Rodapé',rod,'m',25,45,'mesma linha do piso');
+  addCompra('Tinta acrílica premium',latas18,'lata 18 L',320,520,'Suvinil / Coral');
+  addCompra('Selador acrílico',selLat,'lata 18 L',220,340,'Suvinil / Coral');
+  addCompra('Massa corrida',massaLatas,'lata 25 kg',65,110,'Coral / Suvinil');
   go('mat');
 }
 /* ---------- ELETRICA ---------- */
