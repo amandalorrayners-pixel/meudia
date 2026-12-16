@@ -1569,7 +1569,21 @@ render();
 
 /* PWA */
 if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+  window.addEventListener("load", () => {
+    sessionStorage.removeItem("psique-recarregou");
+    navigator.serviceWorker.register("./sw.js").then(reg => {
+      reg.addEventListener("updatefound", () => {
+        const novo = reg.installing;
+        if (!novo) return;
+        novo.addEventListener("statechange", () => {
+          if (novo.state === "activated" && navigator.serviceWorker.controller && !sessionStorage.getItem("psique-recarregou")) {
+            sessionStorage.setItem("psique-recarregou", "1");
+            location.reload();
+          }
+        });
+      });
+    }).catch(()=>{});
+  });
 }
 </script>
 </body>
